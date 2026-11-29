@@ -1599,6 +1599,35 @@ References: edge alone on its top 10%, 29.9 (+16.3) with no cloud calls; cloud a
 
 **Caveats.** Val only, one prompt, one cloud threshold (50), one definition of the bands (top 10% answered by the edge), low effort; the cloud score is a stated number, not a log-probability; intervals for the gaps against chance are not built; the explanation in the second bullet is an interpretation, not a test. Not yet done: the matcher gate in front of the decider (the full diagram), other routing signals (for example sending the edge's most confident moments to the cloud for confirmation), dev.
 
+### D28 on D25's footing: the routing test for two edge models and two cloud models (val, CPU, 2026-11-29, branch `jmarsic`)
+
+**Why.** D25 A (8B to 235B) found that routing the edge model's uncertain moments beats random routing; the D28 replay (2B to Opus 5.5) found that it does not. The two differed in the edge model, the cloud model, the definition of "uncertain", how the cloud's answer is used, the questions and the scoring, so they could not be compared.
+**Setup** (`scripts/d28_route_grid.py`, outputs `results/cache/routing/d28_*.json`; no model calls). D25 A's rule and scoring, imported from `d25_route_cusum.py`, for any edge and cloud cache: percentiles of each model's own moments, a budget of moments takes the cloud's percentile, responses on upward crossings at the 15% share, counting and tutorial questions, F1 gap over the per-question timer with repeats not punished, router minus random (20 draws) with a video-level 95% interval. Routers: *uncertain* (nearest the edge's 15% threshold on either side, as in D25 A) and *below* (just below that threshold, the one-sided band the D28 replay used). **Check: the 8B to 235B run reproduces D25 A's table exactly.** The 2B is the desktop run (`__4bbbd288`).
+
+**Each model alone** (F1 gap over the per-question timer; 29 questions all four models have / the 36 the 2B, 8B and Opus have): 2B +15.2 / +17.6; 8B +8.9 / +8.9; 235B +20.4 / not run; Opus 5.5 +8.8 / +10.6.
+
+**Uncertain routing minus random routing** (F1; * = interval excludes zero):
+
+| Edge to cloud (questions) | 5% | 10% | 20% | 30% | 50% |
+|---|---|---|---|---|---|
+| 8B to 235B (29), = D25 A | +4.4 | +7.6 | +6.0 | +7.3* | +9.3* |
+| 8B to Opus (29) | +3.4 | +4.3 | +1.2 | +1.6 | +2.4 |
+| 8B to Opus (36) | +2.2 | +4.2 | +3.5 | +2.3 | -1.7 |
+| 2B to 235B (29) | -0.1 | +5.0 | +5.8 | +3.9 | +4.1 |
+| 2B to Opus (29) | +0.1 | +6.8* | +5.7* | +2.9 | +0.4 |
+| 2B to Opus (36) | +1.0 | +7.6* | +5.0 | +3.6 | -0.7 |
+
+**One-sided band ("below") minus random:** 8B to 235B -2.6 / +3.3 / -0.9 / -2.4 / -2.3 (none significant); 2B to Opus (36) -0.3 / +2.7 / +6.4 / +7.5* / +8.5*; the other pairs between -1.3 and +8.1 with two of twenty intervals above zero.
+
+**Reading.**
+- **Most of the disagreement between D25 A and the D28 replay was the method, not the models.** With the same 2B and Opus scores that gave -1 to -3 F1 in the replay, D25 A's scheme gives +1 to +8 for uncertain routing. The replay let the cloud only veto moments inside a fixed band, counted clue reveal, punished repeats and used a cooldown; here the cloud's score replaces the edge's and one threshold is applied to the mix.
+- **Uncertain routing leans positive everywhere but is rarely established:** 27 of 30 cells are above zero, 5 have intervals above zero, and the rows are not independent (same questions, overlapping moments). The only pair where it holds at the larger budgets is the original 8B to 235B.
+- **How "uncertain" is defined matters and depends on the edge model.** For the 8B, taking moments on both sides of its threshold helps and taking only those below it does not; for the 2B at larger budgets the one-sided band is the better of the two. No single rule is best for both.
+- **Routing can only help when the cloud model is the better judge of timing, and Opus 5.5 is not** under this scoring: alone it is level with the 8B (+8.8 against +8.9) and below the 2B (+10.6 against +17.6 on 36 questions), while the 235B is above both (+20.4). This matches D27's finding for Gemini. Opus's stated score has 31 distinct values against over a thousand for the log-probability models, so its percentiles are heavily tied and it makes more responses at the same share (143 against 94 to 107), which handicaps it in this scheme.
+- **The 2B is the stronger edge model than the 8B at this share and scoring** (+15.2 against +8.9), as the threshold rescoring already suggested.
+
+**Caveats.** Val only; 30 router cells looked at, so some significant cells will be chance; one threshold share (15%); Opus at low effort with one prompt and a coarse stated score; the 235B covers 29 of the 36 questions, missing 7 sports clips. Not done: a cloud model asked for a finer score or a log-probability, answer quality (the cloud's expected main contribution), dev.
+
 ## 10. Glossary
 
 - **Edge model / edge VLM**: the small vision-language model that runs on the device.
@@ -1614,6 +1643,7 @@ References: edge alone on its top 10%, 29.9 (+16.3) with no cloud calls; cloud a
 
 ## 11. Changelog
 
+- 2026-11-29 (branch `jmarsic`): `origin/abhi` (D24 to D27) merged; our routing decision renumbered D28. 9a: the routing test on D25's footing for the 2B and 8B as edge and the 235B and Opus 5.5 as cloud (`scripts/d28_route_grid.py`).
 - 2026-11-24 (branch `jmarsic`): D28 added (Claude as the cloud model, stated score, routing by replay). 9a: second-machine run of row 1 and the machine effect, first dev run of the 2B decider, confidence accuracy table, row 6 by replay (confidence against random routing with Opus 5.5).
 - 2026-11-23: Label-radius test, 8B and 235B decider results added to 9a; three experiments (shorter windows, scene-level cues, decider history) started and described.
 - 2026-11-23: Shorter windows (matcher and 8B decider) and scene-level oracle cues added to 9a: neither helps the matcher; one frame hurts the decider.
