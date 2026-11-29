@@ -51,6 +51,8 @@ By kind of video (matcher alone, against the closest timer): sports clips 57.0 v
 | Evaluation | 43 questions, clue reveal only 7; settings chosen and scored on the same split; F1 intervals not yet built (AUC intervals are) | Throughout | Intervals on F1; confirm chosen settings on dev, then test once |
 | Compute | 8.6 GB laptop GPU: no model above about 2B, a 6-hour matcher run for all splits | D16, D17 | A cluster or rented GPU for dev, test, a 7B decider and Gemma |
 
+**Update 2026-11-26:** since the update below, on val (all in 9a): no embedder separates event moments well (Ops-MM 0.62, SigLIP2 0.62, the video-native X-CLIP 0.53); window length and scene-level cue wording do not change the matcher; text added to a decider's prompt raises its Yes-rate without improving its ranking (cues, scene graphs, "what changed"); history frames help tutorials and hurt counting; a question-aware change check is an informative filter (moments it flags are about three times as likely to be near an event) and helps tutorials as a separate gate; scored as responses with a per-model threshold, the 2B, 8B (at loose thresholds), 235B and the question-aware variant beat a per-question timer on counting and tutorials, with intervals. Decision D24: the 8B is the main model, and further evidence is combined with its p(Yes) by formula, not placed in its prompt; Stage 0 is done, Stage 1 is running. Clue-reveal questions need story understanding and are reported apart. Other benchmarks (StreamingBench, ESTP-Bench) are being checked.
+
 **Update 2026-11-23 (later):** the model-size question has a first answer (9a, "Larger deciders"): Qwen3-VL-8B ranks moments no better than the 2B (+0.004, interval [-0.037, +0.045]); Qwen3-VL-235B-A22B is better by +0.07 (interval above zero) but still only 0.67. Capacity helps a little and only at cloud scale; the 2 s view without history limits even a large model.
 
 **Update 2026-11-23:** by decision (D22), the GPT ceiling check and the router are deferred until the edge parts are informative. The order is now: the cue-quality ceiling, a scene-graph pilot, then cues aligned to the memory.
@@ -611,7 +613,56 @@ BF16 (about 15 GB). Needs a larger GPU or a quantized load, which conflicts with
 **Why.** The laptop cannot hold a model above about 2B in BF16 (D16), and quantizing is a later step. An API or a bigger GPU gives a reference ceiling: if a much larger model ranks moments no better than the 2B one (about 0.6 AUC), the limit is the task and the 2 s view, not model size. **Not yet run**: no API key has been used; the code is tested only against a fake client. What would break it: models or providers that do not return log-probabilities, and "thinking" models.
 
 **What stays local.** The embedder, the cue matcher, and anything that needs the model's internals (the scene-graph extraction script uses the Hugging Face model directly and has no API route yet).
-### D24: Claude as the cloud model, a stated score in place of log-probabilities, and routing tested by replay (2026-11-24, branch `jmarsic`)
+
+### D24: the 8B as the main model, evidence as separate weighted signals, not prompt text (2026-11-26, written before Stage 1 results)
+
+**Decision.** Qwen3-VL-8B (through the API, D23) becomes the main model for cue writing and for the decider; the 2B stays as a reference. Evidence other than the decider's own judgement is no longer put into the decider's prompt: it is measured by separate calls or computations and combined with the decider's p(Yes) by a formula.
+
+**Why.** Four results agree that text in a small decider's prompt is treated as a checklist to approve: cues (row 2), scene graphs (row 5), the neutral and the question-aware "what changed" sentence (9a). Each raised the Yes-rate and none improved the ranking; the question-aware sentence was worth more as a separate signal (+0.05 AUC) than as prompt text. Meanwhile the decider alone has a real but weak signal (beats a per-question timer with intervals when scored as responses), and in the viewer the models are often confident close to events but miss many events. The aim is to keep the decider's opinion as the base and let independent evidence move it, in particular lowering the bar when evidence accumulates, so more events are caught without a flood of false alarms.
+
+**Stages, fixed in advance (val; counting and tutorials are the main result, clue reveal reported separately as story questions; every comparison is against the 8B decider alone, with video-level 95% intervals; a gain counts only if its interval excludes zero).**
+- *Stage 0, the 8B as the base.* (0a) The 8B writes 3 cues per question from the question alone (`scripts/write_cues_8b.py --variant text`, the existing CUE_PROMPT). (0a') The same, also shown 5 frames at 1 fps from the 5 s before the question (first 5 s for counting and tutorials), with an instruction to describe what will look different when the answer is due (`--variant frames5`); moments before 5 s are excluded where the two are compared. (0b) The 8B decider, question only, last 2 s: already run. (0c) Each cue set scored with the SigLIP2 matcher on the stored frame vectors (`scripts/score_cueset_siglip.py`); X-CLIP only if its plain-text run beats the image embedders.
+- *Stage 1, each new signal alone.* C, cue presence: one separate 8B call per cue per tick on the decider's 4 frames, "Is the following visible in these frames: <cue>? Yes or No", never shown the question (`scripts/run_cue_presence.py`, for both cue sets); the per-tick score is the highest cue probability. G, graded change gate: the question-aware change question as Yes/No on the history frames (`run_decider_history.py --variant gate_q`). S, similarity: the SigLIP2 best-cue cosine (level, and rise over the previous 10 s). D and H (decider; decider with history frames): stored. For each signal: within-question AUC; thresholded F1 against the per-question timer (crossing rule, first time for clue reveal, repeats not punished); its correlation with D; and the **rescue rate**, the share of events the 8B decider misses at its own threshold (fires on 15% of its moments) that the signal ranks in its own top 15% within 2 s of the event, against the share expected by chance.
+- *Stage 2, fixed combinations, no fitting, all settings reported.* (i) Log-odds vote: logit(D) + w * (logit(C) + logit(G) + z(S)), w in {0.25, 0.5, 1}, z within question. (ii) Evidence lowers the bar: respond when p(D) >= tau0 - alpha * E(t), E(t) a leaky running mean (half-life 5 s) of the mean of the other signals' within-question percentiles, alpha in {0.1, 0.2, 0.3}, tau0 the 8B's own threshold at 15%. (iii) Gate as a nudge: w * G + (1 - w) * D, w in {0.25, 0.5}. Scored as in Stage 1, plus events caught against false alarms per minute.
+  *Added 2026-11-26, before any Stage 2 result:* (iv) Two thresholds: respond when D reaches its 5% threshold alone, or its 15% threshold while C (question-only cues) or G is at its own 15% threshold; upward crossings of that condition, first time for clue reveal. (v) A "re-arm" response rule for every model in the rescoring: besides the upward crossing, respond again inside one stretch above tau when the log-odds have fallen at least 1.0 below the stretch's peak since the last response and then risen at least 1.0 from the lowest point, to recover repeated events (counting reps) that sit inside one long stretch. (vi) The rescoring output reports per-task recall and precision (repeats not punished) for each model and for its per-question timer, to show directly whether a model's gap comes from recall or from precision.
+- *Stage 3, learned weights.* Logistic regression (L2) on at most 5 features (D, C, G, S level, D's rise), label "within 2 s of an event", trained with leave-one-video-out cross-validation (videos, not questions, because questions share videos); the response threshold is chosen inside each fold; pooled held-out scores against D alone.
+- *Stage 4, later, only if Stage 2 or 3 shows a gain:* repeated cross-validation splits, a bootstrap of the whole pipeline, then the test split once.
+
+**Costs.** 0a and 0a': 86 calls. C: about 6,000 calls per cue set. G: about 2,000 calls. Stages 2 and 3: CPU only.
+
+### D25: routing to the cloud model, change-point detection, then question-specific state signals (2026-11-26, written before results)
+
+**Why.** D24 showed that extra evidence measured separately does not reliably beat the 8B decider; the one useful signal (the change gate) asks a different question; recall is the weak side; and the 235B is measurably better on the same moments. The supplements worth testing are therefore (a) a different kind of judgement, (b) independent of the decider's errors, (c) aimed at missed events. The cheapest tests use stored data.
+
+**A. Routing (Gate 3), CPU, stored 8B and 235B scores, the 36 questions both have** (the 235B run is not resumed, by the user's choice; its 7 missing questions are sports counting). Each model's p(Yes) is mapped to its percentile among its own moments, so the two are on one scale. For a routing budget B (5, 10, 20, 30, 50% of moments sent to the 235B), the routed moments take the 235B's percentile and the rest keep the 8B's. Routers: *uncertain* (the 8B moments closest to its own 15% threshold in percentile, the original proposal); *gate* (moments where the change gate G is high but the 8B is below its threshold, the "missed event" candidates, ranked by G); *random* (same budget, 20 seeds), the control. Ends: the 8B everywhere (B = 0) and the 235B everywhere (B = 100%). Scored on counting and tutorials: within-question AUC, and F1 gap over the per-question timer at the 15% share (crossing rule, repeats not punished), each router against random at the same budget with video-level intervals. A router earns its place only if it beats random at equal cost.
+**B. Change-point detection (CUSUM), CPU.** On x(t) = the mean within-question percentile of D, G and S (and, separately, of D alone): s(t) = max(0, s(t-1) + x(t) - k), with k = 0.5 (the median of a percentile), respond when s crosses h and reset s to 0; h set so that the rule makes about as many responses as the 8B at its 15% share (and at 5% and 30%). Compared with D alone at the same number of responses. Exponential smoothing alone is not tested again (longer averaging already hurt).
+**C. Signals aimed at finding more events (recall), API. Settings fixed 2026-11-26 before the runs; the user's priority is that the edge model finds more events before routing is studied further.** All three on OVO val first (comparable with everything above), 8B through the API, every 2 s; then on ProactiveVideoQA EGO if any helps.
+- *C1, goal state.* Once per question the 8B writes one sentence: the visible state of the scene at the moment the answer becomes available (`scripts/run_event_signals.py --kind goal`, goal sentences cached in `results/cache/cues/qwen3-vl-8b-instruct__goal/`). Each tick, on the decider's last 4 frames, with no question in the prompt: "Is the following visible in these frames: <goal>? Yes or No". Signals: p(goal), and its rise over the tick 4 s earlier (the earlier answer is a stored tick, so one call per tick).
+- *C2, before/after.* Two clips, the 4 frames from 6.5 to 5 s before the tick and the last 4 frames (2 s), with the question: "Did something happen between the first clip and the second clip that answers the user's question? Yes or No" (`--kind beforeafter`). Near the start of a video, the earliest frames stand in for the first clip.
+- *C3, anticipation.* The last 4 frames with the question: "Is the moment that answers the user's question happening now or about to happen in the next few seconds? Yes or No" (`--kind anticipate`).
+- *Scoring.* Each alone: within-question AUC against D, rescue rate, thresholded F1 over the per-question timer. Recall-directed combination: a union rule, responding when D crosses its threshold at a share s/2 or the signal crosses its own at share s/2 (s = 10, 20, 30%), compared with D alone at the same number of responses; reported with events caught and false alarms per minute.
+
+- *C4, rolling goal with progress steps (settings fixed 2026-11-26 before the run; `scripts/run_rolling_goal.py`).* Writer: at the first tick, then whenever 10 s have passed since the last write or the current goal was judged reached (p >= 0.5) at the previous tick, the 8B sees the question, the last 5 s at 1 fps (5 frames), and the previous goal with whether it was reached, and returns JSON {"next_state", "steps"}: the next visible state that would answer the question and is **not yet visible**, plus 2 or 3 shorter intermediate states that come before it, in order. Checks every tick, on the last 4 frames (2 s), without the question: "Is the following visible in these frames: <state>? Yes or No", for the goal and for the next unmet step only (2 calls per tick; a step counts as done once p >= 0.5, then the next one is checked). Signals: primary, the rise of p(goal) from the previous tick under the same goal (0 at a tick where the goal was rewritten); also p(goal) itself and progress (share of steps done). The writer sees only frames up to the tick. Compared first with C1 (fixed goal), then with D, on all 43 val questions with tutorials reported apart; then ProactiveVideoQA EGO. Scored as C1 (rescue rate, union rule against D at the same number of responses, events caught against false alarms per minute). Known risks: a goal written from current frames can describe the present (reads yes all the time; hence "not yet visible" and the rise as primary signal), and frequent rewrites can chase the scene.
+
+**Routing, deferred (2026-11-26, user's decision).** The routing result (9a, D25 A) is kept as the first evidence that the edge model's uncertainty is worth escalating on, but further routing work waits until the edge model finds more events: a router can only escalate moments the edge model notices. The 235B was used because it was already stored (it was run as the model-size ceiling, same family as the 2B and 8B); the cloud model in the deployed system would be stronger (a GPT- or Gemini-class model), so the measured routing gain is likely an underestimate.
+
+### D26: confirmation on data not yet looked at (2026-11-27, written before any of these runs)
+
+**Why.** The positive results so far were found on OVO val (43 questions, many comparisons) and on one sample of 60 ProactiveVideoQA EGO questions, and the "every 6 s while above" response rule was chosen after seeing that sample. They count as established only if they hold on questions they were not found on.
+**Data.** (a) A fresh seeded sample of 100 ProactiveVideoQA EGO questions that excludes the 60 already used (`scripts/ingest_proactive_benchmarks.py --bench pvqa --subset EGO --n 100 --seed 1 --exclude data/processed/pvqa_ego_n60.jsonl`). (b) The OVO test split (56 questions), used once; untouched until now.
+**Runs (8B through the API, unchanged prompts and settings):** the decider D (question only, last 2 s), the graded change gate G (`run_decider_history.py --variant gate_q`), before/after BA (`run_event_signals.py --kind beforeafter`), on both (a) and (b).
+**Fixed analysis settings:** threshold shares 5, 15, 30%; response rules crossing, re-arm, every 6 s while above, every 10 s while above (first time only for clue reveal); per-question timer with the same number of responses; repeats not punished; recall at <= 1 and <= 2 false alarms per minute with the threshold swept over 70 shares; 95% intervals from 2,000 resamples of whole videos. The analysis scripts are those already in the repository (`score_intervals.py`, `rescore_thresholds.py`/`bootstrap_rescore.py` logic, `recall_summary.py`), extended only to read the new files.
+**Claims to confirm, stated before the runs:**
+- *EGO (fresh 100):* E1, D's interval F1 beats the per-question timer at the 15% share (interval above zero). E2, at <= 2 false alarms per minute, D's recall under "every 6 s while above" exceeds its recall under crossing, and exceeds the timer's (paired intervals above zero). E3, G's F1 gap at 15% is not lower than D's (paired difference; the point estimate on the first sample was +3.6).
+- *OVO test (56):* T1, D beats the per-question timer on counting + tutorials (lenient F1 gap at the 15% and 30% shares). T2, BA's F1 gap at 15% exceeds D's (on val +10.3 [+2.1, +18.0]). T3, on tutorials, BA's and G's within-question AUC exceed D's (on val +0.091 and +0.085).
+A claim that fails is reported as failed; no settings are changed after these runs are seen.
+
+### D27: the full edge-plus-cloud chain with a stronger cloud model (2026-11-27, written before the cloud run)
+
+**Cloud model.** Gemini 2.5 Flash through OpenRouter (`google/gemini-2.5-flash`, about $0.30 per million input tokens; its size is not published). Checked: accepts images, and with a one-line reply it uses no reasoning tokens (about 1,100 input tokens and 0.8 s per call with 4 frames). It returns no log-probabilities, so it gives a verdict, not a probability.
+**Run.** Gemini on every 2 s tick of the first ProactiveVideoQA EGO sample (60 questions, about 10,800 calls, about $3.50), with the decider's frames (last 2 s) and the question: "Is RIGHT NOW a moment when something that answers the question is happening or has just become visible? Reply on one line: 'Yes: <one-sentence answer>' or 'No'." (`scripts/run_cloud.py`). Verdicts and answer text are stored, so routing at any budget is simulated without further calls. The fresh EGO sample is kept for D26.
+**Systems compared (EGO 60, interval targets, repeats not punished):** edge only (the 8B decider, Platt-calibrated leave-one-video-out, threshold at the 15% share); cloud everywhere (respond where Gemini says Yes); routed: moments whose calibrated edge probability is nearest the threshold go to Gemini (budgets 10, 20, 30, 50% of moments), the rest keep the edge decision; random routing at the same budgets (20 seeds) as the control. Response rules: crossing and every 6 s while the decision is yes. Scores: recall at <= 1 and <= 2 false alarms per minute where a threshold exists (edge only; routed systems at the fixed 15% edge threshold report recall, precision and false alarms per minute directly), interval F1 over the per-question timer, and cloud calls and cost. Answer text is stored for a later quality check (the benchmark's judge), not graded here.
+### D28: Claude as the cloud model, a stated score in place of log-probabilities, and routing tested by replay (2026-11-24, branch `jmarsic`; written before D24 to D27 on branch `abhi` were seen, numbered after them at the merge)
 
 *Decision.* The edge decider stays the unquantized Qwen3-VL-2B at every moment. The cloud model is Claude, consulted only where a routing rule sends a moment; the comparison that matters is routing the edge model's unsure moments against sending the same number of random moments (the project doc's "does confidence matter when calling the cloud"). A frontier model in the decider's seat for a whole run is not a system we are proposing.
 *How.* Claude returns no token log-probabilities, so `edge.backend=claude` replaces the Yes/No line of the `speak-v1` prompt with a request for a 0 to 100 score and stores it in the same fields (`ClaudeEdgeVLM` in `egogate/edge.py`; `transport=cli` uses the logged-in subscription through `claude -p`, `transport=api` an Anthropic key). The stated score is coarser than a log-probability and is a different measurement, so thresholds are never shared between backends. To test routing without re-calling the cloud for every band size and random draw, the cloud model was scored once at every val moment and used as a lookup table; `scripts/replay_routing.py` then counts a cloud call only where a rule consults it.
@@ -1139,6 +1190,13 @@ By group the 1-frame loss is largest on clue reveal (-0.13) and present in every
 - **For the architecture:** history belongs in the decider for state-change questions (tutorials) and not for repetition questions, which suggests the decider's input should depend on the kind of question. Text summaries of the scene, at least as produced by these models, should not be fed to the decider.
 
 **Caveats.** One prompt; the history prompt also adds "compare now with the earlier frames" and shows 6 images instead of 4, so "history frames" is not a pure frames-only change; group intervals unadjusted; val only; the explanation for the counting loss is an interpretation.
+
+**Follow-up: a question-aware "what changed" (variant `change_q`, 43 questions, 2026-11-24).** The neutral sentence reported some change 97.5% of the time, so the change description was rewritten to include the user's question: "what changed ... that matters for the user's question? If nothing relevant to the question changed, answer: Nothing relevant changed." Everything else as in `change`.
+- *The sentence itself is informative.* It says "Nothing relevant changed" on 52% of moments (1,038 of 1,983), and those are near an event 8.3% of the time against 24.0% for moments where it describes a relevant change (counting 16.1% against 40.9%; tutorials 2.8% against 15.1%; clue reveal 7.4% against 14.7%).
+- *The decider follows the sentence almost completely:* mean p(Yes) 0.00 after "nothing relevant changed" and 0.72 otherwise (Yes on 80% of those moments). It acts as a yes/no gate set by the sentence.
+- *Within-question AUC:* 0.581, against 0.618 for the 8B on the last 2 s (-0.038, interval [-0.093, +0.011]), 0.552 for the neutral sentence (+0.029, [-0.012, +0.069]) and 0.578 for history frames alone (+0.002). The AUC is held down by construction: half the moments are tied near p(Yes) = 0, and the ranking among the other half is weak.
+- *Scored as responses* (next section, crossing rule, 36 shared questions, F1 minus the per-question timer, repeats not punished): -2.0, +13.6, +9.9, +16.4, +17.5, +16.4 at 3 to 30%: the best of the 8B variants from 5% up, close to the 2B and below the 235B at 15 to 20%. Event hit rate 41/34 at 15% (model/chance %).
+- *Reading.* Asking about change relative to the question turns the generated text from noise into a usable filter (a relevant-change moment is about three times as likely to be near an event). It does not make the decider rank moments better within that filter. A question-aware change check looks more useful as a gate in front of a decider or matcher than as text inside the decider's prompt.
 ### Rescoring stored decider runs with model-specific thresholds (val, CPU only, 2026-11-23)
 
 **Question.** The within-question AUC compares every moment near an event with every other moment; it penalizes a model whose p(Yes) also rises at other moments where the evidence is visible, and it never asks whether the model responds at the right time once confident. Does scoring the stored runs as responses, with a threshold chosen per model, change the picture?
@@ -1167,6 +1225,332 @@ By group the 1-frame loss is largest on clue reveal (-0.13) and present in every
 - **The hit rate says something different:** for the 8B, the share of events where p(Yes) reaches tau at all is at or below chance, while the 2B, 235B and "what changed" are 6 to 10 points above. Responding at upward crossings gains through timing of the rise, not through being above tau near more events. The two views need intervals before either is trusted.
 - **Responding on crossings beats every-tick-with-cooldown** for most models and thresholds (the cooldown table is in the JSON), which supports the user's point that a model should commit when it first becomes confident.
 
+**Caveats.** 36 to 43 questions; six thresholds times two rules per model, chosen and scored on val; intervals follow below; the per-question timer is a stronger baseline than the totals-matched timer used in earlier sections, so the gaps here are not comparable with those.
+
+**Intervals** (`scripts/bootstrap_rescore.py`, output `results/cache/rescore/bootstrap_common_val.json`; the 29 counting and tutorial questions of the shared set, crossing rule, repeats not punished; F1 gap over the per-question timer with the timer averaged over 20 phases per question; 95% interval from 1,000 resamples of whole videos; * = excludes 0):
+
+| Model | 3% | 5% | 10% | 15% | 20% | 30% |
+|---|---|---|---|---|---|---|
+| 2B | +10.1* | +13.6* | +17.0* | +14.0* | +13.2* | +10.6* |
+| 2B + cues | +2.2 | +1.9 | +2.7 | +2.6 | +7.8 | +5.9 |
+| 8B | +3.9 | +2.4 | +6.0 | +5.9 | +19.6* | +15.1* |
+| 8B, 1 frame | +3.0 | +3.1 | +6.7 | +5.6* | +8.2 | +10.4* |
+| 8B, 2 frames | +3.5 | +3.4 | +7.2 | +11.6* | +13.0* | +9.8* |
+| 8B + history | +2.6 | +4.9 | +7.0 | +11.4* | +12.8* | +12.3* |
+| 8B + what changed | +5.8 | +5.8 | +11.4* | +7.5 | +9.6* | +4.8 |
+| 8B + what changed, question-aware | -1.5 | +12.0* | +11.5* | +17.3* | +16.8* | +15.1* |
+| 235B | +2.3 | +8.8* | +14.7* | **+26.5*** [+16.7, +36.6] | +23.8* | +18.2* |
+
+Paired differences of gaps: 235B minus 8B excludes zero only at 15% (+20.6 [+8.4, +33.1]); 2B minus 8B only at 5% (+11.2 [+1.1, +20.6]). With six shares looked at per pair, single cells crossing zero are weak evidence.
+
+**Reading of the intervals.** The claim that deciders scored as responses beat a timer holds with intervals for the 2B (every share), the 235B and the question-aware change variant (5 to 30%), and for most 8B variants at 15 to 30%; it does not hold for the 2B with cues, and the 8B alone needs a loose threshold (20 to 30%). Differences between models are mostly not resolved on 29 questions: the 235B is clearly ahead of the 8B at one share only.
+
+**Additions (D24 (v) and (vi), 2026-11-26): per-task recall and precision, and the re-arm rule.** Shared 36 questions, share 15%, repeats not punished; model / its per-question timer, in %:
+
+| Model | Rule | Responses | Counting recall | Counting precision | Tutorial recall | Tutorial precision | F1 gap |
+|---|---|---|---|---|---|---|---|
+| 2B | crossing | 116 | 51.6 / 35.0 | 52.5 / 33.4 | 21.8 / 14.7 | 19.6 / 10.6 | +13.3 |
+| 8B | crossing | 97 | 40.2 / 31.2 | 50.6 / 38.4 | 13.7 / 8.4 | 13.2 / 7.8 | +8.0 |
+| 8B | re-arm | 110 | 49.8 / 43.3 | 46.4 / 39.2 | 13.7 / 8.4 | 13.2 / 7.8 | +6.3 |
+| 8B + history | crossing | 73 | 40.3 / 28.3 | 54.5 / 38.5 | 16.2 / 7.5 | 25.0 / 9.3 | +12.8 |
+| 8B + what changed (question-aware) | crossing | 137 | 37.1 / 24.5 | 49.4 / 37.6 | 41.5 / 20.8 | 28.7 / 10.7 | +16.4 |
+| 235B | crossing | 112 | 57.6 / 30.9 | 67.6 / 36.9 | 38.1 / 15.8 | 31.4 / 10.4 | +25.4 |
+| 235B | re-arm | 123 | 62.2 / 34.7 | 63.1 / 36.9 | 40.1 / 15.5 | 31.1 / 9.6 | +25.2 |
+
+Re-arm minus crossing, F1 gap at the six shares: 8B 0.0 to -3.5; 8B + history 0.0 to -3.0; 2B and the question-aware variant about 0 (their p(Yes) rarely dips and recovers inside a stretch); 235B -0.6 to +0.6.
+
+**Reading.** Every model beats its timer on both recall and precision, in both tasks, so the gains are not one-sided. Recall is the weak side, most of all on tutorials (the 8B catches 14% of steps; the question-aware variant 42%, which is where its tutorial gain comes from; the 235B 38%). Re-arming inside a stretch does add counting reps (8B recall 40 to 50%), but a timer given the same extra responses gains more (31 to 43%) and precision falls, so the gap shrinks: the missed events are not mainly repetitions hidden inside long confident stretches.
+
+### The question-aware change sentence as a gate in front of a decider (val, CPU only, 2026-11-26)
+
+**Question.** Used as prompt text, the question-aware change sentence only switches the decider on or off. Is it worth more as a separate signal, a gate that ranks "relevant change" moments above the rest while the decider orders moments within each group?
+**Setup** (`scripts/build_change_gate.py`, no model calls). Score = (gate + p(Yes)) / 2 from the stored change_q sentences and each decider's stored p(Yes) at the same tick; "gate only" is the sentence alone. Stored as decider caches (`results/cache/decider/gate_changeq__*`), so the same comparisons and rescoring apply.
+
+| Comparison (within-question AUC) | n | A | B | B - A | 95% interval |
+|---|---|---|---|---|---|
+| 8B prompt-text version (change_q) vs gate + 8B | 43 | 0.581 | 0.632 | **+0.051** | [+0.011, +0.098] |
+| 8B alone vs gate + 8B | 43 | 0.618 | 0.632 | +0.014 | [-0.011, +0.032] |
+| 2B alone vs gate + 2B | 43 | 0.614 | 0.641 | +0.026 | [-0.003, +0.050] |
+| 235B alone vs gate + 235B | 36 | 0.666 | 0.663 | -0.003 | [-0.038, +0.028] |
+| 8B alone vs gate only | 43 | 0.618 | 0.600 | -0.018 | [-0.075, +0.037] |
+
+By group, the gate helps every decider on tutorials (8B +0.048 [+0.025, +0.070]; 2B +0.087 [+0.049, +0.129]; 235B +0.047 [+0.016, +0.091]) and is neutral to harmful on everyday-object counting (235B -0.066 [-0.127, -0.013]). Scored as responses (table above, rescoring JSON), the gated versions are not different from their deciders alone except in single cells of mixed sign (gate + 8B minus 8B: +7.6 [+1.3, +15.7] at 15%, -6.0 at 20%); the gate alone is +10.7 [-0.4, +21.2] at every share (it is binary).
+
+**Reading.** The same sentence is worth more as a separate signal than as prompt text (+0.05 AUC). As a gate it adds little on top of a decider overall, but consistently helps on tutorials, the state-change questions where history also helped, and does not help on counting. A gate that the matcher or the decider consults only for state-change questions is plausible; a gate for everything is not supported. Group intervals unadjusted.
+### A video-native embedder: X-CLIP in place of Ops-MM and SigLIP2 (val, 38 questions, 2026-11-26)
+
+**Question.** Ops-MM and SigLIP2 summarise what is in a clip and barely move when the event happens. Does an embedder trained on video-text pairs, which models the frames of a clip jointly (cross-frame attention and a multi-frame integration transformer), separate event steps better?
+**Setup** (`scripts/run_embed_xclip.py`). `microsoft/xclip-large-patch14` (fp16, 2.3 GB peak on the laptop GPU, 13 minutes for val), 8 frames over the last 2 s (4 fps) on exactly the steps of the Ops-MM cache, with the same edge-model cues and the oracle cues. X-CLIP's own similarity conditions the text embedding on each clip (video-specific prompting), which makes the text vector change from step to step; a second run (`--text plain`) uses the plain projected text embedding (checked to equal the text projection of the pooled output), the same vector for every clip.
+
+| Comparison (within-question AUC, best cue) | X-CLIP | Ops-MM | X-CLIP - Ops-MM | 95% interval |
+|---|---|---|---|---|
+| Edge cues, clip-conditioned text | 0.526 | 0.624 | -0.099 | [-0.186, -0.015] |
+| Edge cues, plain text | 0.528 | 0.624 | -0.096 | [-0.177, -0.018] |
+| Oracle cues, plain text | 0.580 | 0.608 | -0.028 | [-0.115, +0.055] |
+
+SigLIP2 against X-CLIP (conditioned): -0.091 [-0.192, +0.007]. Conditioned against plain: +0.004 [-0.046, +0.053]. Label radius (AUC for steps within R s of an event, R = 2 to 15 s): flat at 0.50 to 0.55 for both X-CLIP runs. By group, X-CLIP is lowest on everyday-object counting (0.38 to 0.43) and tutorials (0.54 to 0.59); the clue-reveal differences (4 questions) change sign between runs.
+
+**Reading.** X-CLIP is worse than both image-text embedders, near chance, and the clip-conditioned text is not the reason (plain text gives the same). A plausible reason, not tested: it was trained on Kinetics-style action labels ("playing tennis"), which name the activity of a whole clip, and the activity is constant through the event, the same failure as the scene summaries of the other embedders. A video model that encodes motion is therefore not by itself a fix; the comparison the matcher needs (this moment against the moments around it) is not what any of these embedders is trained for. Matcher work stays on SigLIP2 (D24, Stage 0c).
+
+### D24 Stage 0: the 8B's cues, from the question alone and with frames (val, 2026-11-26)
+
+**Cues** (`scripts/write_cues_8b.py`, 43 calls each). Question only (`results/cache/cues/qwen3-vl-8b-instruct__text`): concrete action cues ("Athlete's foot lifts off sandy runway, airborne over pit."). With 5 frames from the start (`__frames5`): specific to the scene, but for many sports clips the first 5 s are a title card, and the cues describe it ("Text 'DISCUS THROW' appears on black screen."), despite the instruction to describe what will change.
+**Matcher** (`scripts/score_cueset_siglip.py`, SigLIP2 frame vectors, 2 s windows, within-question AUC, 38 questions):
+
+| Cue set | AUC | vs 2B cues | 95% interval |
+|---|---|---|---|
+| 2B, question only (D18) | 0.618 | reference | |
+| 8B, question only | 0.585 | -0.032 | [-0.093, +0.028] |
+| 8B, with 5 frames | 0.521 | -0.097 | [-0.165, -0.029] |
+
+8B with frames against 8B question only: -0.065 [-0.133, -0.000], lower on tutorials (-0.12) and sports counting (-0.13, the title cards). **Reading.** For the matcher, the larger writer does not help (consistent with step A: wording is not the limit), and grounding the writer in the opening frames hurts, partly because the opening frames are not representative. Whether either cue set is better for the 8B's own cue-presence check (signal C) is Stage 1.
+### D24 Stages 1 to 3: separate signals and their combinations (val, 2026-11-26)
+
+**Runs.** C, cue presence (`scripts/run_cue_presence.py`, one 8B call per cue per tick, about 6,000 calls per cue set): `results/cache/decider/qwen3-vl-8b-instruct__cuepresence__qwen3-vl-8b-instruct__{text,frames5}/`. G, graded change gate (`run_decider_history.py --variant gate_q`, about 2,000 calls): `results/cache/decider/qwen3-vl-8b-instruct__history_gate_q__*/`. Analysis `scripts/d24_combine.py`, output `results/cache/rescore/d24_val.json`. All 43 questions; moments from 5 s; counting and tutorials (36) are the main result.
+
+**Stage 1, each signal alone** (counting + tutorials; within-question AUC with the paired difference from D; rescue = share of the 66 events D misses at its 15% threshold that the signal catches at its own 15% threshold, against chance; correlation with D across moments):
+
+| Signal | AUC | vs D | Rescue / chance | Corr. with D |
+|---|---|---|---|---|
+| D, 8B decider | 0.631 | reference | | |
+| H, decider with history frames | 0.590 | -0.041 [-0.096, +0.009] | 9% / 23% | +0.64 |
+| C, cue presence, question-only cues | 0.624 | -0.007 [-0.059, +0.052] | 14% / 16% | +0.51 |
+| C, cue presence, frame-grounded cues | 0.533 | -0.098 [-0.199, -0.003] | 18% / 21% | +0.27 |
+| G, graded change gate | **0.661** | +0.030 [-0.025, +0.082] | 24% / 29% | +0.64 |
+| S, SigLIP2 similarity (8B cues) | 0.624 | -0.007 [-0.089, +0.080] | 27% / 24% | +0.26 |
+| S rise | 0.598 | -0.033 [-0.108, +0.038] | 33% / 27% | +0.13 |
+| D rise | 0.603 | -0.028 [-0.083, +0.032] | 26% / 32% | +0.57 |
+
+G alone on all 43 questions against D: 0.630 vs 0.618 (+0.011 [-0.034, +0.053]); on tutorials **0.744** vs 0.659 (+0.085 [+0.021, +0.141]), the best single signal on tutorials so far. Clue reveal (7 questions): all signals 0.40 to 0.63, no reliable differences.
+
+**Stage 2, fixed combinations** (counting + tutorials, crossing rule, repeats not punished, F1 gap over the per-question timer; difference from D at the same share, 95% interval; full table in the JSON):
+- *(i) log-odds vote* and *(iii) gate nudge*: AUC 0.638 to 0.670 against 0.631 (gate nudge w = 0.5: +0.039, not significant). Scored as responses, at 15% every variant is +2 to +7 above D with intervals that include zero (best: vote w = 0.25, +7.0 [-0.9, +13.6]); at 30% most are 4 to 8 below D, several significantly. No combination is reliably better than D.
+- *(ii) evidence lowers the bar, as pre-registered*: invalid. The 8B's threshold is p(Yes) >= 0.037, and alpha (0.1 to 0.3) was set in probability units without knowing that scale, so the bar falls below zero, the decider sits above it for long stretches, and the crossing rule responds once per stretch: events caught fall from 34.7% to 10 to 16%. *Post hoc, on a percentile scale* (D's percentile against 0.85 - alpha * E): events caught rise to 44 to 49% with more false alarms (1.6 to 2.2 per minute against 1.4), and at the same number of responses it equals D alone (alpha 0.2: F1 gap over the timer +19.7 [+12.9, +26.5] against +19.7 [+12.8, +26.9] for D at a matched share). The extra events come from responding more, not from the evidence.
+- *(iv) two thresholds* (D at its 5% threshold alone, or at 15% with C or G agreeing): catches 30.6% of events with 0.98 false alarms per minute, against 34.7% and 1.39 for D at 15% (and 14.6%, 0.53 for D at 5% alone); F1 equal to D (-0.1). Fewer false alarms for slightly fewer events, no net gain.
+
+**Stage 3, learned weights** (leave-one-video-out, 39 folds): held-out AUC 0.633 against 0.631 (+0.002 [-0.034, +0.034]); F1 against D under the same cross-validation (threshold chosen inside each fold for both): +4.2 [-0.4, +8.8]. Mean standardised weights: D +0.84, G +0.17, S +0.16, C -0.03, D rise -0.04 (stable across folds). (A first version compared the learned model, with its threshold chosen per fold, against D at a fixed 15% and showed +15.2; that came from the threshold, not the weights, and was replaced by the fair comparison.)
+
+**Reading.** Measured as separate signals, the other evidence does not add reliably to the 8B decider on counting and tutorials. The best extra signal is the graded change gate (best alone on tutorials, the largest learned weight after D); similarity carries a little independent information (low correlation with D, weight +0.16); cue presence adds nothing (weight about 0), and frame-grounded cues are worse than question-only ones. Lowering the bar catches more events only by responding more. Stage 4 (stability) is not warranted by these results. With 36 questions the intervals are wide; the consistent direction (G and S positive, C nothing) is the most that can be read.
+
+### D25 A: routing uncertain moments from the 8B to the 235B, the first Gate 3 test (val, CPU, 2026-11-26)
+
+**Setup** (`scripts/d25_route_cusum.py`, output `results/cache/rescore/d25_val.json`; as fixed in D25). The 29 counting and tutorial questions both models have (1,385 moments). Each model's p(Yes) as its percentile among its own moments; a budget of moments takes the 235B's percentile. Routers: *uncertain* (8B moments nearest its 15% threshold), *gate* (change gate high while the 8B is below its threshold), *random* (20 seeds). Responses at the 15% share of the combined score (crossing rule, repeats not punished); F1 gap over the per-question timer; router minus random with a video-level 95% interval.
+
+| Moments routed to the 235B | Random: AUC, F1 gap | Uncertain: AUC, F1 gap | Uncertain minus random | Gate: F1 gap | Gate minus random |
+|---|---|---|---|---|---|
+| 0% (8B everywhere) | 0.609, +8.9 | | | | |
+| 5% | 0.611, +9.4 | 0.604, +13.7 | +4.4 [-1.8, +11.2] | +6.9 | -2.5 [-8.2, +3.5] |
+| 10% | 0.611, +8.3 | 0.604, +15.9 | +7.6 [-0.6, +16.1] | +7.7 | -0.6 [-5.4, +4.4] |
+| 20% | 0.614, +8.8 | 0.635, +14.8 | +6.0 [-0.3, +14.1] | +8.8 | +0.0 [-6.4, +6.0] |
+| 30% | 0.619, +9.8 | 0.643, +17.1 | **+7.3 [+0.5, +15.0]** | +8.6 | -1.2 [-7.9, +5.6] |
+| 50% | 0.615, +11.8 | 0.646, +21.1 | **+9.3 [+3.0, +15.8]** | +8.6 | -3.2 [-9.6, +2.3] |
+| 100% (235B everywhere) | 0.658, +20.4 | | | | |
+
+**Reading.** Routing by the 8B's own uncertainty beats random routing at the same number of cloud calls, with intervals that exclude zero at 30 and 50% and just include it at 10 and 20%. Sending half the moments matches sending all of them (+21.1 against +20.4), and at 10% the routed system already recovers about 60% of the 235B's gain over the 8B. This is the first result in the project for its central question: the edge model's confidence is informative enough to choose which moments to escalate. Routing moments the change gate flags but the decider does not is no better than random. **Caveats.** 29 questions on val (7 sports questions missing from the 235B run); the budget levels and the 15% share were fixed in advance but scored on the same split; "uncertain" here means near the threshold in percentile, and calibration (temperature scaling) was not applied; the cost counted is cloud calls, not latency or video sent.
+
+### D25 B: CUSUM change-point responses (val, CPU, 2026-11-26)
+
+CUSUM on the mean within-question percentile of D, G and S, or of D alone, with h set to match the 8B's response count at the 5, 15 and 30% shares (36 counting and tutorial questions; gap over the per-question timer minus that of D alone at the same count): D, G, S: +4.4 [-3.9, +12.3], -4.4 [-13.7, +4.7], -5.3 [-13.2, +3.0]; D alone: +1.1 [-6.2, +8.5], **-9.4 [-19.2, -0.1]**, **-12.2 [-20.8, -2.7]**. **Reading.** Accumulating evidence until a change point does not beat responding when the decider crosses its threshold, and on the decider alone it is worse: its brief rises are the signal, and accumulation delays or merges them. Not pursued further.
+
+### D25 C: signals aimed at finding more events, C1 to C4 (val, 2026-11-26)
+
+**Runs** (`scripts/run_event_signals.py`, 8B through the API, about 2,000 calls each): C1 fixed goal `results/cache/decider/qwen3-vl-8b-instruct__signal_goal/` (goal sentences in `results/cache/cues/qwen3-vl-8b-instruct__goal/`), C2 before/after `..._signal_beforeafter/`, C3 anticipation `..._signal_anticipate/`. Analysis `scripts/d25_event_signals.py`, output `results/cache/rescore/d25_event_signals_val.json`. 43 questions, moments from 5 s; counting + tutorials (36) unless stated.
+
+| Signal | AUC (D 0.631) | Tutorials (D 0.655) | Clue reveal (D 0.474) | Rescue / chance | Alone: F1 gap over the timer at 15% (D +8.9) | vs D at 15% |
+|---|---|---|---|---|---|---|
+| C1 fixed goal, p(goal) | 0.643 (+0.012 [-0.061, +0.090]) | 0.605 (-0.050) | 0.442 | 17% / 20% | +14.1 | +5.2 [-4.2, +13.5] |
+| C1, rise over 4 s | 0.600 (-0.031) | 0.563 (**-0.092**) | 0.575 | 18% / 22% | +8.1 | -0.8 |
+| **C2 before/after** | **0.677** (+0.046 [-0.022, +0.114]) | **0.746 (+0.091)** | 0.348 | 18% / 25% | **+19.2** | **+10.3 [+2.1, +18.0]** |
+| C3 anticipation | 0.641 (+0.010 [-0.034, +0.056]) | 0.683 (**+0.027**) | 0.478 | 27% / 27% | +17.2 | +8.3 [-0.3, +16.0] |
+
+Bold differences have intervals that exclude zero (tutorial differences: 12 questions, unadjusted). **Union rule** (respond when D crosses its threshold at a share s/2 or the signal at s/2), against D alone at the same number of responses, s = 10, 20, 30%: C1 +3.1, -4.6, -6.0; C1 rise +0.4, **-13.1**, -1.0; C2 +3.1, **-12.0**, -1.7; C3 +0.3, **-9.1**, +1.4. Events caught by the union rules (21 to 49%) never exceed D's at the same response count, and the false-alarm rates are similar. (On this data D's own response count is not monotone in its threshold, because long stretches above it merge into one crossing, so "D at the same number of responses" sometimes sits at an unusual share.)
+
+The goal sentences describe visible states but invent details when the question is generic ("a hand holds up a phone, screen facing the camera" for every "showing something to the camera").
+
+**Reading.** None of the three finds the events the decider misses: rescue rates are at chance and no union rule catches more events at equal cost. But **the before/after comparison is a better decider than the decider**: asked to compare a clip from about 5 s ago with the last 2 s ("did something happen in between that answers the question?"), the 8B scores +10.3 F1 [+2.1, +18.0] above its own "is now the moment?" at the same share, and 0.746 against 0.655 on tutorials. Anticipation points the same way, more weakly. With the graded change gate (G, 0.744 on tutorials), the two best signals in the project both ask about a **change relative to the question** rather than about the current frames, which matches the literature's view that comparison is easier than absolute judgement for small models. A fixed goal state written from text does not help, and its rise is worse. The natural next step is to use the before/after question as the decider (not as an extra signal) and test it on ProactiveVideoQA EGO.
+
+**C4, rolling goal** (`scripts/run_rolling_goal.py`, `results/cache/decider/qwen3-vl-8b-instruct__signal_rollinggoal/`, 2,047 calls; the run stopped once on an empty API response, now retried in the backend, and resumed). Counting + tutorials: rise of p(goal) under the same goal (the primary signal) AUC **0.514** against D 0.631 (**-0.117 [-0.196, -0.038]**) and against the fixed goal's rise **-0.085 [-0.171, -0.010]**; p(goal) 0.610 (-0.021); progress 0.552 (**-0.079**); tutorials 0.53 to 0.60, all below D. Rescue at chance; union rules no better than D at the same number of responses (-5.8 to +4.8, none significant). Alone, progress scores +16.7 F1 over the timer at 15% (vs D +7.8 [-3.7, +18.9]), not significant and at odds with its AUC. **What happened:** both risks named in the settings. The goal chases the scene: in the bike-patch tutorial it was rewritten 16 times in 100 s, cycling through near-identical states ("hand presses patch firmly onto puncture site", "... onto inner tube surface", "... onto glued area"), and each rewrite resets the rise; and the "not yet visible" states are so specific that the check says yes on only 6% of ticks. **Reading.** Re-grounding the goal in recent frames makes it concrete, but a goal rewritten from what is on screen describes the next instant of the current action, not the state that answers the question, so it neither accumulates nor anticipates. Not run on EGO.
+
+### Recall at equal false-alarm rates, across all stored runs (CPU, 2026-11-26)
+
+**Why.** Recall is the property that matters most for this project (a router can only escalate events the edge model notices), and recall alone rewards responding more. `scripts/recall_summary.py` (output `results/cache/rescore/recall_summary.json`) sweeps each model's threshold (crossing rule) and reports the highest share of events caught (a response within 2 s; repeats not punished) with at most 1 and at most 2 false alarms per minute (a false alarm = a response with no event within 2 s). A timer is swept the same way. No intervals; the threshold grid is coarse (70 shares) and the 8B's response count is not monotone in its threshold, so single cells can jump by several points.
+
+| Recall at <= 1 / <= 2 false alarms per minute | OVO counting + tutorials (36) | OVO tutorials only (12) |
+|---|---|---|
+| Timer (no model) | 6.2 / 20.1% | 12.2 / 24.4% |
+| 2B decider | 40.3 / 45.1% | 19.5 / 31.7% |
+| 2B + cues in prompt | 27.8 / 36.8% | 9.8 / 24.4% |
+| **8B decider** | **34.7 / 53.5%** | 19.5 / 39.0% |
+| 8B, 1 frame | 47.2 / 47.9% | 9.8 / 26.8% |
+| 8B + history frames | 27.1 / 43.1% | 24.4 / 36.6% |
+| 8B + "what changed" in prompt | 18.8 / 30.6% | 12.2 / 34.1% |
+| 8B + question-aware "what changed" in prompt | 20.8 / 34.0% | 22.0 / 29.3% |
+| G, graded change gate (alone) | 18.1 / 36.8% | 26.8 / 41.5% |
+| C, cue presence (alone) | 26.4 / 31.2% | 17.1 / 34.1% |
+| C1, fixed goal (alone) | 22.9 / 30.6% | 29.3 / 29.3% |
+| **C2, before/after (alone)** | 24.3 / 50.0% | **24.4 / 51.2%** |
+| C3, anticipation (alone) | 35.4 / 53.5% | 22.0 / 46.3% |
+| C4, rolling goal (alone) | 18.8 / 34.0% | 19.5 / 34.1% |
+| 235B decider (29 questions) | 37.7 / 49.1% | |
+
+ProactiveVideoQA EGO (60; an event is a reply interval, caught by a response inside it): timer 49.3 / **71.8%**, 8B decider **58.1 / 59.7%**.
+
+**Reading.**
+- Every model catches far more events than a timer at a strict budget (<= 1 false alarm per minute: about 20 to 47% against 6%), but **no change since the plain deciders raised recall on counting and tutorials together**: the 8B and 2B deciders are at or near the top (35 to 54%), and every prompt addition (cues, "what changed") lowers recall, as it lowered ranking.
+- On **tutorials**, the step questions where recall was weakest, the change-type signals raise it at 2 false alarms per minute: before/after 51% and anticipation 46% against 39% for the 8B decider, the graded change gate 42% (12 questions; indications only).
+- The 235B catches no more than the 8B at these budgets on its 29 questions: its advantage is in precision and ranking, not in finding more events.
+- **On EGO the 8B's recall saturates at about 60%:** allowing a second false alarm per minute adds almost nothing, and a timer allowed 2 false alarms per minute catches more intervals (72%). With about 5 reply intervals per question covering a third of the clip, the decider stays above its threshold over long stretches, and one upward crossing covers a stretch that spans several intervals. A response rule that re-fires within a long confident stretch (the re-arm rule, which did not help on OVO's point events, or a minimum response rate while confident) is the obvious test for EGO.
+
+**Started 2026-11-26 (settings fixed before results):** the before/after question as the decider, and the graded change gate, on the same 60 ProactiveVideoQA EGO questions (`run_event_signals.py --kind beforeafter` and `run_decider_history.py --variant gate_q`, each with `--set data.video_root=data/raw/proactivevideoqa/EGO/videos`; about 10,800 calls each). Scored exactly as the 8B decider there: `score_intervals.py` (AUC, interval F1 over the per-question timer at 5, 15 and 30%) and recall at <= 1 and <= 2 false alarms per minute.
+
+**Result, graded change gate on EGO** (10,800 calls): AUC **0.752** against 0.743 for the 8B decider; interval F1 52.7 / 59.3 / 57.9 at 5 / 15 / 30%, gap over the per-question timer **+26.2 [+19.3, +33.5] / +23.0 [+16.5, +30.0] / +15.1 [+9.0, +21.3]** against the decider's +17.8 / +19.4 / +12.4 (the paired difference is not yet computed).
+
+**Response rules that speak again during a long confident stretch (EGO, CPU on the stored runs).** Recall of reply intervals at <= 1 / <= 2 / <= 3 false alarms per minute:
+
+| Model | Rule | Recall |
+|---|---|---|
+| Timer | | 49.3 / 71.8 / 80.9% |
+| 8B decider | upward crossing only | 58.1 / 59.7 / 59.7% |
+| 8B decider | re-arm (D24 (v)) | 63.8 / 78.5 / 84.2% |
+| 8B decider | crossing, then every 6 s while above tau | 57.4 / 83.6 / 86.6% |
+| 8B decider | crossing, then every 10 s while above tau | 60.4 / 79.9 / 86.2% |
+| graded change gate | upward crossing only | 63.1 / 63.1 / 63.1% |
+| graded change gate | re-arm | 72.1 / 79.2 / 79.2% |
+| graded change gate | crossing, then every 6 s while above tau | **73.5 / 88.3 / 92.3%** |
+| graded change gate | crossing, then every 10 s while above tau | 74.2 / 85.9 / 88.3% |
+
+**Reading.** On EGO the recall ceiling of about 60% was the response rule, not the model: answering once per stretch above the threshold misses the several reply windows inside a long stretch. Re-arming, or repeating every 6 to 10 s while still confident, raises the 8B's recall at 2 false alarms per minute from 60% to 79 to 84%, above the timer's 72%, and the change gate with a 6 s repeat reaches 88% (92% at 3 per minute). The re-arm rule was fixed in advance (D24 (v)); the "every k s while above" rule and its two values were added after the EGO saturation was seen, so they are exploratory until confirmed on other questions. On OVO's single-moment events re-arming did not help, so the rule should depend on the kind of question (one moment vs an ongoing activity). No intervals on these recall figures yet.
+
+**Result, before/after as the decider on EGO** (10,800 calls; the run reached the 2-hour background limit at 59 of 60 questions and was resumed): AUC 0.749; interval F1 41.1 / 57.6 / 56.3, gap over the per-question timer +18.1 [+11.1, +25.1] / +21.1 [+14.4, +28.3] / +15.2 [+9.1, +21.3]. Recall of reply intervals at <= 1 / <= 2 / <= 3 false alarms per minute: crossing only 58.7 / 58.7 / 58.7%; re-arm 71.5 / 81.2 / 82.6%; every 6 s while above 70.5 / 85.2 / 92.3%; every 10 s 70.8 / 83.9 / 87.6%. Paired within-question AUC against the 8B decider (60 questions): change gate +0.009 [-0.012, +0.030], before/after +0.005 [-0.013, +0.023].
+
+**Reading (EGO).** On egocentric activity questions the three ways of asking (is now the moment, did something relevant change, did something happen between 5 s ago and now) rank moments about equally (0.743 to 0.752, differences within noise), unlike OVO tutorials where the change questions were clearly better; the change gate has the largest F1 gaps (+15 to +26). The large recall gain on EGO comes from the response rule: whichever question is asked, answering again while confident lifts recall at 2 false alarms per minute from about 60% to 84 to 88%.
+
+### D26 checks on existing runs: recall intervals, precision of the re-firing rules, target type, calibration (CPU, 2026-11-27)
+
+`scripts/d26_checks.py`, outputs `results/cache/rescore/d26_*.json`. Same 60 EGO questions and OVO val counting + tutorials; 1,000 video resamples.
+
+**Recall intervals (EGO, recall at <= 2 false alarms per minute, the threshold re-chosen in each resample).** Re-firing minus crossing: 8B decider re-arm **+18.8 [+11.5, +25.5]**, every 6 s **+23.8 [+13.3, +30.1]**, every 10 s +20.1 [+13.1, +25.7]; change gate +16.1 to **+25.2 [+16.5, +31.9]**; before/after +22.5 to **+26.5 [+18.7, +32.8]**. Re-firing minus the timer: 8B every 6 s **+11.7 [+1.9, +21.3]** (re-arm +6.7 [-0.0, +17.4], every 10 s +8.1 [+0.0, +18.2]); change gate +7.4 to **+16.4 [+10.9, +24.4]**; before/after +9.4 to +13.4, all intervals above zero. At <= 1 false alarm per minute the re-firing gains are smaller and mostly not significant for the 8B (-0.7 to +5.7), significant for the change gate and before/after with re-arm or every 10 s (+9 to +13). Timer: 49.3% [42.7, 56.7] and 71.8% [64.5, 77.2].
+
+**Precision and F1 of the re-firing rules (EGO, interval F1 with repeats not punished, gap over the per-question timer).** Re-firing does not lower precision; at the 30% share it raises it and the F1 gap: 8B 46.7% -> 53.6% precision, gap +12.4 -> **+18.2 [+13.3, +23.8]** (every 6 s); change gate 53.6% -> 59.9%, +15.1 -> **+22.2 [+16.5, +28.4]**; before/after 52.0% -> 59.1%, +15.2 -> **+22.2 [+17.1, +27.7]**. At the 5 and 15% shares the rules are within a point of crossing. The extra responses land inside reply intervals at least as often as the first ones.
+
+**Target type.** EGO scored with point targets (each reply interval's start, +/- 2 s): AUC 8B 0.624, change gate 0.652, before/after 0.636 (against 0.743 to 0.752 with interval targets); F1 gaps over the timer at 15% +7.8 [+3.8, +11.9], **+13.0 [+8.0, +18.4]**, +9.9 [+5.1, +15.3], precision 11 to 16%. OVO val counting + tutorials scored with windows of +/- 4 s and +/- 8 s around each event: AUC 0.634 to 0.679 (against 0.631 at +/- 2 s), F1 gaps +10.4 to +15.2, all intervals above zero. **Reading.** Most of EGO's higher AUC comes from its targets: with point targets EGO looks like OVO (about 0.62 to 0.65), and widening OVO's targets raises it only slightly. The edge model detects ongoing relevant activity well and the exact onset of an event only modestly, on both benchmarks; the change gate is the best at onsets on EGO.
+
+**Calibration (leave-one-video-out; per-moment label = inside a target window; ECE with 10 bins).** Raw p(Yes) is far off: EGO 8B mean p 0.035 against a base rate of 36% (ECE 0.326); OVO 2B mean p 0.648 against 16% (ECE 0.485); change gate ECE 0.244 (EGO) and 0.559 (OVO). Temperature scaling alone helps the 8B (ECE 0.086 EGO, 0.023 OVO) but not the 2B or the change gate (0.16 to 0.29), because their base rate is wrong, not only their spread. Platt scaling (a * logit + b) brings every run to ECE **0.011 to 0.036**, with reliability close to the diagonal where there are enough moments (EGO 8B: predicted 0.55 / observed 0.55, 0.65 / 0.63, 0.74 / 0.71). **Reading.** The models' probabilities are not meaningful as given, but a two-parameter calibration fitted on other videos makes them so; routing by confidence (D25 A) should use calibrated scores.
+
+### D26 confirmation, part 1: the OVO test split (56 questions, used once, 2026-11-27)
+
+`scripts/d26_ovo_test.py`, output `results/cache/rescore/d26_ovo_test.json`. The three runs (8B decider D, change gate G, before/after BA) were interrupted once by the API key's spending limit and resumed from their stored decisions; all 56 questions complete. Scored exactly as fixed in D26 (counting + tutorials, 38 questions; tutorials 13; crossing rule; repeats not punished; 2,000 video resamples).
+
+| | OVO test | OVO val (for comparison) |
+|---|---|---|
+| D, F1 gap over the per-question timer at 5 / 15 / 30% | +6.8 [+1.0, +12.6] / **+16.5 [+9.3, +23.9]** / **+13.8 [+6.3, +21.4]** | +2.1 / +9.1 / +18.6 |
+| BA minus D, F1 gap at 5 / 15 / 30% | +4.4 [-3.9, +11.4] / **-6.1 [-13.8, +1.1]** / -4.8 [-12.9, +3.3] | +6.9 / **+10.0 [+1.9, +17.9]** / +4.2 |
+| G minus D, F1 gap at 5 / 15 / 30% | +5.4 / -6.8 / +5.5 (all intervals include 0) | +6.8 / +2.0 / -6.4 |
+| Within-question AUC, counting + tutorials: D / BA / G | 0.678 / 0.641 / 0.672 | 0.646 / 0.673 / 0.663 |
+| Tutorials AUC: BA minus D | **+0.075 [+0.006, +0.145]** | +0.090 [+0.047, +0.134] |
+| Tutorials AUC: G minus D | +0.048 [-0.020, +0.112] | +0.085 [+0.021, +0.141] |
+
+**Verdicts (claims fixed in D26 before the runs).** **T1 confirmed:** the 8B decider beats a per-question timer with the same number of responses (+16.5 and +13.8 at the 15 and 30% shares, intervals above zero). **T2 failed:** before/after does not beat the decider at the 15% share on test (-6.1, interval [-13.8, +1.1]); the +10.0 on val did not replicate. **T3 confirmed for before/after** (tutorials +0.075, interval above zero) **and not for the change gate** (+0.048, interval includes zero; same direction as on val).
+
+**Reading.** The edge decider's advantage over a timer on exact-moment questions holds on unseen questions, and is larger on test than on val. The claim that the before/after question is a better decider overall was a val result that does not hold; what holds is narrower: comparing before and after helps on tutorial steps (state changes). The change gate's tutorial advantage points the same way but is not established. The EGO part of D26 is still running.
+
+### D26 part 2 (PRELIMINARY) and D27 (PRELIMINARY): runs stopped when the OpenRouter account ran out of credits (2026-11-27)
+
+The fresh EGO runs stopped at 29 to 33 of 100 questions and the Gemini run at 21 of 60 (error 402, account credits; everything stored is kept and the runs resume when credits are added). The numbers below use only the questions finished in every run involved; they are preliminary, with wide intervals, and the claims are not decided until the runs finish.
+
+**D26 on the fresh EGO sample, 29 questions finished by all three runs.** AUC: decider 0.709, change gate 0.730, before/after 0.728 (first sample: 0.743 / 0.752 / 0.749). Interval F1 gap over the per-question timer at 5 / 15 / 30%: decider +10.7 [+4.4, +18.0] / **+16.6 [+7.8, +25.8]** / +10.1 [-0.9, +22.4]; change gate +11.9 / **+20.5 [+11.2, +30.0]** / +12.4; before/after +7.0 / +19.8 / +19.4. Recall at <= 2 false alarms per minute: crossing 65.9 / 63.8 / 67.4%, every 6 s while above **85.5 / 87.0 / 87.7%**, timer 78.3%; every 6 s minus crossing **+19.6 [+5.0, +27.4]** (decider), +23.2 (gate), +20.3 (before/after), all intervals above zero; every 6 s minus the timer +7.2 [-5.7, +18.9] (decider), +8.7 [-0.8, +18.1] (gate), +9.4 [+0.0, +19.8] (before/after). Change gate minus decider, F1 gap at 15%: +3.9 [-4.2, +12.5].
+**Preliminary reading of the claims.** E1 (decider beats the timer at 15%): holds so far. E2 (every 6 s beats crossing, and beats the timer, at <= 2 false alarms per minute): the first part holds so far (+19.6, interval above zero); the second does not yet (the timer is stronger on these 29 questions, 78% against 72% on the first sample, and the interval includes zero). E3 (gate not lower than decider): holds so far (+3.9).
+
+**Second preliminary read (2026-11-27 evening; runs resumed after the session stopped them, still running).** Decider finished on 62 of the 100 fresh questions, change gate on 51.
+- **E1** (62 questions): AUC 0.750; interval F1 gap over the per-question timer +13.6 [+6.9, +20.7] / **+18.4 [+12.8, +24.4]** / +12.5 [+5.9, +19.2] at 5 / 15 / 30%. Holds.
+- **E2** (62 questions, recall at <= 2 false alarms per minute): crossing 68.1% [60.9, 76.5], re-arm 83.2%, every 6 s **86.4% [77.2, 90.9]**, every 10 s 86.0%, timer 75.3% [68.2, 82.0]. Every 6 s minus crossing **+18.3 [+7.3, +24.7]**; every 6 s minus the timer **+11.1 [+0.4, +19.3]**; re-arm (fixed in advance) minus the timer +7.9 [+1.1, +15.9]; every 10 s minus the timer +10.8 [+3.7, +18.5]. Both parts of E2 now hold, with intervals above zero.
+- **E3** (51 questions): change gate minus decider, F1 gap: +2.5 [-4.1, +8.8] / +2.6 [-3.1, +8.5] / +3.2 [-3.8, +10.6] at 5 / 15 / 30%. "Not lower" holds (positive at every share); "better" is not shown.
+
+**Final, E1 and E2: all 100 fresh questions (2026-11-28; the decider run was resumed several times after the spending limit, the account credits, the session ending and the 2-hour background limit; every decision is the original prompt and settings).**
+- **E1 confirmed.** AUC 0.732 (first sample 0.743). Interval F1 gap over the per-question timer: +14.4 [+9.4, +19.5] / **+19.1 [+14.3, +24.1]** / +14.1 [+9.2, +19.2] at 5 / 15 / 30%.
+- **E2 confirmed.** Recall at <= 2 false alarms per minute: crossing 66.4% [60.5, 74.0]; re-arm 81.1%; every 6 s **82.0% [75.5, 87.0]**; every 10 s 82.4%; timer 72.6% [66.7, 78.3]. Every 6 s minus crossing **+15.6 [+8.5, +20.9]**; every 6 s minus the timer **+9.4 [+2.2, +15.4]**. The rule fixed in advance (re-arm) also beats both: minus crossing +14.7 [+8.7, +20.2], minus the timer +8.5 [+3.1, +14.2]. At <= 1 false alarm per minute the re-firing rules do not beat crossing (-4.2 to +0.9), and every 10 s and re-arm still beat the timer (+11.4 and +12.5).
+- **E3 (final, 100 questions): the change gate is not lower than the decider; it is not shown to be better.** Change gate AUC 0.743 against 0.732 (+0.011 [-0.008, +0.031]); interval F1 gap over the timer +16.5 / +20.1 / +14.8 against the decider's +14.4 / +19.1 / +14.1; gate minus decider **+2.1 [-2.3, +6.5] / +1.0 [-3.0, +5.1] / +0.6 [-3.8, +5.3]** at 5 / 15 / 30%: positive at every share, every interval includes zero, lower bounds within 4 F1 points. Change gate recall at <= 2 false alarms per minute: crossing 66.8%, every 6 s **86.0% [81.6, 90.1]**; every 6 s minus crossing +19.2 [+14.2, +23.5], minus the timer **+13.4 [+7.2, +19.3]**.
+
+**D26 summary.** OVO test: T1 confirmed; T2 failed; T3 confirmed for before/after, not established for the change gate. Fresh EGO (100): E1 confirmed (+19.1 F1 over the timer); E2 confirmed (recall 66% to 82% for the decider and 67% to 86% for the change gate at 2 false alarms per minute, above the timer's 73%); E3 confirmed in its stated form (not lower; equivalent within the intervals). The edge model's advantage over a no-skill baseline and the recall gain from re-firing while confident hold on data no setting was chosen on; the claims that one question is better than another hold only for before/after on state-change (tutorial) questions.
+
+**D27, partial: 21 of the first 60 EGO questions with Gemini's verdict at every tick** (3,780 ticks; cost of cloud everywhere on them $1.35; 3 ticks blocked by Gemini's safety filter). Edge: the 8B decider, Platt-calibrated leave-one-video-out, threshold at the 15% share. Gemini says Yes on 46.7% of ticks (the share of ticks inside a reply interval is about 36%).
+
+| System (21 questions) | Rule | Recall | Precision | False alarms / min | F1 gap over timer | Cloud calls | Cost |
+|---|---|---|---|---|---|---|---|
+| Edge only | crossing | 56.9% | 62.2% | 0.65 | +18.7 | 0 | $0 |
+| Cloud everywhere (Gemini) | crossing | 47.1% | 38.6% | 1.21 | +2.7 | 3,780 | $1.35 |
+| Edge only | every 6 s | 64.7% | 66.4% | 0.81 | +19.5 | 0 | $0 |
+| Cloud everywhere (Gemini) | every 6 s | 91.2% | 53.1% | 2.62 | +20.2 | 3,780 | $1.35 |
+| Routed 30% (nearest the edge threshold) | every 6 s | 84.3% | 61.5% | 1.44 | **+24.5** | 1,134 | $0.43 |
+| Routed 50% | every 6 s | 88.2% | 53.7% | 2.28 | +22.9 | 1,890 | $0.70 |
+
+Routed minus random routing (F1 gap): crossing -2.1 to +2.3 (none significant); every 6 s -0.3, +0.7, +4.9 [-0.1, +9.1], **+3.6 [+1.1, +6.3]** at 10 / 20 / 30 / 50%.
+**Preliminary reading.** On timing alone, Gemini 2.5 Flash is not better than the calibrated 8B: it says Yes far more often (47% of ticks), so it catches more intervals with more false alarms, and under the crossing rule its long Yes stretches cost it most of its advantage over the timer. The routed system with the 6 s rule at a 30% budget has the best F1 gap of all (+24.5, above both edge only and cloud everywhere) at a third of the cloud cost, but its advantage over random routing is small and significant only at 50% so far. The cloud model's value here may lie more in answer quality (not measured yet) than in timing.
+
+**D27 paused by decision (2026-11-27, user): routing needs iteration, so the full Gemini run is not completed.** Status when paused: 27 of 60 questions (4,860 ticks, $1.72 for cloud everywhere on them; stored in `results/cache/cloud/gemini-2.5-flash/`, resumable). On these 27, with the 6 s rule: edge only F1 gap over the timer +20.0 (recall 66.1%, precision 60.3%); cloud everywhere +17.6 (recall 86.4%, precision 50.8%, Gemini says Yes on 39% of ticks); routed 30% **+22.9**, recall 81.4%, cost $0.54, against random routing +18.2: **+4.7 [+1.9, +7.7]**; routed 50% +18.8 (+1.2 [-1.2, +4.0] over random). With the crossing rule, routing to Gemini lowers recall (routed 50% minus random -18.7 [-29.5, -6.6]): Gemini's long Yes stretches merge responses. Points for the next iteration: Gemini over-says Yes (39 to 47% of ticks against about 36% inside reply intervals), so its verdict needs a stricter prompt or a calibrated score; routing should be paired with the re-firing response rule; answer quality is the cloud's untested contribution.
+
+**D27 final: all 60 questions (2026-11-28; resumed by the user's decision; 10,800 ticks, cost of cloud everywhere $3.87; 11 ticks blocked by Gemini's safety filter, counted as No).** Edge: the 8B decider, Platt-calibrated leave-one-video-out, threshold at the 15% share (tau 0.627). Gemini says Yes on 46.4% of ticks.
+
+| System | Rule | Recall | Precision | False alarms / min | F1 gap over timer | Cloud calls | Cost |
+|---|---|---|---|---|---|---|---|
+| Edge only | crossing | 49.7% | 64.4% | 0.58 | +19.3 | 0 | $0 |
+| Cloud everywhere | crossing | 46.0% | 38.6% | 1.18 | +0.8 | 10,800 | $3.87 |
+| Edge only | every 6 s | 53.4% | 66.9% | 0.77 | +19.3 | 0 | $0 |
+| Cloud everywhere | every 6 s | 88.9% | 57.1% | 2.38 | +17.1 | 10,800 | $3.87 |
+| Routed 10% | every 6 s | 59.1% | 66.3% | 0.94 | +19.4 | 1,080 | $0.41 |
+| Routed 20% | every 6 s | 64.1% | 66.0% | 1.07 | +19.1 | 2,160 | $0.81 |
+| **Routed 30%** | every 6 s | **73.8%** | 66.2% | 1.20 | **+21.7** | 3,240 | **$1.21** |
+| Routed 50% | every 6 s | 82.6% | 59.1% | 1.91 | +18.9 | 5,400 | $2.00 |
+
+Routed (nearest the edge threshold) minus random routing at the same budget, F1 gap: every 6 s +0.7 [-2.9, +3.9], +1.2 [-2.5, +4.7], **+4.2 [+1.3, +6.9]**, +2.1 [-0.3, +4.7] at 10 / 20 / 30 / 50%; crossing -0.8 to **-5.8 [-10.4, -1.1]**. Random routing reaches higher recall at every budget (it hands more moments to a model that says Yes often), at lower precision.
+
+**Reading.** (1) On timing alone the stronger cloud model is not better than the calibrated 8B edge model: Gemini 2.5 Flash says Yes on 46% of moments against about 36% inside reply intervals, so cloud everywhere has the highest recall (89%) and the lowest precision, and an F1 gap over the timer at or below edge only (+17.1 against +19.3 with the 6 s rule; +0.8 against +19.3 with crossing). (2) Routing the edge model's uncertain moments to the cloud beats random routing only at the 30% budget with the 6 s rule (+4.2 [+1.3, +6.9]), where the routed system has the best F1 gap of all (+21.7), recall 73.8% against the edge's 53.4%, at a third of the cloud-everywhere cost. (3) With the crossing rule routing does not help and at 50% hurts. **Conclusion for the architecture:** escalation by edge confidence works in a narrow setting and the gain is modest; a cloud model that over-says Yes is not a timing oracle. The case for the cloud rests on answer quality (stored, not graded) and on a better-calibrated cloud verdict (a stricter prompt, or a cloud model that returns log-probabilities so its verdict can be thresholded). Iteration points as listed above.
+
+### Why exact timing is weak: confidence around event starts, and response lag (CPU, 2026-11-27)
+
+The 8B decider's p(Yes), as a within-question percentile (0.5 = an average moment), averaged over events at fixed offsets from each event's start (OVO: the label minus 2 s, since labels are start + 2 s, D3; EGO: each reply interval's start); and the signed lag of the nearest response (15% share, crossing rule) to each start within 20 s.
+
+| | -10 s | -4 s | -2 s | start | +2 s | +4 s | +10 s | +20 s | Lag median, IQR | Within +/- 2 s | Earlier / later than 2 s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVO counting (81 events) | 0.49 | 0.43 | 0.48 | 0.48 | **0.63** | 0.60 | 0.55 | 0.51 | +2.0 s, [-1.0, +5.0] | 42% | 21% / 37% |
+| OVO tutorials (32 steps) | 0.50 | 0.56 | 0.54 | **0.63** | 0.66 | 0.60 | 0.57 | 0.61 | +1.0 s, [-2.2, +2.0] | 53% | 25% / 22% |
+| EGO reply intervals (189) | 0.55 | 0.54 | 0.57 | **0.63** | 0.66 | 0.64 | 0.59 | 0.60 | +1.5 s, [-1.1, +5.0] | 35% | 21% / 44% |
+
+**Reading.** At an event's start the confidence steps up, from about the 0.45 to 0.55 percentile to about 0.63 to 0.66, within 0 to 2 s, and then stays raised for 10 to 20 s: a shallow step into a plateau, not a sharp peak at the onset. Responses come a median 1 to 2 s after the start with an interquartile spread of about 6 s, so only 35 to 53% fall within +/- 2 s, and more come late than early. The model recognises that the relevant activity is under way (it keeps saying Yes while it lasts), rather than detecting the transition into it; the 2 s decision grid adds about 1 s of delay on average. This is why interval targets (EGO) score much higher than point targets (D26 checks) and why re-firing while confident helps recall on ongoing activity.
+
+### Other benchmarks checked (2026-11-26, from the papers; not yet downloaded)
+
+| Benchmark | What is scored | LLM judge | Ground truth | Size, release |
+|---|---|---|---|---|
+| OVO-Bench forward tasks (ours) | timing only, +/- 2 s, F1 | none | event times | 172 questions; released |
+| StreamingBench, Proactive Output (arXiv 2411.03628, HTML v1 Sec. 4.1, App. A.2) | timing only: correct if the response is within 2 s of the ground-truth time; the model is polled every second over [-4, +4] s around it with "Is it the right time to output ...? yes or no"; it is then asked for keywords, but the paper states no rule for checking them | none stated | one timestamp per question; GPT-4o-generated, human-verified | **50 questions evaluated** (250 created); YouTube videos (card games, sports scoring, scoreboards in the examples); data on Hugging Face (mjuicem/StreamingBench), code MIT |
+| ESTP-Bench (arXiv 2510.14560, NeurIPS 2025) | ESTP-F1 = 2 sum S(g) / (2 sum S(g) + FP + FN), where S combines answer quality, timing and precision | **one component**: answer quality by an LLM (cited reference: DeepSeek-V3); the timing score S_time is from timestamps but its formula is not in the HTML version | **3.96 valid answer intervals per question** on average, annotated and checked by two annotators | 2,264 questions, 890 Ego4D validation videos, 14 task types; **data not yet released** (project page lists "release ESTP-Bench" as a to-do; code at github.com/zhangyl4/EyeWO) |
+| ProactiveVideoQA (arXiv 2507.09313) | PAUC over response time and answer correctness | answer correctness by GPT-4.1 (verified in its scorer, D2) | answer times per question | released; scorer fetched by `scripts/fetch_proactivevideoqa.sh` |
+
+**Reading.** Where an LLM judge appears it scores what the model *says*, not *when* it speaks; the timing part comes from timestamps. Since this project grades timing, any benchmark with released answer times can be scored timing-only with our own metric and no judge. StreamingBench's proactive task is timing-only already but small (50 evaluated questions). ESTP-Bench has the most suitable labels (egocentric, several valid intervals per question, which fits grading without punishing repeat hits) but is not released yet.
+
+Other egocentric proactive benchmarks found (recent preprints, release not confirmed): EgoPro-Bench (arXiv 2605.07299; 2,400 evaluation videos, a timing metric plus an LLM judge), EgoVoice (2610.12248; HoloAssist, onset-timing F1), ProactEgoMem (2610.30089), ProAssist dialogue generation (2506.05904), InteractionBench (2610.05775, not egocentric). ProactiveVideoQA's EGO subset is the egocentric option available now.
+
+### Pipelines for StreamingBench and ProactiveVideoQA (2026-11-26, runs in progress)
+
+**Fetching.** Both datasets are on Hugging Face as zip archives; `scripts/ingest_proactive_benchmarks.py` reads the zip directories remotely (HTTP range requests) and extracts only the needed videos, then writes `data/processed/sb_po.jsonl` and `data/processed/pvqa_<subset>_n<N>.jsonl` in the usual Sample format. ProactiveVideoQA: a seeded random 60 of the 326 EGO questions (Ego4D clips, about 6 minutes, 40 to 90 MB each) and 150 of the 500 WEB questions (short web clips); TV (needs subtitles and audio) and VAD are not used yet. Every ProactiveVideoQA reply has an interval (`reply_timespan`), often several per question, kept in `meta.intervals`.
+**A mapping trap in StreamingBench.** The CSV on Hugging Face numbers its 50 questions 1 to 50, and the video zips hold folders sample_1 to sample_50, but question N is not in sample_N: read that way, 6 of 50 questions fall after the end of their video. The benchmark's own evaluation reads `src/data/questions_proactive_50.json` in its GitHub repository, where each entry gives a video path and its questions (50 videos, 51 questions; one answer time differs by 1 s from the CSV). Ingestion now uses that file; all 51 questions fall inside their videos. Three folders hold their video under another file name ("Active Output_3.mp4"); the single .mp4 per folder is taken.
+**Scoring** (`scripts/score_intervals.py`, timing only, no LLM judge). StreamingBench: one answer per question, the first moment p(Yes) reaches the model's threshold, correct if within 2 s of the answer time (the paper's criterion), judged from the question's time over a fixed 60 s horizon (the paper polls only [-4, +4] s around the answer, which reveals when it is); baseline one random response. ProactiveVideoQA: a response is right if inside any reply interval, repeats in one interval not punished; baseline a per-question timer. Model-specific thresholds at 5, 15 and 30%, video-level 95% intervals.
+**StreamingBench has a timing shortcut.** Every answer comes 4 to 24 s after the question is asked (median 8 s). A rule that never looks at the video, "answer d seconds after the question", scores 33% (d = 4), **55% (d = 6)**, 51% (8), 47% (10), 24% (12). The paper reports 56.9% for GPT-4o and 40.9% for InternVL-V2-8B under its protocol. So most of a model's score on this task can come from when the question is asked, not from the video; a model result there means something only against this floor.
+**Results, 8B decider (question only, last 2 s, every 2 s; the D24 reference), timing only:**
+
+| Benchmark | n | Within-question AUC | Score at 5 / 15 / 30% of its moments | Gap over the baseline, 95% interval |
+|---|---|---|---|---|
+| StreamingBench Proactive Output (accuracy, first response within 2 s) | 51 | 0.649 | 25.5 / 43.1 / 45.1% | +16.8 [+5.3, +29.1] / +34.5 [+21.7, +47.6] / +36.4 [+21.6, +50.5] over one random response (about 9%) |
+| ProactiveVideoQA WEB (interval F1, repeats not punished) | 150 | 0.816 | 12.4 / 31.0 / 52.5 | +1.5 [+0.1, +2.9] / +2.5 [-0.4, +5.2] / +6.6 [+3.4, +9.9] over the per-question timer |
+
+**Reading.** StreamingBench: the 8B clearly uses the video (45% against 9% for a random moment) but stays below the no-video rule "answer 6 s after the question" (55%), so on this task knowing when the question is asked beats watching with this model; it is a weak test of timing skill and is kept only as a secondary check. ProactiveVideoQA WEB: the AUC is high, but the clips are short (median 15 s) and the 2.5 reply intervals per question cover much of each clip, so "inside a reply interval" is close to "something is happening at all"; scored as responses the 8B beats a per-question timer only modestly. Both result files are in `results/cache/rescore/intervals_*.json`.
+
+**ProactiveVideoQA EGO (60 questions, Ego4D clips of about 6 minutes; 10,800 calls):** within-question AUC **0.743**; interval F1 44.7 / 55.7 / 53.3 at 5 / 15 / 30% of its moments, gap over the per-question timer **+17.8 [+10.8, +24.9] / +19.4 [+13.4, +25.6] / +12.4 [+6.5, +18.5]**. Each question has about 5 reply intervals, covering a median 34% of the clip. **Reading.** On egocentric questions with several valid reply windows (step and state descriptions of an activity), the same 8B decider that ranks OVO moments at 0.62 ranks moments at 0.74 and beats a timer with the same number of responses by 12 to 19 F1 points. Part of the difference is the target (windows instead of +/- 2 s points, and no punishment for repeats), part is the content (ongoing activity steps rather than counting or clue reveal); the two cannot be separated from this run. EGO is the setting the D25 C signals should be tested on next.
+
+### Tools: the viewer (2026-11-24)
+
+`viewer/rescore.html` shows, for each val question, the stored p(Yes) of any chosen deciders with each model's own threshold, the responses each model makes under the crossing rule (filled = within 2 s of an event, hollow = false alarm, repeats not punished), the matcher similarity on the same time axis, and for a clicked moment the frames each decider saw, every model's p(Yes) against its threshold and the "what changed" sentences. The summary table holds the rescoring gaps (`results/cache/rescore/rescore_thresholds_val.json`). Rebuild with `python viewer/build_viewer.py` after new runs; frame thumbnails come from `viewer/dump_frames.py` (gitignored, cut from the benchmark videos).
 **Caveats.** 36 to 43 questions; six thresholds times two rules per model, chosen and scored on val; no bootstrap intervals yet (the next step before quoting any cell); the per-question timer is a stronger baseline than the totals-matched timer used in earlier sections, so the gaps here are not comparable with those.
 ### Same model on a second machine, the dev split, and how accurate the edge confidence is (2026-11-24, branch `jmarsic`)
 
@@ -1192,7 +1576,7 @@ By group the 1-frame loss is largest on clue reveal (-0.13) and present in every
 ### Row 6 by replay: Claude Opus 5.5 as the cloud model, confidence routing against random routing (val, 43 questions, 2026-11-24)
 
 **Question.** With the 2B as the decider everywhere, does it matter which moments are sent to the cloud model?
-**Setup** (D24). Cloud: Claude Opus 5.5, low effort, same frames and question as the edge model, stated 0 to 100 score, responds if 50 or more; scored at all 1,983 val moments through the subscription (about $25 at API prices as the CLI reports it; one shard was resumed after a hung call), cache `results/cache/decider/claude-opus-5-5__query_only__3e9e4fec`. `scripts/replay_routing.py`, output `results/cache/routing/routing_val_2B_opus55.json`: the edge answers its top 10% of moments by p(Yes); *confidence routing* sends the next band to the cloud and stays silent below it; *random routing* sends the same number of moments drawn at random from all moments and follows the edge's top 10% elsewhere (100 draws). 4 s cooldown; chance = the same number of responses in each question at random moments.
+**Setup** (D28). Cloud: Claude Opus 5.5, low effort, same frames and question as the edge model, stated 0 to 100 score, responds if 50 or more; scored at all 1,983 val moments through the subscription (about $25 at API prices as the CLI reports it; one shard was resumed after a hung call), cache `results/cache/decider/claude-opus-5-5__query_only__3e9e4fec`. `scripts/replay_routing.py`, output `results/cache/routing/routing_val_2B_opus55.json`: the edge answers its top 10% of moments by p(Yes); *confidence routing* sends the next band to the cloud and stays silent below it; *random routing* sends the same number of moments drawn at random from all moments and follows the edge's top 10% elsewhere (100 draws). 4 s cooldown; chance = the same number of responses in each question at random moments.
 
 **Opus against the 2B as a ranker** (within-question AUC, every moment): all 0.673 against 0.627, +0.046, interval [-0.008, +0.094]; tutorials +0.108 [+0.025, +0.198]; clue reveal +0.151 [+0.110, +0.231]; sports counting -0.041 [-0.108, +0.015]; everyday-object counting +0.001 [-0.104, +0.112]. Opus says Yes on 19% of moments, the 2B on 80%.
 
@@ -1230,11 +1614,17 @@ References: edge alone on its top 10%, 29.9 (+16.3) with no cloud calls; cloud a
 
 ## 11. Changelog
 
-- 2026-11-24 (branch `jmarsic`): D24 added (Claude as the cloud model, stated score, routing by replay). 9a: second-machine run of row 1 and the machine effect, first dev run of the 2B decider, confidence accuracy table, row 6 by replay (confidence against random routing with Opus 5.5).
+- 2026-11-24 (branch `jmarsic`): D28 added (Claude as the cloud model, stated score, routing by replay). 9a: second-machine run of row 1 and the machine effect, first dev run of the 2B decider, confidence accuracy table, row 6 by replay (confidence against random routing with Opus 5.5).
 - 2026-11-23: Label-radius test, 8B and 235B decider results added to 9a; three experiments (shorter windows, scene-level cues, decider history) started and described.
 - 2026-11-23: Shorter windows (matcher and 8B decider) and scene-level oracle cues added to 9a: neither helps the matcher; one frame hurts the decider.
 - 2026-11-23: Decider history added to 9a: history frames help tutorials and hurt counting; a "what changed" sentence hurts overall.
 - 2026-11-23: Threshold rescoring of stored decider runs added to 9a (model-specific thresholds, crossing and first-time rules, per-question timer).
+- 2026-11-24: Question-aware "what changed" variant added to 9a (decider history section); rescoring and viewer updated with it.
+- 2026-11-26: Bootstrap intervals on the rescoring gaps; the question-aware change sentence as a gate in front of deciders.
+- 2026-11-26: D24 (8B as main model, evidence as separate signals) written before Stage 1; X-CLIP embedder and D24 Stage 0 cue sets added to 9a.
+- 2026-11-26: D24 Stages 1 to 3 results (no combination reliably better than the 8B decider; graded change gate best extra signal); StreamingBench and ProactiveVideoQA WEB results.
+- 2026-11-26: D25 written before results; A (routing uncertain moments to the 235B beats random routing) and B (CUSUM, no gain) added to 9a.
+- 2026-11-26: D25 C1 to C4 (goal, before/after, anticipation, rolling goal) and ProactiveVideoQA EGO results added to 9a.
 - 2026-11-15: Section 5 rewritten: chance-level table trimmed to the rules that ignore the video, and the rules for calling an improvement real (bootstrap intervals, paired comparison, power) added.
 - 2026-11-23: D22 (fix the base before routing; staged plan) added; cue-source tooling built.
 - 2026-11-22: Section 0 (overall status, bottlenecks, what to test and what not to do) added.

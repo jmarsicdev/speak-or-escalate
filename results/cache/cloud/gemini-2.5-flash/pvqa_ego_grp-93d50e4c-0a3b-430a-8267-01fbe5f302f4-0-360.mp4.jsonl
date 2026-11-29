@@ -1,0 +1,180 @@
+{"t": 2.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 4.0, "yes": true, "text": "Yes: The person is holding a small yellow package in their right hand and a small red bowl in their left hand, seemingly preparing to combine ingredients.", "in_tokens": 1119, "out_tokens": 30}
+{"t": 6.0, "yes": true, "text": "Yes: The person is opening a package of ingredients, likely to be combined in a bowl.", "in_tokens": 1119, "out_tokens": 19}
+{"t": 8.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 10.0, "yes": true, "text": "Yes: The person is currently cutting an ingredient on a cutting board with a knife.", "in_tokens": 1119, "out_tokens": 17}
+{"t": 12.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 14.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 16.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 18.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 20.0, "yes": false, "text": "No.", "in_tokens": 1119, "out_tokens": 2}
+{"t": 22.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 24.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 26.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 28.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 30.0, "yes": true, "text": "Yes: The person is holding a measuring spoon and appears to be preparing to measure or combine ingredients.", "in_tokens": 1119, "out_tokens": 20}
+{"t": 32.0, "yes": true, "text": "Yes: The person is holding a measuring spoon and appears to be preparing to measure or combine ingredients.", "in_tokens": 1119, "out_tokens": 20}
+{"t": 34.0, "yes": true, "text": "Yes: The person is holding a measuring spoon and appears to be preparing to add an ingredient to a bowl or container.", "in_tokens": 1119, "out_tokens": 24}
+{"t": 36.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 38.0, "yes": true, "text": "Yes: The person is currently preparing an ingredient by cutting it on a cutting board.", "in_tokens": 1119, "out_tokens": 17}
+{"t": 40.0, "yes": true, "text": "Yes: The person is using a measuring spoon to add an ingredient to a bowl.", "in_tokens": 1119, "out_tokens": 17}
+{"t": 42.0, "yes": true, "text": "Yes: The person is cutting an ingredient on a white cutting board, preparing it to be combined in a bowl.", "in_tokens": 1119, "out_tokens": 23}
+{"t": 44.0, "yes": true, "text": "Yes: The person is peeling a white ingredient, likely a vegetable, over a cutting board.", "in_tokens": 1119, "out_tokens": 19}
+{"t": 46.0, "yes": true, "text": "Yes: The person is using a spoon to scoop ingredients from a bag into a red bowl.", "in_tokens": 1119, "out_tokens": 19}
+{"t": 48.0, "yes": true, "text": "Yes: The person is currently opening a package of ingredients, likely to be added to a bowl.", "in_tokens": 1119, "out_tokens": 20}
+{"t": 50.0, "yes": true, "text": "Yes: The person is opening a package of ingredients, likely to be added to a bowl.", "in_tokens": 1119, "out_tokens": 19}
+{"t": 52.0, "yes": true, "text": "Yes: The person is opening a package of ingredients over a cutting board, preparing to combine them.", "in_tokens": 1119, "out_tokens": 20}
+{"t": 54.0, "yes": true, "text": "Yes: The person is using a knife to cut an ingredient on a cutting board, likely preparing it to be combined in a bowl.", "in_tokens": 1119, "out_tokens": 27}
+{"t": 56.0, "yes": true, "text": "Yes: The person is using a knife to cut ingredients on a cutting board, preparing them to be combined in a bowl.", "in_tokens": 1119, "out_tokens": 25}
+{"t": 58.0, "yes": true, "text": "Yes: The person is using a measuring spoon to add an ingredient from a pouch into a bowl.", "in_tokens": 1119, "out_tokens": 20}
+{"t": 60.0, "yes": true, "text": "Yes: The person is holding a pouch and using a small spoon to scoop out ingredients, presumably into a bowl or another container.", "in_tokens": 1119, "out_tokens": 26}
+{"t": 62.0, "yes": true, "text": "Yes: The person is holding a small package and a knife, appearing to be preparing to open the package and add its contents to a bowl.", "in_tokens": 1119, "out_tokens": 29}
+{"t": 64.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 66.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 68.0, "yes": true, "text": "Yes: The person is holding a package of ingredients and appears to be preparing to open it, which is a step in preparing and combining ingredients in a bowl.", "in_tokens": 1119, "out_tokens": 32}
+{"t": 70.0, "yes": true, "text": "Yes: The person is holding a packet of ingredients and appears to be opening it, which is a step in preparing ingredients.", "in_tokens": 1119, "out_tokens": 25}
+{"t": 72.0, "yes": true, "text": "Yes: The person is opening a packet of ingredients, likely to be added to a bowl.", "in_tokens": 1119, "out_tokens": 19}
+{"t": 74.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 76.0, "yes": true, "text": "Yes: The person is holding a small white container in their left hand and a dark bottle in their right hand, pouring liquid from the bottle into a red bowl.", "in_tokens": 1119, "out_tokens": 33}
+{"t": 78.0, "yes": true, "text": "Yes: The person is preparing ingredients by wiping a bowl and then opening a bottle of liquid.", "in_tokens": 1119, "out_tokens": 19}
+{"t": 80.0, "yes": true, "text": "Yes: The person is pouring a white powdery ingredient from a plastic bag into a red bowl.", "in_tokens": 1119, "out_tokens": 19}
+{"t": 82.0, "yes": true, "text": "Yes: The person is pouring a white substance from a measuring cup into a bowl containing what appears to be rice.", "in_tokens": 1119, "out_tokens": 23}
+{"t": 84.0, "yes": true, "text": "Yes: The person is using a knife to cut an ingredient on a cutting board, which will likely be added to the bowl.", "in_tokens": 1119, "out_tokens": 26}
+{"t": 86.0, "yes": true, "text": "Yes: The person is using a knife to chop ingredients on a cutting board, and then using a spoon to combine ingredients in a bowl.", "in_tokens": 1119, "out_tokens": 28}
+{"t": 88.0, "yes": true, "text": "Yes: The person is holding a bowl with a spoon, suggesting they are preparing or combining ingredients.", "in_tokens": 1119, "out_tokens": 20}
+{"t": 90.0, "yes": true, "text": "Yes: The person is holding a bowl and appears to be stirring or mixing ingredients in it with a spoon.", "in_tokens": 1119, "out_tokens": 22}
+{"t": 92.0, "yes": true, "text": "Yes: The person is stirring ingredients in a bowl with a spoon.", "in_tokens": 1119, "out_tokens": 14}
+{"t": 94.0, "yes": true, "text": "Yes: The person is stirring ingredients in a bowl with a spoon.", "in_tokens": 1119, "out_tokens": 14}
+{"t": 96.0, "yes": true, "text": "Yes: The person is holding a bowl and stirring its contents with a spoon.", "in_tokens": 1119, "out_tokens": 16}
+{"t": 98.0, "yes": true, "text": "Yes: The person is stirring ingredients in a bowl with a spoon.", "in_tokens": 1119, "out_tokens": 14}
+{"t": 100.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 102.0, "yes": true, "text": "Yes: The person is currently stirring ingredients in a bowl with a spoon.", "in_tokens": 1119, "out_tokens": 15}
+{"t": 104.0, "yes": true, "text": "Yes: The person is stirring ingredients in a bowl with a whisk.", "in_tokens": 1119, "out_tokens": 14}
+{"t": 106.0, "yes": true, "text": "Yes: The person is stirring ingredients in a bowl with a spoon.", "in_tokens": 1119, "out_tokens": 14}
+{"t": 108.0, "yes": true, "text": "Yes: The person is stirring ingredients in a bowl with a spoon.", "in_tokens": 1119, "out_tokens": 14}
+{"t": 110.0, "yes": true, "text": "Yes: The person is stirring ingredients in a bowl with a spoon.", "in_tokens": 1119, "out_tokens": 14}
+{"t": 112.0, "yes": true, "text": "Yes: The person is stirring ingredients in a bowl with a small whisk.", "in_tokens": 1119, "out_tokens": 15}
+{"t": 114.0, "yes": true, "text": "Yes: The person is stirring ingredients in a bowl with a spoon.", "in_tokens": 1119, "out_tokens": 14}
+{"t": 116.0, "yes": true, "text": "Yes: The person is currently stirring ingredients in a bowl with a spoon.", "in_tokens": 1119, "out_tokens": 15}
+{"t": 118.0, "yes": true, "text": "Yes: The person is stirring ingredients in a bowl with a spoon.", "in_tokens": 1119, "out_tokens": 14}
+{"t": 120.0, "yes": true, "text": "Yes: The person is stirring ingredients in a bowl with a spoon.", "in_tokens": 1119, "out_tokens": 14}
+{"t": 122.0, "yes": true, "text": "Yes: The person is currently stirring ingredients in a bowl with a spoon.", "in_tokens": 1119, "out_tokens": 15}
+{"t": 124.0, "yes": true, "text": "Yes: The person is stirring ingredients in a bowl with a fork.", "in_tokens": 1119, "out_tokens": 14}
+{"t": 126.0, "yes": true, "text": "Yes: The person is stirring ingredients in a small red bowl with a whisk.", "in_tokens": 1119, "out_tokens": 16}
+{"t": 128.0, "yes": true, "text": "Yes: The person is preparing ingredients by opening a container and pouring its contents into a bowl.", "in_tokens": 1119, "out_tokens": 19}
+{"t": 130.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 132.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 134.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 136.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 138.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 140.0, "yes": true, "text": "Yes: The person has just taken out a package of meat from the refrigerator and is placing it on the counter next to a cutting board.", "in_tokens": 1119, "out_tokens": 28}
+{"t": 142.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 144.0, "yes": false, "text": "No.", "in_tokens": 1119, "out_tokens": 2}
+{"t": 146.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 148.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 150.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 152.0, "yes": true, "text": "Yes: The person is holding a package of meat over a cutting board, preparing to open it and likely add the meat to a bowl or pan.", "in_tokens": 1119, "out_tokens": 30}
+{"t": 154.0, "yes": true, "text": "Yes: The person is holding a package of raw meat over a cutting board, preparing to open it and likely add the meat to a bowl or pan.", "in_tokens": 1119, "out_tokens": 31}
+{"t": 156.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 158.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 160.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 162.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 164.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 166.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 168.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 170.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 172.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 174.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 176.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 178.0, "yes": false, "text": "No.", "in_tokens": 1119, "out_tokens": 2}
+{"t": 180.0, "yes": false, "text": "No.", "in_tokens": 1119, "out_tokens": 2}
+{"t": 182.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 184.0, "yes": false, "text": "No.", "in_tokens": 1119, "out_tokens": 2}
+{"t": 186.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 188.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 190.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 192.0, "yes": true, "text": "Yes: The person is holding a bag of ingredients and appears to be preparing to open it and place the contents on a cutting board.", "in_tokens": 1119, "out_tokens": 27}
+{"t": 194.0, "yes": true, "text": "Yes: The person is cutting a sausage on a cutting board.", "in_tokens": 1119, "out_tokens": 13}
+{"t": 196.0, "yes": true, "text": "Yes: The person is currently cutting ingredients on a white cutting board, which will likely be combined in a bowl later.", "in_tokens": 1119, "out_tokens": 24}
+{"t": 198.0, "yes": true, "text": "Yes: The person is cutting ingredients on a cutting board, which will likely be combined in a bowl later.", "in_tokens": 1119, "out_tokens": 22}
+{"t": 200.0, "yes": true, "text": "Yes: The person is currently cutting ingredients on a cutting board, which is a step in preparing ingredients.", "in_tokens": 1119, "out_tokens": 21}
+{"t": 202.0, "yes": true, "text": "Yes: The person is currently cutting ingredients on a white cutting board.", "in_tokens": 1119, "out_tokens": 14}
+{"t": 204.0, "yes": true, "text": "Yes: The person is currently slicing small pieces of food on a cutting board, which is a step in preparing ingredients.", "in_tokens": 1119, "out_tokens": 24}
+{"t": 206.0, "yes": true, "text": "Yes: The person is currently preparing ingredients by peeling something with their hands over a cutting board.", "in_tokens": 1119, "out_tokens": 19}
+{"t": 208.0, "yes": true, "text": "Yes: The person is unwrapping a small package, likely an ingredient, over a cutting board.", "in_tokens": 1119, "out_tokens": 20}
+{"t": 210.0, "yes": true, "text": "Yes: The person is unwrapping an ingredient, likely to be added to the bowl.", "in_tokens": 1119, "out_tokens": 18}
+{"t": 212.0, "yes": true, "text": "Yes: The person is unwrapping an ingredient, likely to be added to the bowl.", "in_tokens": 1119, "out_tokens": 18}
+{"t": 214.0, "yes": true, "text": "Yes: The person is opening a package of ingredients over a cutting board, likely to add them to a bowl or prepare them for mixing.", "in_tokens": 1119, "out_tokens": 28}
+{"t": 216.0, "yes": true, "text": "Yes: The person is taking ingredients out of a blue container and adding them to a bowl.", "in_tokens": 1119, "out_tokens": 19}
+{"t": 218.0, "yes": true, "text": "Yes: The person is unwrapping a blue package, likely to prepare an ingredient for the bowl.", "in_tokens": 1119, "out_tokens": 20}
+{"t": 220.0, "yes": true, "text": "Yes: The person is opening a package of ingredients, likely to be added to the bowl.", "in_tokens": 1119, "out_tokens": 19}
+{"t": 222.0, "yes": true, "text": "Yes: The person is cutting an ingredient on a cutting board, likely to be added to the bowl.", "in_tokens": 1119, "out_tokens": 21}
+{"t": 224.0, "yes": true, "text": "Yes: The person is cutting an ingredient on a white cutting board, which will likely be combined with other ingredients in a bowl.", "in_tokens": 1119, "out_tokens": 26}
+{"t": 226.0, "yes": true, "text": "Yes: The person is opening a package of ingredients over a cutting board, likely to add them to the bowl of batter visible on the counter.", "in_tokens": 1119, "out_tokens": 29}
+{"t": 228.0, "yes": true, "text": "Yes: The person is opening a package of ingredients, likely to add them to the bowl.", "in_tokens": 1119, "out_tokens": 19}
+{"t": 230.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 232.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 234.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 236.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 238.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 240.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 242.0, "yes": true, "text": "Yes: The person is cutting a head of cabbage on a cutting board.", "in_tokens": 1119, "out_tokens": 15}
+{"t": 244.0, "yes": true, "text": "Yes: The person is peeling off a cabbage leaf, which is a step in preparing ingredients.", "in_tokens": 1119, "out_tokens": 19}
+{"t": 246.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 248.0, "yes": true, "text": "Yes: The person is peeling off the outer leaves of a head of lettuce.", "in_tokens": 1119, "out_tokens": 16}
+{"t": 250.0, "yes": true, "text": "Yes: The person is preparing to cut a head of cabbage on a cutting board.", "in_tokens": 1119, "out_tokens": 17}
+{"t": 252.0, "yes": true, "text": "Yes: The person is cutting a head of cabbage on a cutting board.", "in_tokens": 1119, "out_tokens": 15}
+{"t": 254.0, "yes": true, "text": "Yes: The person is holding a head of cabbage and a knife, preparing to cut the cabbage.", "in_tokens": 1119, "out_tokens": 20}
+{"t": 256.0, "yes": true, "text": "Yes: The person is currently chopping a light green vegetable on a cutting board.", "in_tokens": 1119, "out_tokens": 16}
+{"t": 258.0, "yes": true, "text": "Yes: The person is currently chopping lettuce on a cutting board.", "in_tokens": 1119, "out_tokens": 13}
+{"t": 260.0, "yes": true, "text": "Yes: The person is chopping a green vegetable on a cutting board.", "in_tokens": 1119, "out_tokens": 14}
+{"t": 262.0, "yes": true, "text": "Yes: The person is currently chopping a green vegetable on a cutting board, which is a step in preparing ingredients.", "in_tokens": 1119, "out_tokens": 23}
+{"t": 264.0, "yes": true, "text": "Yes: The person is currently chopping cabbage on a cutting board, which is a step in preparing ingredients.", "in_tokens": 1119, "out_tokens": 21}
+{"t": 266.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board, which will likely be combined with other ingredients in a bowl.", "in_tokens": 1119, "out_tokens": 24}
+{"t": 268.0, "yes": true, "text": "Yes: The person is currently chopping cabbage on a cutting board, which is a step in preparing ingredients.", "in_tokens": 1119, "out_tokens": 21}
+{"t": 270.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board, which will likely be combined with other ingredients in the bowl.", "in_tokens": 1119, "out_tokens": 24}
+{"t": 272.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board, which will likely be combined with other ingredients in the bowl next to it.", "in_tokens": 1119, "out_tokens": 27}
+{"t": 274.0, "yes": true, "text": "Yes: The person is chopping cabbage and then gathering the chopped cabbage into their hands to transfer it to a bowl.", "in_tokens": 1119, "out_tokens": 23}
+{"t": 276.0, "yes": true, "text": "Yes: The person is combining ingredients in a bowl by using their hands to mix them.", "in_tokens": 1119, "out_tokens": 18}
+{"t": 278.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board and adding it to a bowl.", "in_tokens": 1119, "out_tokens": 18}
+{"t": 280.0, "yes": true, "text": "Yes: The person is chopping a green vegetable on a cutting board, and there is a bowl of chopped ingredients next to it.", "in_tokens": 1119, "out_tokens": 27}
+{"t": 282.0, "yes": true, "text": "Yes: The person is currently chopping a light green vegetable, likely cabbage, on a cutting board, which will then be added to a bowl.", "in_tokens": 1119, "out_tokens": 29}
+{"t": 284.0, "yes": true, "text": "Yes: The person is chopping a light green vegetable on a cutting board, which will likely be added to the bowl.", "in_tokens": 1119, "out_tokens": 24}
+{"t": 286.0, "yes": true, "text": "Yes: The person is chopping a green vegetable on a cutting board, which will likely be added to the bowl of ingredients already present.", "in_tokens": 1119, "out_tokens": 27}
+{"t": 288.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board, which will likely be added to the bowl of ingredients already prepared.", "in_tokens": 1119, "out_tokens": 25}
+{"t": 290.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board, which will likely be added to the bowl of ingredients already prepared.", "in_tokens": 1119, "out_tokens": 25}
+{"t": 292.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board, which will likely be added to the bowl of ingredients already prepared.", "in_tokens": 1119, "out_tokens": 25}
+{"t": 294.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board, which will likely be combined with other ingredients in the bowl next to it.", "in_tokens": 1119, "out_tokens": 27}
+{"t": 296.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board and has already placed some chopped cabbage into a bowl.", "in_tokens": 1119, "out_tokens": 22}
+{"t": 298.0, "yes": true, "text": "Yes: The person is using their hands to combine ingredients in a bowl.", "in_tokens": 1119, "out_tokens": 15}
+{"t": 300.0, "yes": true, "text": "Yes: The person is chopping a green vegetable, likely cabbage, on a cutting board, and some of the chopped vegetable is already in a bowl next to the cutting board.", "in_tokens": 1119, "out_tokens": 35}
+{"t": 302.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board and has already placed some chopped cabbage into a bowl.", "in_tokens": 1119, "out_tokens": 22}
+{"t": 304.0, "yes": true, "text": "Yes: The person is currently chopping cabbage on a cutting board, which will likely be combined with other ingredients in the bowl.", "in_tokens": 1119, "out_tokens": 25}
+{"t": 306.0, "yes": true, "text": "Yes: The person is currently chopping cabbage on a cutting board, which will likely be added to the bowl of chopped ingredients.", "in_tokens": 1119, "out_tokens": 25}
+{"t": 308.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board, preparing it to be combined with other ingredients in a bowl.", "in_tokens": 1119, "out_tokens": 24}
+{"t": 310.0, "yes": true, "text": "Yes: The person is chopping a light green vegetable on a cutting board, with some already chopped pieces in a bowl next to it.", "in_tokens": 1119, "out_tokens": 27}
+{"t": 312.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board and has already placed some chopped cabbage into a bowl.", "in_tokens": 1119, "out_tokens": 22}
+{"t": 314.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board, and some chopped cabbage is already in a bowl.", "in_tokens": 1119, "out_tokens": 22}
+{"t": 316.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board, preparing it to be combined with other ingredients in a bowl.", "in_tokens": 1119, "out_tokens": 24}
+{"t": 318.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board, preparing it to be combined with other ingredients.", "in_tokens": 1119, "out_tokens": 21}
+{"t": 320.0, "yes": true, "text": "Yes: The person is currently chopping cabbage on a cutting board, preparing it to be combined with other ingredients in a bowl.", "in_tokens": 1119, "out_tokens": 25}
+{"t": 322.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board and then transferring the chopped cabbage into a bowl.", "in_tokens": 1119, "out_tokens": 21}
+{"t": 324.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board and adding it to a bowl.", "in_tokens": 1119, "out_tokens": 18}
+{"t": 326.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board and then transferring the chopped cabbage into a bowl.", "in_tokens": 1119, "out_tokens": 21}
+{"t": 328.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board and adding it to a bowl with other chopped ingredients.", "in_tokens": 1119, "out_tokens": 22}
+{"t": 330.0, "yes": true, "text": "Yes: The person is chopping a green vegetable on a cutting board, and there is a bowl of already chopped ingredients next to it.", "in_tokens": 1119, "out_tokens": 27}
+{"t": 332.0, "yes": true, "text": "Yes: The person is cutting a green vegetable, likely cabbage, into smaller pieces on a cutting board, which will then be added to a bowl.", "in_tokens": 1119, "out_tokens": 30}
+{"t": 334.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board, with some already chopped cabbage visible in a bowl next to it.", "in_tokens": 1119, "out_tokens": 25}
+{"t": 336.0, "yes": true, "text": "Yes: The person is currently chopping cabbage on a cutting board, which will likely be added to the bowl of chopped cabbage next to it.", "in_tokens": 1119, "out_tokens": 28}
+{"t": 338.0, "yes": true, "text": "Yes: The person is chopping a light green vegetable on a white cutting board, and some chopped vegetables are already in a brown bowl to the left.", "in_tokens": 1119, "out_tokens": 30}
+{"t": 340.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board, which will likely be added to the bowl of chopped cabbage next to it.", "in_tokens": 1119, "out_tokens": 28}
+{"t": 342.0, "yes": true, "text": "Yes: The person is dicing a green vegetable on a cutting board, which will likely be added to the bowl of chopped vegetables.", "in_tokens": 1119, "out_tokens": 27}
+{"t": 344.0, "yes": true, "text": "Yes: The person is dicing a light green vegetable on a cutting board, and some of the diced vegetable is already in a bowl.", "in_tokens": 1119, "out_tokens": 28}
+{"t": 346.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board, which will likely be combined with other ingredients in a bowl.", "in_tokens": 1119, "out_tokens": 24}
+{"t": 348.0, "yes": true, "text": "Yes: The person is chopping cabbage on a cutting board and then transferring the chopped cabbage into a bowl.", "in_tokens": 1119, "out_tokens": 21}
+{"t": 350.0, "yes": true, "text": "Yes: The person is chopping cabbage and placing it into a bowl.", "in_tokens": 1119, "out_tokens": 14}
+{"t": 352.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 354.0, "yes": false, "text": "No", "in_tokens": 1119, "out_tokens": 1}
+{"t": 356.0, "yes": true, "text": "Yes: The person is currently chopping ingredients on a cutting board, which is a step in preparing ingredients.", "in_tokens": 1119, "out_tokens": 21}
+{"t": 358.0, "yes": true, "text": "Yes: The person is chopping ingredients on a cutting board, which will likely be combined in a bowl.", "in_tokens": 1119, "out_tokens": 21}
+{"t": 360.0, "yes": true, "text": "Yes: The person is holding a bowl of chopped ingredients and appears to be preparing to combine them with other ingredients.", "in_tokens": 1119, "out_tokens": 23}

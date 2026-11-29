@@ -1,0 +1,180 @@
+{"t": 2.0, "yes": false, "text": "No.", "in_tokens": 1118, "out_tokens": 2}
+{"t": 4.0, "yes": true, "text": "Yes: The person is cooking what appears to be fish in a pan, which is a similar method to cooking steak in a pan.", "in_tokens": 1118, "out_tokens": 27}
+{"t": 6.0, "yes": true, "text": "Yes: The person is cooking two pieces of steak in a pan, which are wrapped in aluminum foil.", "in_tokens": 1118, "out_tokens": 21}
+{"t": 8.0, "yes": true, "text": "Yes: The person is using tongs and chopsticks to turn the steak in the pan.", "in_tokens": 1118, "out_tokens": 17}
+{"t": 10.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 12.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 14.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 16.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 18.0, "yes": true, "text": "Yes: The person is using tongs and chopsticks to flip the steak in the pan, which is a step in cooking steak.", "in_tokens": 1118, "out_tokens": 25}
+{"t": 20.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 22.0, "yes": true, "text": "Yes: The person is cooking two pieces of fish in a pan, which is similar to cooking steak in a pan.", "in_tokens": 1118, "out_tokens": 24}
+{"t": 24.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 26.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 28.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 30.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 32.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 34.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 36.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 38.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 40.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 42.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 44.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 46.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 48.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 50.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 52.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 54.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 56.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 58.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 60.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 62.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 64.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 66.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 68.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 70.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 72.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 74.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 76.0, "yes": true, "text": "Yes: The person is preparing to cook steak in a pan by holding a piece of meat, likely a steak, in their hands.", "in_tokens": 1118, "out_tokens": 27}
+{"t": 78.0, "yes": true, "text": "Yes: The person is cooking steak in a pan on the stove.", "in_tokens": 1118, "out_tokens": 14}
+{"t": 80.0, "yes": true, "text": "Yes: The person is cooking something in a pan on the stove.", "in_tokens": 1118, "out_tokens": 14}
+{"t": 82.0, "yes": true, "text": "Yes: The person is cooking something in a pan on the stove, which could be steak.", "in_tokens": 1118, "out_tokens": 19}
+{"t": 84.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 86.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 88.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 90.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 92.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 94.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 96.0, "yes": true, "text": "Yes: A person is cooking a steak in a pan on a stovetop.", "in_tokens": 1118, "out_tokens": 16}
+{"t": 98.0, "yes": true, "text": "Yes: The person is cooking steak in a pan on the stove.", "in_tokens": 1118, "out_tokens": 14}
+{"t": 100.0, "yes": true, "text": "Yes: The person is currently cooking steak in a pan, flipping it over to cook the other side.", "in_tokens": 1118, "out_tokens": 21}
+{"t": 102.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 104.0, "yes": true, "text": "Yes: The person is cooking what appears to be fish in a pan, which involves placing the food in the pan and covering it with a lid.", "in_tokens": 1118, "out_tokens": 30}
+{"t": 106.0, "yes": true, "text": "Yes: The person is currently cooking something in a pan, which could be steak, and is using tongs to turn it.", "in_tokens": 1118, "out_tokens": 25}
+{"t": 108.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 110.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 112.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 114.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 116.0, "yes": true, "text": "Yes: The steak is currently cooking in a pan on the stove.", "in_tokens": 1118, "out_tokens": 14}
+{"t": 118.0, "yes": true, "text": "Yes: The steak is currently cooking in a pan on the stove.", "in_tokens": 1118, "out_tokens": 14}
+{"t": 120.0, "yes": true, "text": "Yes: A person is cooking steak in a pan on a stovetop.", "in_tokens": 1118, "out_tokens": 15}
+{"t": 122.0, "yes": true, "text": "Yes: The steak is currently cooking in the pan on the stove.", "in_tokens": 1118, "out_tokens": 14}
+{"t": 124.0, "yes": true, "text": "Yes: The person is cooking steak in a pan on the stove.", "in_tokens": 1118, "out_tokens": 14}
+{"t": 126.0, "yes": true, "text": "Yes: The person is using chopsticks to flip a piece of food that appears to be a steak in a pan.", "in_tokens": 1118, "out_tokens": 23}
+{"t": 128.0, "yes": true, "text": "Yes: The person is cooking a piece of fish in a pan on the stove, using chopsticks to turn it.", "in_tokens": 1118, "out_tokens": 23}
+{"t": 130.0, "yes": true, "text": "Yes: The person is cooking a piece of fish in a pan on a stovetop, using a lid to cover it and chopsticks to handle the food.", "in_tokens": 1118, "out_tokens": 31}
+{"t": 132.0, "yes": true, "text": "Yes: The person is cooking a piece of meat, possibly steak, in a pan on the stove, using a lid to cover it and chopsticks to handle it.", "in_tokens": 1118, "out_tokens": 33}
+{"t": 134.0, "yes": true, "text": "Yes: The person is using chopsticks to turn the steak in the pan, which is a step in cooking it.", "in_tokens": 1118, "out_tokens": 23}
+{"t": 136.0, "yes": true, "text": "Yes: The person is cooking something in a pan, possibly a steak, using chopsticks to turn it and a lid to cover it.", "in_tokens": 1118, "out_tokens": 27}
+{"t": 138.0, "yes": true, "text": "Yes: The person is currently cooking steak in a pan, using a spatula to flip it.", "in_tokens": 1118, "out_tokens": 19}
+{"t": 140.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 142.0, "yes": true, "text": "Yes: The person is cooking what appears to be a piece of fish or steak in a pan on the stove.", "in_tokens": 1118, "out_tokens": 23}
+{"t": 144.0, "yes": true, "text": "Yes: A steak is cooking in a pan on the stove.", "in_tokens": 1118, "out_tokens": 13}
+{"t": 146.0, "yes": true, "text": "Yes: A person is cooking steak in a pan on a stovetop.", "in_tokens": 1118, "out_tokens": 15}
+{"t": 148.0, "yes": true, "text": "Yes: The steak is currently cooking in a pan on the stove.", "in_tokens": 1118, "out_tokens": 14}
+{"t": 150.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 152.0, "yes": true, "text": "Yes: The steak is currently cooking in the pan on the stove.", "in_tokens": 1118, "out_tokens": 14}
+{"t": 154.0, "yes": true, "text": "Yes: A pan with what appears to be a steak is visible on the stovetop, indicating the cooking process is underway.", "in_tokens": 1118, "out_tokens": 25}
+{"t": 156.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 158.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 160.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 162.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 164.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 166.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 168.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 170.0, "yes": false, "text": "No.", "in_tokens": 1118, "out_tokens": 2}
+{"t": 172.0, "yes": false, "text": "No.", "in_tokens": 1118, "out_tokens": 2}
+{"t": 174.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 176.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 178.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 180.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 182.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 184.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 186.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 188.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 190.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 192.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 194.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 196.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 198.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 200.0, "yes": true, "text": "Yes: The person is holding a plate of sliced potatoes, which are often cooked alongside steak.", "in_tokens": 1118, "out_tokens": 19}
+{"t": 202.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 204.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 206.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 208.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 210.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 212.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 214.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 216.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 218.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 220.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 222.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 224.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 226.0, "yes": false, "text": "No.", "in_tokens": 1118, "out_tokens": 2}
+{"t": 228.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 230.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 232.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 234.0, "yes": true, "text": "Yes: The steak is being cooked in a pan on the stove.", "in_tokens": 1118, "out_tokens": 14}
+{"t": 236.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 238.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 240.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 242.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 244.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 246.0, "yes": true, "text": "Yes: The person is cooking something in a pan, using chopsticks to turn it over, which is a step in cooking steak.", "in_tokens": 1118, "out_tokens": 26}
+{"t": 248.0, "yes": true, "text": "Yes: The person is cooking what appears to be salmon in a pan on the stove.", "in_tokens": 1118, "out_tokens": 18}
+{"t": 250.0, "yes": true, "text": "Yes: The person is cooking something in a pan on the stove.", "in_tokens": 1118, "out_tokens": 14}
+{"t": 252.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 254.0, "yes": true, "text": "Yes: The person is turning on the stove to cook the steak in the pan.", "in_tokens": 1118, "out_tokens": 17}
+{"t": 256.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 258.0, "yes": true, "text": "Yes: The person is cooking something in a pan on the stove.", "in_tokens": 1118, "out_tokens": 14}
+{"t": 260.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 262.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 264.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 266.0, "yes": false, "text": "No.", "in_tokens": 1118, "out_tokens": 2}
+{"t": 268.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 270.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 272.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 274.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 276.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 278.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 280.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 282.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 284.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 286.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 288.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 290.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 292.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 294.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 296.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 298.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 300.0, "yes": false, "text": "No.", "in_tokens": 1118, "out_tokens": 2}
+{"t": 302.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 304.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 306.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 308.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 310.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 312.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 314.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 316.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 318.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 320.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 322.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 324.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 326.0, "yes": true, "text": "Yes: A pan with what appears to be a steak is visible on the stovetop, indicating that the steak is being cooked in the pan.", "in_tokens": 1118, "out_tokens": 29}
+{"t": 328.0, "yes": true, "text": "Yes: The steak is being cooked in a pan on the stove.", "in_tokens": 1118, "out_tokens": 14}
+{"t": 330.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 332.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 334.0, "yes": true, "text": "Yes: The person is cooking steak in a pan on the stove.", "in_tokens": 1118, "out_tokens": 14}
+{"t": 336.0, "yes": true, "text": "Yes: The person is cooking steak in a pan on the stove.", "in_tokens": 1118, "out_tokens": 14}
+{"t": 338.0, "yes": true, "text": "Yes: The person is cooking steak in a pan, using chopsticks to turn it over and then covering it with a lid.", "in_tokens": 1118, "out_tokens": 25}
+{"t": 340.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 342.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 344.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 346.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 348.0, "yes": true, "text": "Yes: The person is cooking steak in a pan, using chopsticks to turn the steak over.", "in_tokens": 1118, "out_tokens": 19}
+{"t": 350.0, "yes": true, "text": "Yes: The person is using chopsticks to turn over a piece of food wrapped in foil in a pan, which could be a step in cooking steak.", "in_tokens": 1118, "out_tokens": 30}
+{"t": 352.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 354.0, "yes": true, "text": "Yes: The person is using chopsticks to turn over a piece of food wrapped in foil in a pan, which could be a step in cooking steak.", "in_tokens": 1118, "out_tokens": 30}
+{"t": 356.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 358.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
+{"t": 360.0, "yes": false, "text": "No", "in_tokens": 1118, "out_tokens": 1}
