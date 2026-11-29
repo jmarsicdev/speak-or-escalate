@@ -71,6 +71,7 @@ a{color:var(--accent)} a:focus-visible,button:focus-visible{outline:2px solid va
     <li><a href="#narrative">Experimental narrative</a></li>
     <li><a href="#confirm">Confirmation (D26)</a></li>
     <li><a href="#routing">Routing (D27)</a></li>
+    <li><a href="#grid">Routing grid (D28)</a></li>
     <li><a href="#timing">Onset timing</a></li>
     <li><a href="#why">Why events but not onsets</a></li>
     <li><a href="#related">Related work</a></li>
@@ -82,16 +83,16 @@ a{color:var(--accent)} a:focus-visible,button:focus-visible{outline:2px solid va
 
 <main>
 <header class="top">
-  <span class="draft">Draft · 2026-11-28 · D26 final · D27 final</span>
+  <span class="draft">Draft · 2026-11-29 · D26 final · D27 final · D28 added</span>
   <h1>EgoGate: proactive streaming video QA with an edge model and a cloud fallback</h1>
-  <p class="sub">Exploration report for the speak-or-escalate project, branch <span class="mono">abhi</span>. Source of record: <span class="mono">docs/RATIONALE.md</span> (decisions D1–D27, results in section 9a) and <span class="mono">docs/ARCHITECTURE_REPORT.md</span>. Every number below comes from a stored run; intervals are 95%, from resampling whole videos.</p>
-  <p class="sub"><b>Status:</b> all runs complete as of 2026-11-28; D26 and D27 final. Next decision: which D28 experiment to run first (section 12).</p>
+  <p class="sub">Exploration report for the speak-or-escalate project, branch <span class="mono">abhi</span>, with section 8 from branch <span class="mono">jmarsic</span>. Source of record: <span class="mono">docs/RATIONALE.md</span> (decisions D1–D28, results in section 9a) and <span class="mono">docs/ARCHITECTURE_REPORT.md</span>. Every number below comes from a stored run; intervals are 95%, from resampling whole videos.</p>
+  <p class="sub"><b>Status:</b> all runs complete as of 2026-11-28; D26 and D27 final. Next decision: which D29 experiment to run first (section 13).</p>
 </header>
 
 <section id="summary">
 <h2><span class="n">1</span>Summary</h2>
 <div class="summary">
-<p>A small edge vision-language model (Qwen3-VL-8B), asked every 2 s whether the moment answers the user's question, beats a timer that makes the same number of responses on data it was never tuned on: <b>+16.5 F1</b> on the OVO-Bench test split and <b>+19.1 F1</b> on 100 fresh egocentric questions from ProactiveVideoQA. On egocentric activity, letting it respond again every 6 s while it stays confident lifts the share of reply windows caught from <b>66% to 82%</b> at 2 false alarms per minute (a timer reaches 73%); a question about relevant change (the change gate) is equivalent to the plain question and reaches 86% with the same rule. The model detects ongoing relevant activity well and exact onsets only modestly: its confidence steps up at an event's start and holds while the event lasts, and responses lag the start by 1–2 s with about 6 s of spread. On timing alone the cloud model (Gemini 2.5 Flash) is not better than the calibrated 8B (it says Yes on 46% of moments); routing the edge model's uncertain moments to it beats random routing only at a 30% budget with the re-firing rule (+4.2 [+1.3, +6.9] F1), where the routed system has the best F1 gap of all (+21.7) and catches 73.8% of reply windows against 53.4% for the edge alone, at a third of the cloud cost. Most of the originally planned architecture (cue writer, embedding matcher, scene-graph memory, evidence in the prompt) did not survive testing.</p>
+<p>A small edge vision-language model (Qwen3-VL-8B), asked every 2 s whether the moment answers the user's question, beats a timer that makes the same number of responses on data it was never tuned on: <b>+16.5 F1</b> on the OVO-Bench test split and <b>+19.1 F1</b> on 100 fresh egocentric questions from ProactiveVideoQA. On egocentric activity, letting it respond again every 6 s while it stays confident lifts the share of reply windows caught from <b>66% to 82%</b> at 2 false alarms per minute (a timer reaches 73%); a question about relevant change (the change gate) is equivalent to the plain question and reaches 86% with the same rule. The model detects ongoing relevant activity well and exact onsets only modestly: its confidence steps up at an event's start and holds while the event lasts, and responses lag the start by 1–2 s with about 6 s of spread. On timing alone the cloud model (Gemini 2.5 Flash) is not better than the calibrated 8B (it says Yes on 46% of moments); routing the edge model's uncertain moments to it beats random routing only at a 30% budget with the re-firing rule (+4.2 [+1.3, +6.9] F1), where the routed system has the best F1 gap of all (+21.7) and catches 73.8% of reply windows against 53.4% for the edge alone, at a third of the cloud cost. Across two edge models (2B, 8B) and two cloud models (235B, Claude Opus 5.5) on OVO val, routing by edge uncertainty leans above random routing in 27 of 30 cells but is established in 5, and Opus 5.5, like Gemini, is not a better judge of timing than the edge models (section 8). Most of the originally planned architecture (cue writer, embedding matcher, scene-graph memory, evidence in the prompt) did not survive testing.</p>
 </div>
 </section>
 
@@ -212,8 +213,54 @@ flowchart TD
 <p><b>Reading.</b> On timing alone the stronger cloud model is not better than the calibrated 8B: it says Yes on 46% of ticks against about 36% inside reply intervals, so it over-responds. Escalation by edge confidence beats random routing only at a 30% budget with the re-firing rule, where the routed system has the best F1 gap of all (+21.7) and recall 73.8% against 53.4% for the edge alone, at a third of the cloud cost; with the crossing rule, routing does not help (Gemini's long Yes stretches merge responses). The case for the cloud rests on answer quality (stored, not graded) and on a better-calibrated cloud verdict.</p>
 </section>
 
+<section id="grid">
+<h2><span class="n">8</span>Routing across edge and cloud models (D28, branch jmarsic)</h2>
+<p>Run on a second machine (desktop RTX 5080, 16 GB) on branch <span class="mono">jmarsic</span>. Two questions: does the routing result of D25 A (8B to 235B) hold for other edge and cloud models, and is a frontier model (Claude Opus 5.5) a better cloud model than the ones tried so far? The edge decider runs at every moment in all of this; the cloud model is only consulted where a routing rule sends a moment.</p>
+<h3>Setup</h3>
+<ul>
+<li><b>Edge:</b> the unquantized Qwen3-VL-2B re-run locally on OVO val (1,983 decisions in 130 s) and, for the first time, on OVO dev (73 questions, 3,272 decisions); the stored 8B run for comparison.</li>
+<li><b>Cloud:</b> Claude Opus 5.5 at every OVO val moment, same question and frames as the edge. Claude returns no log-probabilities, so it is asked for a 0 to 100 score, stored in the same fields as p(Yes); the score is coarse (31 distinct values against over a thousand for the Qwen models). About $0.013 per call at API prices as reported by the client, about $25 for val; run through a subscription. A 6-question pilot ruled out Haiku 5.5 and Sonnet 5.5 (AUC 0.525 and 0.567 against the 2B's 0.546 on those questions; Opus 0.687).</li>
+<li><b>Routing test:</b> D25 A's rule and scoring applied to any edge and cloud pair (<span class="mono">scripts/d28_route_grid.py</span>, no model calls): percentiles of each model's own moments, a budget of moments takes the cloud's percentile, crossing rule at the 15% share, counting and tutorial questions, F1 gap over the per-question timer, router minus random routing with a video-level interval. It reproduces the D25 A table exactly.</li>
+</ul>
+<h3>Each model alone</h3>
+<div class="tbl"><table>
+<tr><th>Model</th><th>F1 gap over timer, 29 questions all four have</th><th>36 questions (no 235B)</th></tr>
+<tr><td>Qwen3-VL-235B</td><td class="num">+20.4</td><td class="num">not run</td></tr>
+<tr><td>Qwen3-VL-2B (desktop run)</td><td class="num">+15.2</td><td class="num">+17.6</td></tr>
+<tr><td>Qwen3-VL-8B</td><td class="num">+8.9</td><td class="num">+8.9</td></tr>
+<tr><td>Claude Opus 5.5</td><td class="num">+8.8</td><td class="num">+10.6</td></tr>
+</table></div>
+<h3>Uncertain routing minus random routing</h3>
+<p class="note">F1, OVO val, counting and tutorial questions; columns are the share of moments sent to the cloud. Intervals are shown where they exclude zero.</p>
+<div class="tbl"><table>
+<tr><th>Edge to cloud (questions)</th><th>5%</th><th>10%</th><th>20%</th><th>30%</th><th>50%</th></tr>
+<tr><td>8B to 235B (29), = D25 A</td><td class="num">+4.4</td><td class="num">+7.6</td><td class="num">+6.0</td><td class="num"><b>+7.3 [+0.5, +15.0]</b></td><td class="num"><b>+9.3 [+3.0, +15.8]</b></td></tr>
+<tr><td>8B to Opus (29)</td><td class="num">+3.4</td><td class="num">+4.3</td><td class="num">+1.2</td><td class="num">+1.6</td><td class="num">+2.4</td></tr>
+<tr><td>8B to Opus (36)</td><td class="num">+2.2</td><td class="num">+4.2</td><td class="num">+3.5</td><td class="num">+2.3</td><td class="num">−1.7</td></tr>
+<tr><td>2B to 235B (29)</td><td class="num">−0.1</td><td class="num">+5.0</td><td class="num">+5.8</td><td class="num">+3.9</td><td class="num">+4.1</td></tr>
+<tr><td>2B to Opus (29)</td><td class="num">+0.1</td><td class="num"><b>+6.8 [+2.5, +11.6]</b></td><td class="num"><b>+5.7 [+0.8, +10.3]</b></td><td class="num">+2.9</td><td class="num">+0.4</td></tr>
+<tr><td>2B to Opus (36)</td><td class="num">+1.0</td><td class="num"><b>+7.6 [+1.8, +13.3]</b></td><td class="num">+5.0</td><td class="num">+3.6</td><td class="num">−0.7</td></tr>
+</table></div>
+<p><b>Reading.</b></p>
+<ul>
+<li><b>Uncertain routing leans positive for every pair but is rarely established:</b> 27 of 30 cells are above zero and 5 have intervals above zero; the rows share questions, so they are not independent. Only the original 8B to 235B pair holds at the larger budgets.</li>
+<li><b>Opus 5.5 is not a better judge of timing than the edge models</b> under this scoring: alone it is level with the 8B and below the 2B, while the 235B is above both. This agrees with the Gemini result in section 7. As a ranker over all 43 val questions Opus is ahead of the 2B only on tutorials (+0.108 [+0.025, +0.198] AUC) and clue reveal (+0.151 [+0.110, +0.231]); overall +0.046 [−0.008, +0.094]. Its coarse stated score is a handicap in a percentile scheme (143 responses at the 15% share against 94 to 107 for the others).</li>
+<li><b>The 2B is the stronger edge model than the 8B at this share and scoring</b> (+15.2 against +8.9).</li>
+<li><b>How "uncertain" is defined matters and depends on the edge model.</b> Taking only the moments just below the edge's threshold, not those on both sides, is no better than random for the 8B (−2.6 to +3.3) but is the better rule for the 2B at larger budgets (+7.5 [+0.9, +14.1] and +8.5 [+1.7, +15.3] at 30 and 50% with Opus).</li>
+<li><b>The routing result is sensitive to method.</b> A first replay with the same 2B and Opus scores, in which the edge answered its top 10% of moments and the cloud could only accept or veto a fixed band below that (all 43 questions, benchmark F1 with a 4 s cooldown), put confidence routing 1 to 3 F1 <i>below</i> random routing at every budget, all intervals including zero.</li>
+</ul>
+<h3>Supporting checks</h3>
+<div class="tbl"><table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>Same model on a second machine (2B, same prompt and frames, desktop against laptop)</td><td>within-question AUC 0.627 against 0.614: +0.013 [+0.002, +0.025]. A difference of 0.01 to 0.02 AUC with an interval above zero can come from the machine alone, because the paired interval is very tight for two nearly identical runs.</td></tr>
+<tr><td>2B on OVO dev (first run on that split)</td><td>within-question AUC 0.698 over 72 questions (val 0.627); no settings chosen on dev</td></tr>
+<tr><td>Is the 2B's raw confidence accurate?</td><td>it rises with the event rate but is far from a probability: at p(Yes) ≥ 0.9 a moment is within 2 s of an event 43% of the time on val and 29% on dev (base rates 16% and 14%); below 0.5, 5 to 6%</td></tr>
+</table></div>
+<p class="note">Caveats: val only; 30 router cells were looked at, so some significant cells will be chance; one threshold share (15%); Opus at low effort with one prompt; the 235B covers 29 of the 36 questions. Source: RATIONALE.md decision D28 and its three results sections in 9a.</p>
+</section>
+
 <section id="timing">
-<h2><span class="n">8</span>Onset timing</h2>
+<h2><span class="n">9</span>Onset timing</h2>
 <p>The 8B decider's confidence, as a within-question percentile (0.5 = an average moment), averaged around event starts and ends:</p>
 <div class="tbl"><table>
 <tr><th>Anchor</th><th>−10 s</th><th>−2 s</th><th>0</th><th>+2 s</th><th>+10 s</th></tr>
@@ -226,7 +273,7 @@ flowchart TD
 <li>Confidence steps up within 0–2 s of a start, holds while the activity lasts, and drops right after it ends. No rise precedes the start.</li>
 <li>Responses lag the start by a median 1–2 s with an interquartile spread of about 6 s; only 35–53% fall within ±2 s, more late than early.</li>
 <li>With point targets (interval starts ± 2 s) EGO's AUC falls from 0.73–0.75 to 0.62–0.65, the same as OVO; widening OVO's targets raises it only slightly.</li>
-<li>Likely causes: the model answers "does this look like it?" (state recognition, not transition detection); frames arrive as separate images with no explicit inter-frame comparison; the Yes/No decision is prompted, not trained; the 2 s grid adds about 1 s; annotated starts are themselves uncertain by seconds (section 9).</li>
+<li>Likely causes: the model answers "does this look like it?" (state recognition, not transition detection); frames arrive as separate images with no explicit inter-frame comparison; the Yes/No decision is prompted, not trained; the 2 s grid adds about 1 s; annotated starts are themselves uncertain by seconds (section 10).</li>
 </ul>
 <h3>Start and end of long EGO reply intervals</h3>
 <p>EGO reply intervals have a median length of 15.1 s (IQR 8.1 to 32.3 s). For intervals of at least 6 s, the 8B's p(Yes) as a within-question percentile:</p>
@@ -239,10 +286,10 @@ flowchart TD
 </section>
 
 <section id="why">
-<h2><span class="n">9</span>Why the model notices events but not exact onsets</h2>
+<h2><span class="n">10</span>Why the model notices events but not exact onsets</h2>
 <ol class="body">
 <li><b>Pretraining is image and clip to text matching.</b> The decider scores semantic relevance between what it sees and the question. That relevance holds for the whole duration of an activity, so the score stays high through it.</li>
-<li><b>It recognises states, not transitions.</b> The moment just after a start looks almost the same as the middle of the activity, which produces the plateau in section 8.</li>
+<li><b>It recognises states, not transitions.</b> The moment just after a start looks almost the same as the middle of the activity, which produces the plateau in section 9.</li>
 <li><b>Frames arrive as 4 separate images.</b> The model knows they are consecutive only because the prompt says so, and nothing in the pipeline computes differences between frames. Evidence: 1 frame instead of 4 costs 0.056 AUC [−0.105, −0.007], and 2 frames are as good as 4.</li>
 <li><b>The Yes/No is a prompt, not a trained trigger,</b> and it is miscalibrated: the 8B's mean p(Yes) on EGO is 0.035 against a 36% base rate. It works only as a ranking until calibrated.</li>
 <li><b>The 2 s decision grid</b> adds about 1 s of delay on average before a response can be made.</li>
@@ -266,7 +313,7 @@ flowchart TD
 </section>
 
 <section id="works">
-<h2><span class="n">10</span>What works, what does not</h2>
+<h2><span class="n">11</span>What works, what does not</h2>
 <div class="cols">
 <div class="box"><h4>Works</h4><ul>
 <li>8B edge decider vs matched timer: +16.5 (OVO test), +19.1 (fresh EGO)</li>
@@ -284,15 +331,16 @@ flowchart TD
 <li>Weighted combinations, CUSUM, goal and rolling-goal signals</li>
 <li>Before/after on repetition counting; re-firing on single-moment events</li>
 <li>Gemini 2.5 Flash as a timing decider (over-says Yes; cloud everywhere +17.1 vs edge +19.3); routing with the crossing rule (−0.8 to −5.8 vs random)</li>
+<li>Claude Opus 5.5 as a timing decider on OVO val (+8.8 over the timer against the 2B's +15.2 and the 235B's +20.4); routing to it is not reliably better than random (section 8)</li>
 </ul></div>
 </div>
 </section>
 
 <section id="limits">
-<h2><span class="n">11</span>Limitations and open items</h2>
+<h2><span class="n">12</span>Limitations and open items</h2>
 <div class="tbl"><table>
 <tr><th>Item</th><th>Status</th></tr>
-<tr><td>Routing gain over random</td><td>significant only at a 30% budget with the re-firing rule; one EGO sample of 60</td></tr>
+<tr><td>Routing gain over random</td><td>significant only at a 30% budget with the re-firing rule; one EGO sample of 60. On OVO val it depends on the edge and cloud pair and on how "uncertain" is defined (section 8)</td></tr>
 <tr><td>Answer quality of the cloud (and edge) responses</td><td>answers stored, not graded</td></tr>
 <tr><td>Cloud verdict calibration</td><td>Gemini gives Yes/No only and says Yes on 46% of ticks</td></tr>
 <tr><td>Exact-onset detection</td><td>modest everywhere (point-target AUC about 0.63)</td></tr>
@@ -304,7 +352,7 @@ flowchart TD
 </section>
 
 <section id="next">
-<h2><span class="n">12</span>Next steps (D28 candidates)</h2>
+<h2><span class="n">13</span>Next steps (D29 candidates)</h2>
 <div class="tbl"><table>
 <tr><th>Candidate</th><th>Design</th><th>Cost</th><th>Risk</th></tr>
 <tr><td>1. TempCompass screen</td><td>run the 8B and candidate models on the attribute-change and event-order subsets</td><td>low: API calls on a small benchmark</td><td>a diagnostic only; does not improve the system by itself</td></tr>
@@ -326,7 +374,7 @@ flowchart TD
 <li><b>A stricter or log-probability cloud verdict</b>: a tighter prompt, or a cloud model that returns log-probabilities, so its scores can be calibrated and thresholded like the edge model's.</li>
 <li><b>Routing only with the re-firing rule</b>: with crossing, routing lowered F1; test budgets around 30% and confirm on a fresh sample.</li>
 </ol>
-<p class="note">Draft generated from the project record on 2026-11-28. D26 and D27 are final.</p>
+<p class="note">Draft generated from the project record on 2026-11-28. D26 and D27 are final. Section 8 (D28) added on 2026-11-29 from branch <span class="mono">jmarsic</span>.</p>
 </section>
 </main>
 </div>
