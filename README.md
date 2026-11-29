@@ -76,6 +76,9 @@ tests/test_core.py          matcher, router, metric, cue parsing, end-to-end moc
 data/                       raw/ and processed/ stay local (gitignored); only .gitkeep is tracked
 results/                    run outputs; small JSON/CSV/JSONL that we read back from git
 docs/RATIONALE.md           what we do, why, the experiment ladder, gates and the decision log
+docs/EgoGate_Exploration_Report.html   the exploration report as a web page (saved from the claude.ai artifact, 2026-11-29; open in a
+                            browser. Its flowchart is drawn by a script that only runs inside the artifact viewer, so offline it
+                            shows as text; the same content is in docs/ARCHITECTURE_REPORT.md)
 docs/papers/                the 8 reference PDFs, named <short-name>_<arxiv-id>.pdf, with a README
                             saying what we take from each. Kept in the repo so they are read page by
                             page when a detail matters, instead of pasted into a chat.

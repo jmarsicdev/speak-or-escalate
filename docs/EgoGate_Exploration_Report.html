@@ -1,0 +1,411 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>EgoGate Exploration Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~72ch) with a sticky contents rail on wide screens; tables scroll inside their own frames. */
+:root{
+  --bg:#f6f7f8; --surface:#ffffff; --ink:#17202a; --muted:#5a6672; --rule:#d9dee3;
+  --accent:#0e6e6a; --accent-soft:#e3f1ef; --ok:#1f7a3a; --bad:#a3352a; --pend:#8a6a10;
+  --ok-bg:#e6f3ea; --bad-bg:#f7e7e4; --pend-bg:#f6efd9;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12171c; --surface:#1a2128; --ink:#e4e9ee; --muted:#9aa6b2; --rule:#2c3640;
+  --accent:#4fbdb4; --accent-soft:#16312f; --ok:#6fcf8a; --bad:#f08b7d; --pend:#e0c060;
+  --ok-bg:#16301f; --bad-bg:#3a1f1b; --pend-bg:#352d14; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171c; --surface:#1a2128; --ink:#e4e9ee; --muted:#9aa6b2; --rule:#2c3640;
+  --accent:#4fbdb4; --accent-soft:#16312f; --ok:#6fcf8a; --bad:#f08b7d; --pend:#e0c060;
+  --ok-bg:#16301f; --bad-bg:#3a1f1b; --pend-bg:#352d14; color-scheme:dark}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;font-size:13px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;border-left:2px solid var(--rule);padding-left:12px}
+nav.toc a{color:var(--muted);text-decoration:none} nav.toc a:hover,nav.toc a:focus-visible{color:var(--accent)}
+nav.toc .lab{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+main{min-width:0;max-width:820px}
+header.top{display:flex;flex-direction:column;gap:10px;padding-bottom:22px;border-bottom:1px solid var(--rule);margin-bottom:8px}
+.draft{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--pend);background:var(--pend-bg);padding:4px 10px;border-radius:4px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,4.2vw,40px);line-height:1.1;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:0;max-width:70ch}
+h2{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.2;margin:44px 0 10px;text-wrap:balance;scroll-margin-top:16px}
+h2 .n{font-family:var(--mono);font-weight:500;font-size:14px;color:var(--accent);margin-right:10px}
+h3{font-family:var(--display);font-weight:600;font-size:18px;margin:26px 0 6px;text-wrap:balance}
+p{margin:0 0 12px;max-width:72ch} ul,ol.body{margin:0 0 12px;padding-left:22px;max-width:72ch} li{margin:3px 0}
+code,.mono{font-family:var(--mono);font-size:.88em}
+.summary{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:6px;padding:16px 18px;margin:18px 0}
+.summary p:last-child{margin-bottom:0}
+.tbl{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--rule);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--accent-soft)}
+tr:last-child td{border-bottom:0} td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:3px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--ok-bg)} .bad{color:var(--bad);background:var(--bad-bg)} .pend{color:var(--pend);background:var(--pend-bg)}
+.note{font-size:13px;color:var(--muted)}
+pre.mermaid{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:12px;overflow-x:auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:10px 0}
+.box{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;min-width:0}
+.box h4{margin:0 0 6px;font-family:var(--display);font-size:15px}
+.box ul{margin:0;padding-left:18px;font-size:14px}
+a{color:var(--accent)} a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)} nav.toc{position:static} nav.toc ol{flex-direction:row;flex-wrap:wrap;border-left:0;padding-left:0;gap:6px 14px}}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <div class="lab">Contents</div>
+  <ol>
+    <li><a href="#summary">Summary</a></li>
+    <li><a href="#framework">Problem and framework</a></li>
+    <li><a href="#tech">Technical details</a></li>
+    <li><a href="#metrics">Metrics and protocol</a></li>
+    <li><a href="#narrative">Experimental narrative</a></li>
+    <li><a href="#confirm">Confirmation (D26)</a></li>
+    <li><a href="#routing">Routing (D27)</a></li>
+    <li><a href="#timing">Onset timing</a></li>
+    <li><a href="#why">Why events but not onsets</a></li>
+    <li><a href="#related">Related work</a></li>
+    <li><a href="#works">What works, what does not</a></li>
+    <li><a href="#limits">Limitations and open items</a></li>
+    <li><a href="#next">Next steps</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="top">
+  <span class="draft">Draft · 2026-11-28 · D26 final · D27 final</span>
+  <h1>EgoGate: proactive streaming video QA with an edge model and a cloud fallback</h1>
+  <p class="sub">Exploration report for the speak-or-escalate project, branch <span class="mono">abhi</span>. Source of record: <span class="mono">docs/RATIONALE.md</span> (decisions D1–D27, results in section 9a) and <span class="mono">docs/ARCHITECTURE_REPORT.md</span>. Every number below comes from a stored run; intervals are 95%, from resampling whole videos.</p>
+  <p class="sub"><b>Status:</b> all runs complete as of 2026-11-28; D26 and D27 final. Next decision: which D28 experiment to run first (section 12).</p>
+</header>
+
+<section id="summary">
+<h2><span class="n">1</span>Summary</h2>
+<div class="summary">
+<p>A small edge vision-language model (Qwen3-VL-8B), asked every 2 s whether the moment answers the user's question, beats a timer that makes the same number of responses on data it was never tuned on: <b>+16.5 F1</b> on the OVO-Bench test split and <b>+19.1 F1</b> on 100 fresh egocentric questions from ProactiveVideoQA. On egocentric activity, letting it respond again every 6 s while it stays confident lifts the share of reply windows caught from <b>66% to 82%</b> at 2 false alarms per minute (a timer reaches 73%); a question about relevant change (the change gate) is equivalent to the plain question and reaches 86% with the same rule. The model detects ongoing relevant activity well and exact onsets only modestly: its confidence steps up at an event's start and holds while the event lasts, and responses lag the start by 1–2 s with about 6 s of spread. On timing alone the cloud model (Gemini 2.5 Flash) is not better than the calibrated 8B (it says Yes on 46% of moments); routing the edge model's uncertain moments to it beats random routing only at a 30% budget with the re-firing rule (+4.2 [+1.3, +6.9] F1), where the routed system has the best F1 gap of all (+21.7) and catches 73.8% of reply windows against 53.4% for the edge alone, at a third of the cloud cost. Most of the originally planned architecture (cue writer, embedding matcher, scene-graph memory, evidence in the prompt) did not survive testing.</p>
+</div>
+</section>
+
+<section id="framework">
+<h2><span class="n">2</span>Problem and framework</h2>
+<p>A user asks one question at the start of a video stream ("tell me when each step is done"). The system must respond on its own, at the moment the answer appears, without being asked again. The project's thesis: a small model on the device watches everything, and only moments it is unsure about go to a large cloud model, keeping most of the quality at a fraction of the cloud cost.</p>
+<h3>Planned architecture (D1–D22)</h3>
+<div class="tbl"><table>
+<tr><th>Component</th><th>Role</th><th>Source</th><th>Status</th></tr>
+<tr><td>Cue writer</td><td>turns the question into short visual descriptions</td><td>Em-Garde</td><td><span class="pill bad">removed</span></td></tr>
+<tr><td>Embedding matcher</td><td>embeds each 2 s window, fires on a rise in similarity to a cue</td><td>Em-Garde</td><td><span class="pill bad">removed</span></td></tr>
+<tr><td>Scene-graph memory</td><td>triplets every 5 s, retrieved into the decider's prompt</td><td>Response-G1</td><td><span class="pill bad">removed</span></td></tr>
+<tr><td>Decider</td><td>small VLM, "is now the moment? Yes/No", p(Yes) from log-probabilities</td><td>Response-G1, VideoLLM-online</td><td><span class="pill ok">kept</span></td></tr>
+<tr><td>Router</td><td>uncertain moments to a cloud model</td><td>this project</td><td><span class="pill pend">partly supported</span></td></tr>
+</table></div>
+<h3>Current, evidence-based architecture</h3>
+<pre class="mermaid">
+flowchart TD
+  V["Video stream: last 2 s (4 frames, 448 px), every 2 s"] --> E
+  Q["User question (type known up front)"] --> E
+  E["Edge decider, Qwen3-VL-8B<br/>question by type:<br/>is now the moment? (default, repetitions)<br/>before/after (state changes)<br/>change gate (ongoing activity)"] --> C["p(Yes), calibrated (Platt, 2 parameters)"]
+  C --> P["Response policy: per-model threshold<br/>one-moment questions: first crossing only<br/>ongoing activity: crossing, then every 6 s while above"]
+  P --> R{"Uncertain? (near threshold)"}
+  R -- no --> A1["Edge response"]
+  R -- yes --> G["Cloud model (Gemini 2.5 Flash): verdict + answer"]
+</pre>
+</section>
+
+<section id="tech">
+<h2><span class="n">3</span>Technical details</h2>
+<div class="tbl"><table>
+<tr><th>Part</th><th>Setting</th></tr>
+<tr><td>Edge models</td><td>Qwen3-VL-2B-Instruct (local, RTX 4060 laptop, BF16, 4.3 GB); Qwen3-VL-8B-Instruct through OpenRouter as the stand-in for an on-device 8B (main model since D24); Qwen3-VL-235B-A22B as the size ceiling (235B total, 22B active)</td></tr>
+<tr><td>Embedders tested</td><td>Ops-MM-embedding-v1-2B (Em-Garde's), SigLIP2-so400m (same ranking, 20× cheaper), X-CLIP-large (video-native)</td></tr>
+<tr><td>Cloud model</td><td>Gemini 2.5 Flash through OpenRouter (reasoning off; about 1,100 input tokens and 0.8 s per call; verdict only, no log-probabilities)</td></tr>
+<tr><td>Input per decision</td><td>the question plus the last 2 s, 4 frames at 2 fps, long side 448 px; change gate adds two frames from about 10 s and 5 s back; before/after adds 4 frames from 6.5 to 5 s back</td></tr>
+<tr><td>Score</td><td>p(Yes) = sigmoid(logprob("Yes") − logprob("No")), read from the top-20 tokens; checked that both tokens are present and values are not tied</td></tr>
+<tr><td>Threshold</td><td>per model: p(Yes) ≥ τ on a fixed share (5, 15, 30%) of that model's own moments (base Yes-rates range from 6% for the 8B to 80% for the 2B)</td></tr>
+<tr><td>Response rules</td><td><b>crossing</b>: respond when p rises above τ; <b>re-arm</b>: also after a dip of 1.0 log-odds below the stretch's peak and a recovery of 1.0; <b>every 6 s</b>: after the crossing, again every 6 s while p ≥ τ; one-answer questions answer once</td></tr>
+<tr><td>Calibration</td><td>raw p(Yes) is far off (8B mean 0.035 against a 36% base rate on EGO); Platt scaling fitted leave-one-video-out brings ECE to 0.011–0.036</td></tr>
+<tr><td>Latency per decision (median / 90th pct)</td><td>2B local 300 / 368 ms; 8B API 475 / 891 ms; change gate API 486 / 703 ms; 235B API 1,003 / 1,399 ms; Gemini about 800 ms. All fit the 2 s cadence; the replay does not yet simulate response delay.</td></tr>
+</table></div>
+</section>
+
+<section id="metrics">
+<h2><span class="n">4</span>Metrics and evaluation protocol</h2>
+<ul>
+<li><b>OVO-Bench forward tasks</b> (counting, tutorials, clue reveal): a response is correct within ±2 s of an event; Em-Garde's F1 (average recall and precision per task, then F1). Validation split 43 questions, test split 56 (used once, D26).</li>
+<li><b>ProactiveVideoQA EGO</b> (Ego4D clips, about 6 min): each reply has an interval (about 5 per question, covering a median 34% of the clip); a response inside any interval catches it, repeats are not punished. Timing only: the benchmark's LLM judge grades answer text, which is not scored here.</li>
+<li><b>Baseline</b>: a timer making the same number of responses in each question (a timer matched only on the total was 3–10 points easier to beat). A coin flip scores about 21 F1 and a timer about 27 on OVO val, so raw F1 means little.</li>
+<li><b>Ranking</b>: within-question AUC (pooled AUC misleads: the 2B looked like 0.71 pooled, 0.61 within questions).</li>
+<li><b>Recall</b>: share of events caught at a fixed false-alarm budget (≤ 1 and ≤ 2 per minute), the threshold swept over 70 shares.</li>
+<li><b>Intervals</b>: 1,000–2,000 resamples of whole videos (questions share videos); paired differences for comparisons.</li>
+<li><b>Pre-registration</b>: D24–D27 were committed before their runs; post hoc choices are labelled.</li>
+<li><b>Benchmark traps found</b>: StreamingBench's proactive task can be scored 55% with no video by answering 6 s after the question (the 8B scores 45%); its Hugging Face question numbers are not its video folders (the repo's <span class="mono">questions_proactive_50.json</span> maps them).</li>
+</ul>
+</section>
+
+<section id="narrative">
+<h2><span class="n">5</span>Experimental narrative</h2>
+<p class="note">In order of the work, on OVO val unless stated. Decision numbers refer to RATIONALE.md.</p>
+<div class="tbl"><table>
+<tr><th>Step</th><th>What and why</th><th>Result</th><th>Decision</th></tr>
+<tr><td>Floors</td><td>know what no skill scores</td><td class="num">coin flip ≈21, timer ≈27 F1; cooldown alone +10</td><td>compare with matched timers</td></tr>
+<tr><td>Row 1</td><td>2B decider alone</td><td class="num">AUC 0.614; Yes on 75–80%</td><td>weak but real</td></tr>
+<tr><td>Row 3</td><td>Em-Garde matcher alone</td><td class="num">AUC 0.61–0.62; jump at events 0.007 vs wiggle 0.005</td><td>modest, uneven</td></tr>
+<tr><td>Row 4</td><td>matcher gated by decider</td><td>best cell is the matcher alone</td><td>no compounding</td></tr>
+<tr><td>Row 2</td><td>cues in the decider's prompt</td><td class="num">+0.003; tutorials −0.08</td><td>prompt is not the lever</td></tr>
+<tr><td>Step A</td><td>oracle cues (benchmark labels)</td><td class="num">mean +3.6 [−2.6, +10.1]</td><td>embedder, not wording, limits</td></tr>
+<tr><td>Row 5</td><td>scene-graph triplets in the prompt</td><td class="num">−0.12 [−0.24, −0.02]</td><td>dropped</td></tr>
+<tr><td>Windows</td><td>longer averaging / shorter windows</td><td class="num">−0.03 to −0.11 / no change</td><td>window length not the lever</td></tr>
+<tr><td>Embedders</td><td>SigLIP2, X-CLIP</td><td class="num">SigLIP2 = Ops-MM; X-CLIP 0.526 (−0.10)</td><td>matcher removed</td></tr>
+<tr><td>Larger models</td><td>is the decider too small?</td><td class="num">8B +0.004; 235B +0.069 [+0.021, +0.119]</td><td>size helps little</td></tr>
+<tr><td>History</td><td>earlier frames; "what changed" sentence</td><td class="num">tutorials +0.062, sports −0.106; sentence −0.067, Yes 6%→38%</td><td>no text in the prompt</td></tr>
+<tr><td>Rescoring</td><td>per-model thresholds, crossing rule</td><td class="num">deciders beat a per-question timer (2B +10 to +17)</td><td>score as responses</td></tr>
+<tr><td>D24</td><td>separate signals combined by formula</td><td class="num">learned weights +4.2 [−0.4, +8.8]; cue presence weight ≈0</td><td>no reliable gain</td></tr>
+<tr><td>D25 A</td><td>route uncertain moments to the 235B</td><td class="num">+7.3 / +9.3 over random at 30 / 50%</td><td>deferred until recall improves</td></tr>
+<tr><td>D25 B, C</td><td>CUSUM; goal, before/after, anticipation, rolling goal</td><td class="num">CUSUM −9 to −12; before/after +10.3 (val); rolling goal −0.117</td><td>change questions kept</td></tr>
+<tr><td>Recall</td><td>recall at equal false-alarm rates</td><td class="num">8B 35/54% vs timer 6/20% (≤1/≤2 per min)</td><td>plain decider stays on top</td></tr>
+<tr><td>EGO</td><td>egocentric benchmark, response rules</td><td class="num">AUC 0.743; recall 60% → 84–88% with re-firing</td><td>re-firing for activity questions</td></tr>
+<tr><td>D26 checks</td><td>intervals, precision, targets, calibration</td><td class="num">re-firing keeps precision; point targets AUC 0.62–0.65; Platt ECE ≤0.036</td><td>signal is activity, not onset</td></tr>
+</table></div>
+</section>
+
+<section id="confirm">
+<h2><span class="n">6</span>Confirmation on unseen data (D26)</h2>
+<p>Claims were fixed before the runs. OVO test split: 56 questions, used once. ProactiveVideoQA EGO: a fresh seeded sample of 100 questions with no overlap with the first 60.</p>
+<div class="tbl"><table>
+<tr><th>Claim</th><th>Result</th><th>Verdict</th></tr>
+<tr><td>T1: 8B decider beats the per-question timer (OVO test)</td><td class="num">+16.5 [+9.3, +23.9] at 15%; +13.8 [+6.3, +21.4] at 30%</td><td><span class="pill ok">confirmed</span></td></tr>
+<tr><td>T2: before/after beats the decider overall (OVO test)</td><td class="num">−6.1 [−13.8, +1.1] (val was +10.0)</td><td><span class="pill bad">failed</span></td></tr>
+<tr><td>T3: before/after beats the decider on tutorials</td><td class="num">+0.075 [+0.006, +0.145] AUC</td><td><span class="pill ok">confirmed</span></td></tr>
+<tr><td>T3: change gate beats the decider on tutorials</td><td class="num">+0.048 [−0.020, +0.112]</td><td><span class="pill bad">not established</span></td></tr>
+<tr><td>E1: 8B decider beats the timer (fresh EGO 100)</td><td class="num">+14.4 / +19.1 [+14.3, +24.1] / +14.1 at 5/15/30%; AUC 0.732</td><td><span class="pill ok">confirmed</span></td></tr>
+<tr><td>E2: every 6 s beats crossing (recall at ≤2 FA/min)</td><td class="num">66.4% → 82.0%: +15.6 [+8.5, +20.9]</td><td><span class="pill ok">confirmed</span></td></tr>
+<tr><td>E2: every 6 s beats the timer</td><td class="num">82.0% vs 72.6%: +9.4 [+2.2, +15.4]</td><td><span class="pill ok">confirmed</span></td></tr>
+<tr><td>E2: change gate, every 6 s vs crossing and vs timer</td><td class="num">66.8% → 86.0% [81.6, 90.1]: +19.2 over crossing; +13.4 [+7.2, +19.3] over timer</td><td><span class="pill ok">confirmed</span></td></tr>
+<tr><td>E3: change gate not lower than the decider</td><td class="num">AUC 0.743 vs 0.732 (+0.011 [−0.008, +0.031]); F1 gap minus decider +2.1 [−2.3, +6.5] / +1.0 [−3.0, +5.1] / +0.6 [−3.8, +5.3] at 5/15/30%</td><td><span class="pill ok">confirmed (equivalent)</span></td></tr>
+</table></div>
+<p>On OVO test, before/after loses on repetition counting (sports −0.120, everyday objects −0.061) and wins on tutorials (+0.075) and clue reveal (+0.029): the earlier frame shows the previous repetition. The re-arm rule, fixed in advance, also beats both crossing (+14.7) and the timer (+8.5) on the fresh EGO sample, so the recall gain does not depend on the post hoc 6 s choice. At ≤1 false alarm per minute, re-firing does not beat crossing. E3 holds in its stated form: the change gate is not lower than the decider (F1 gaps +16.5 / +20.1 / +14.8 against +14.4 / +19.1 / +14.1), and the two are equivalent within the intervals; "better" is not shown.</p>
+</section>
+
+<section id="routing">
+<h2><span class="n">7</span>Routing to the cloud (D27, final)</h2>
+<p>Gemini 2.5 Flash's verdict at every tick of the first EGO sample: all 60 questions, 10,800 ticks, $3.87 for cloud everywhere; 11 ticks were blocked by Gemini's safety filter and counted as No. Edge: the 8B decider, Platt-calibrated leave-one-video-out, threshold at the 15% share. Gemini says Yes on 46.4% of ticks.</p>
+<div class="tbl"><table>
+<tr><th>Rule</th><th>System</th><th>Recall</th><th>Precision</th><th>False alarms / min</th><th>F1 gap over timer</th><th>Cloud calls</th><th>Cost</th></tr>
+<tr><td>Crossing</td><td>Edge only</td><td class="num">49.7%</td><td class="num">64.4%</td><td class="num">0.58</td><td class="num">+19.3</td><td class="num">0</td><td class="num">$0</td></tr>
+<tr><td>Crossing</td><td>Cloud everywhere (Gemini)</td><td class="num">46.0%</td><td class="num">38.6%</td><td class="num">1.18</td><td class="num">+0.8</td><td class="num">10,800</td><td class="num">$3.87</td></tr>
+<tr><td>Every 6 s</td><td>Edge only</td><td class="num">53.4%</td><td class="num">66.9%</td><td class="num">0.77</td><td class="num">+19.3</td><td class="num">0</td><td class="num">$0</td></tr>
+<tr><td>Every 6 s</td><td>Cloud everywhere (Gemini)</td><td class="num">88.9%</td><td class="num">57.1%</td><td class="num">2.38</td><td class="num">+17.1</td><td class="num">10,800</td><td class="num">$3.87</td></tr>
+<tr><td>Every 6 s</td><td>Routed 10%</td><td class="num">59.1%</td><td class="num">66.3%</td><td class="num">0.94</td><td class="num">+19.4</td><td class="num">1,080</td><td class="num">$0.41</td></tr>
+<tr><td>Every 6 s</td><td>Routed 20%</td><td class="num">64.1%</td><td class="num">66.0%</td><td class="num">1.07</td><td class="num">+19.1</td><td class="num">2,160</td><td class="num">$0.81</td></tr>
+<tr><td>Every 6 s</td><td><b>Routed 30%</b></td><td class="num">73.8%</td><td class="num">66.2%</td><td class="num">1.20</td><td class="num"><b>+21.7</b></td><td class="num">3,240</td><td class="num">$1.21</td></tr>
+<tr><td>Every 6 s</td><td>Routed 50%</td><td class="num">82.6%</td><td class="num">59.1%</td><td class="num">1.91</td><td class="num">+18.9</td><td class="num">5,400</td><td class="num">$2.00</td></tr>
+</table></div>
+<p>Routed minus random routing (F1 gap), every 6 s rule: +0.7 [−2.9, +3.9], +1.2 [−2.5, +4.7], <b>+4.2 [+1.3, +6.9]</b>, +2.1 [−0.3, +4.7] at 10 / 20 / 30 / 50%. Crossing rule: −0.8 to −5.8, significantly worse at 50% (−5.8 [−10.4, −1.1]). Random routing has higher recall but lower precision at every budget.</p>
+<p><b>Reading.</b> On timing alone the stronger cloud model is not better than the calibrated 8B: it says Yes on 46% of ticks against about 36% inside reply intervals, so it over-responds. Escalation by edge confidence beats random routing only at a 30% budget with the re-firing rule, where the routed system has the best F1 gap of all (+21.7) and recall 73.8% against 53.4% for the edge alone, at a third of the cloud cost; with the crossing rule, routing does not help (Gemini's long Yes stretches merge responses). The case for the cloud rests on answer quality (stored, not graded) and on a better-calibrated cloud verdict.</p>
+</section>
+
+<section id="timing">
+<h2><span class="n">8</span>Onset timing</h2>
+<p>The 8B decider's confidence, as a within-question percentile (0.5 = an average moment), averaged around event starts and ends:</p>
+<div class="tbl"><table>
+<tr><th>Anchor</th><th>−10 s</th><th>−2 s</th><th>0</th><th>+2 s</th><th>+10 s</th></tr>
+<tr><td>OVO counting, event start</td><td class="num">0.49</td><td class="num">0.48</td><td class="num">0.48</td><td class="num">0.63</td><td class="num">0.55</td></tr>
+<tr><td>OVO tutorials, step start</td><td class="num">0.50</td><td class="num">0.54</td><td class="num">0.63</td><td class="num">0.66</td><td class="num">0.57</td></tr>
+<tr><td>EGO, reply interval start</td><td class="num">0.54</td><td class="num">0.56</td><td class="num">0.61</td><td class="num">0.64</td><td class="num">0.60</td></tr>
+<tr><td>EGO, reply interval end</td><td class="num">0.69</td><td class="num">0.67</td><td class="num">0.65</td><td class="num">0.51</td><td class="num">0.42</td></tr>
+</table></div>
+<ul>
+<li>Confidence steps up within 0–2 s of a start, holds while the activity lasts, and drops right after it ends. No rise precedes the start.</li>
+<li>Responses lag the start by a median 1–2 s with an interquartile spread of about 6 s; only 35–53% fall within ±2 s, more late than early.</li>
+<li>With point targets (interval starts ± 2 s) EGO's AUC falls from 0.73–0.75 to 0.62–0.65, the same as OVO; widening OVO's targets raises it only slightly.</li>
+<li>Likely causes: the model answers "does this look like it?" (state recognition, not transition detection); frames arrive as separate images with no explicit inter-frame comparison; the Yes/No decision is prompted, not trained; the 2 s grid adds about 1 s; annotated starts are themselves uncertain by seconds (section 9).</li>
+</ul>
+<h3>Start and end of long EGO reply intervals</h3>
+<p>EGO reply intervals have a median length of 15.1 s (IQR 8.1 to 32.3 s). For intervals of at least 6 s, the 8B's p(Yes) as a within-question percentile:</p>
+<div class="tbl"><table>
+<tr><th>Anchor</th><th>n</th><th>−10 s</th><th>−6 s</th><th>−2 s</th><th>0</th><th>+2 s</th><th>+6 s</th><th>+10 s</th><th>+20 s</th></tr>
+<tr><td>Interval start</td><td class="num">250</td><td class="num">0.54</td><td class="num">0.53</td><td class="num">0.56</td><td class="num">0.61</td><td class="num">0.64</td><td class="num">0.63</td><td class="num">0.60</td><td class="num">0.60</td></tr>
+<tr><td>Interval end (no new interval in the next 20 s)</td><td class="num">92</td><td class="num">0.69</td><td class="num">0.71</td><td class="num">0.67</td><td class="num">0.65</td><td class="num">0.51</td><td class="num">0.48</td><td class="num">0.42</td><td class="num">0.44</td></tr>
+</table></div>
+<p><b>Conclusion.</b> Confidence is high while the activity happens and drops right after it ends. It does not rise before the start, so there is no anticipation. The rise at the onset is shallow and 1–2 s late, with about 6 s of spread in response times.</p>
+</section>
+
+<section id="why">
+<h2><span class="n">9</span>Why the model notices events but not exact onsets</h2>
+<ol class="body">
+<li><b>Pretraining is image and clip to text matching.</b> The decider scores semantic relevance between what it sees and the question. That relevance holds for the whole duration of an activity, so the score stays high through it.</li>
+<li><b>It recognises states, not transitions.</b> The moment just after a start looks almost the same as the middle of the activity, which produces the plateau in section 8.</li>
+<li><b>Frames arrive as 4 separate images.</b> The model knows they are consecutive only because the prompt says so, and nothing in the pipeline computes differences between frames. Evidence: 1 frame instead of 4 costs 0.056 AUC [−0.105, −0.007], and 2 frames are as good as 4.</li>
+<li><b>The Yes/No is a prompt, not a trained trigger,</b> and it is miscalibrated: the 8B's mean p(Yes) on EGO is 0.035 against a 36% base rate. It works only as a ranking until calibrated.</li>
+<li><b>The 2 s decision grid</b> adds about 1 s of delay on average before a response can be made.</li>
+<li><b>Onset labels are fuzzy.</b> OVO labels are the event start plus 2 s, and annotators disagree about boundaries by seconds, so part of the ±2 s miss rate is label noise.</li>
+</ol>
+<h3>How the model reads the frames</h3>
+<p>Each frame is resized (448 px on the long side) and cut into small patches; a vision transformer turns the patches into visual tokens, with neighbouring patches merged, giving a few hundred tokens per frame. The frames' tokens are placed in sequence with positional encoding for time, height and width (Qwen's multimodal rotary positions), followed by the question text. The language model attends over all tokens and produces the next token; the system reads only the scores for "Yes" and "No". Any comparison between frames has to emerge from attention, which these models are not trained to do finely.</p>
+<p><b>Why the before/after prompt helps.</b> Showing a clip from about 5 s ago next to the last 2 s and asking whether something happened in between makes the comparison explicit. That turns an implicit task the model does poorly into a direct question it answers better, which is why it helps on state changes (tutorials +0.075 AUC on the test split) and hurts on repetitions, where the earlier clip shows the previous repetition.</p>
+
+<h3 id="related">Related work and verified sources</h3>
+<div class="tbl"><table>
+<tr><th>Work</th><th>Relevance</th><th>Source</th></tr>
+<tr><td>Ego4D Point-of-No-Return (PNR) state-change localization</td><td>finds the frame where an object's state starts to change; the winning Structured Video Tokens entry reached about 0.66 s mean error. Matches our state-change questions.</td><td><a href="https://arxiv.org/pdf/2206.07689">arXiv 2206.07689</a>, <a href="https://arxiv.org/pdf/2211.08728">arXiv 2211.08728</a></td></tr>
+<tr><td>TempCompass (ACL Findings 2024)</td><td>five temporal aspects including attribute change and event order, using conflicting video pairs with identical static content; video LLMs show weak temporal perception and do not beat image LLMs</td><td><a href="https://arxiv.org/html/2403.00476v3">arXiv 2403.00476</a></td></tr>
+<tr><td>Set-of-Mark prompting</td><td>numbered or boxed marks overlaid on image regions improve VLM grounding</td><td><a href="https://arxiv.org/abs/2310.11441">arXiv 2310.11441</a>, <a href="https://github.com/microsoft/SoM">code</a></td></tr>
+<tr><td>Optical flow and action recognition (Sevilla-Lara et al.)</td><td>flow helps action recognition because it is invariant to appearance. Gap: no study shows that flow or motion overlays improve an off-the-shelf VLM.</td><td><a href="https://arxiv.org/pdf/1712.08416">arXiv 1712.08416</a></td></tr>
+<tr><td>MMDuet</td><td>a video LLM with heads that decide when to speak; released as adapters on LLaVA-OneVision-7B; trained by reformatting dense captioning and temporal grounding data</td><td><a href="https://arxiv.org/html/2411.17991v2">arXiv 2411.17991</a>, <a href="https://huggingface.co/wangyueqian/MMDuet">weights</a></td></tr>
+<tr><td>VideoLLM-online, VideoJev</td><td>trained streaming response token; a score read instead of generated text</td><td>in the project's references folder (<span class="mono">docs/papers</span>)</td></tr>
+</table></div>
+<p class="note"><b>From memory, verify before citing:</b> VITATECS; ODAS (Shou et al., ECCV 2018, online detection of action start with hard negatives just before starts); LSTR, TeSTra and MiniROAD (online action detection); TDN (temporal difference networks); Kinetics-GEBD (generic event boundary detection); TimeChat, VTimeLLM and Vid2Seq (time-aware video LLMs); the Anticipative Video Transformer; VideoMAE, V-JEPA and InternVideo2 (spatiotemporal encoders); two-stream networks; motion history images; Grounding DINO; Otani et al. 2020 on temporal annotation bias in moment retrieval.</p>
+</section>
+
+<section id="works">
+<h2><span class="n">10</span>What works, what does not</h2>
+<div class="cols">
+<div class="box"><h4>Works</h4><ul>
+<li>8B edge decider vs matched timer: +16.5 (OVO test), +19.1 (fresh EGO)</li>
+<li>Re-firing while confident on activity questions: recall 66% → 82% at 2 FA/min (change gate 86%)</li>
+<li>Change gate on egocentric activity: equivalent to the decider (AUC 0.743 vs 0.732)</li>
+<li>Before/after on state changes: tutorials +0.075 AUC (test)</li>
+<li>Platt calibration: ECE 0.011–0.036</li>
+<li>Routing by edge uncertainty with the re-firing rule: +4.2 [+1.3, +6.9] over random at a 30% budget; best F1 gap of all (+21.7), recall 73.8% vs 53.4% edge only, a third of the cloud cost</li>
+</ul></div>
+<div class="box"><h4>Does not</h4><ul>
+<li>Embedding matcher, any embedder (X-CLIP worst, 0.526)</li>
+<li>Better or oracle cue wording at the best threshold</li>
+<li>Text evidence in the decider's prompt (cues, scene graphs, "what changed")</li>
+<li>More model size alone (8B = 2B; 235B +0.07)</li>
+<li>Weighted combinations, CUSUM, goal and rolling-goal signals</li>
+<li>Before/after on repetition counting; re-firing on single-moment events</li>
+<li>Gemini 2.5 Flash as a timing decider (over-says Yes; cloud everywhere +17.1 vs edge +19.3); routing with the crossing rule (−0.8 to −5.8 vs random)</li>
+</ul></div>
+</div>
+</section>
+
+<section id="limits">
+<h2><span class="n">11</span>Limitations and open items</h2>
+<div class="tbl"><table>
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>Routing gain over random</td><td>significant only at a 30% budget with the re-firing rule; one EGO sample of 60</td></tr>
+<tr><td>Answer quality of the cloud (and edge) responses</td><td>answers stored, not graded</td></tr>
+<tr><td>Cloud verdict calibration</td><td>Gemini gives Yes/No only and says Yes on 46% of ticks</td></tr>
+<tr><td>Exact-onset detection</td><td>modest everywhere (point-target AUC about 0.63)</td></tr>
+<tr><td>Response delay in scoring</td><td>replay assumes zero latency; measured 0.3–1 s per decision</td></tr>
+<tr><td>On-device 8B (quantized) speed</td><td>not tested</td></tr>
+<tr><td>Calibration in the live router</td><td>Platt fitted offline; not yet used end to end</td></tr>
+<tr><td>Generality</td><td>two benchmarks; EGO sample sizes 60 and 100; clue reveal needs plot understanding</td></tr>
+</table></div>
+</section>
+
+<section id="next">
+<h2><span class="n">12</span>Next steps (D28 candidates)</h2>
+<div class="tbl"><table>
+<tr><th>Candidate</th><th>Design</th><th>Cost</th><th>Risk</th></tr>
+<tr><td>1. TempCompass screen</td><td>run the 8B and candidate models on the attribute-change and event-order subsets</td><td>low: API calls on a small benchmark</td><td>a diagnostic only; does not improve the system by itself</td></tr>
+<tr><td>2. Frames as a timestamped video</td><td>send the 4 frames as a video with timestamps instead of 4 separate images, same decider and questions</td><td>one run per benchmark</td><td>the API route may not expose the model's video mode; small effect possible</td></tr>
+<tr><td>3. Input processing</td><td>motion overlay (frame difference or optical-flow heatmap on the newest frame, with camera-motion compensation for egocentric video); a motion-history image as an extra frame; Set-of-Mark boxes from an open-vocabulary detector on the question's objects; and the combination</td><td>CPU for motion; a detector call per tick for boxes; a few thousand decider calls</td><td>the VLM was not trained on flow images and may misread them; head motion adds global flow; untested in the literature</td></tr>
+<tr><td>4. Coarse-to-fine onset refinement</td><td>inside each detected window, compare adjacent short clips (before/after at 0.5 s steps) over the preceding seconds and respond at the peak change</td><td>about 5–10 extra calls per response, only inside windows</td><td>fixes timing only within found windows, not missed events; capped by label noise</td></tr>
+<tr><td>5. Trained relevance and onset heads</td><td>frozen local 2B; heads on its hidden state at the answer position (MMDuet/VideoJev style); labels from OVO dev and the unused EGO questions; onset-weighted targets with hard negatives just before starts and the later plateau as negative; Platt calibration</td><td>local GPU, hours; feature extraction for the training sets</td><td>small training set (about 240 questions); overfitting; the 2B's features may lack temporal detail</td></tr>
+<tr><td>6. Memory as structured state</td><td>question-relevant state variables extracted per tick outside the prompt; detect flips; ask only whether a flip is relevant to the question (Ego4D PNR as the matching benchmark)</td><td>one extra call per tick or a lighter extractor</td><td>earlier text memory failed; extraction errors compound</td></tr>
+<tr><td>7. Routing iteration</td><td>grade answer quality of stored answers; a stricter or log-probability cloud verdict; routing only with the re-firing rule, around a 30% budget</td><td>judge calls; a cloud model with log-probabilities</td><td>the timing gain over random is small; the case rests on answer quality</td></tr>
+</table></div>
+<ol class="body">
+<li><b>TempCompass screen</b> on the attribute-change and event-order subsets: confirms the temporal weakness on a clean benchmark and compares candidate models cheaply.</li>
+<li><b>Frames as a timestamped video</b> instead of separate images: one run to see whether the model's own temporal encoding helps.</li>
+<li><b>Changed inputs</b>: frame-difference or flow overlays (with camera-motion compensation for egocentric video) and Set-of-Mark-style boxes on the question's objects. Flow helps classic action recognizers and marks help VLM grounding; flow as VLM input is untested.</li>
+<li><b>Coarse-to-fine onset refinement</b>: inside each detected window, compare adjacent short clips at 0.5 s steps and respond at the largest change.</li>
+<li><b>Trained onset and relevance heads</b> on the frozen local 2B (MMDuet-style relevance and informativeness heads; ODAS-style hard negatives just before starts), trained on OVO dev and unused EGO questions, evaluated on the confirmation sets.</li>
+<li><b>Memory as structured state</b>: question-relevant state variables per tick, flips detected outside the prompt; Ego4D's point-of-no-return task is the matching benchmark.</li>
+<li><b>Grade answer quality</b> of the stored edge and cloud answers with the benchmark's judge; this is where the cloud model's value is expected.</li>
+<li><b>A stricter or log-probability cloud verdict</b>: a tighter prompt, or a cloud model that returns log-probabilities, so its scores can be calibrated and thresholded like the edge model's.</li>
+<li><b>Routing only with the re-firing rule</b>: with crossing, routing lowered F1; test budgets around 30% and confirm on a fresh sample.</li>
+</ol>
+<p class="note">Draft generated from the project record on 2026-11-28. D26 and D27 are final.</p>
+</section>
+</main>
+</div>
+
+<!--claude-mermaid-runtime-begin:3477-->
+<style>.mermaid-diagram{margin-block:4px}.mermaid-diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}</style>
+<script src="/_runtime/mermaid-11.16.1.min.js"></script>
+<script>(function(){
+var CFG={"palettes":{"light":{"surface":"#f4efe4","text":"#42392e","line":"#8a7f6d","border":"#7a6c52","bg":"#fffdf8"},"dark":{"surface":"#262b34","text":"#f2f3f5","line":"#a8adb8","border":"#9aa4b8","bg":"#1f232b"}}};
+if(typeof mermaid==='undefined')return;
+var pres=Array.prototype.slice.call(document.querySelectorAll('pre.mermaid')).filter(function(p){if(p.hasAttribute('data-claude-mermaid-claimed'))return false;p.setAttribute('data-claude-mermaid-claimed','1');return true;});
+if(!pres.length)return;
+var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+var root=document.documentElement;
+var items=pres.map(function(pre){
+var mount=document.createElement('div');mount.className='mermaid-diagram';
+return {pre:pre,mount:mount,src:pre.textContent||''};
+});
+var seq=0;
+var renderGen=0;
+var lastKey='';
+function pageBg(fallback){
+var els=[document.body,document.documentElement];
+for(var i=0;i<els.length;i++){
+var c=els[i]&&getComputedStyle(els[i]).backgroundColor;
+if(c&&c!=='transparent'&&c!=='rgba(0, 0, 0, 0)')return c;
+}
+return fallback;
+}
+function render(){
+var theme=root.getAttribute('data-theme');
+var dark=theme==='dark'||(!!(mq&&mq.matches)&&theme!=='light');
+var pal=dark?CFG.palettes.dark:CFG.palettes.light;
+var bg=pageBg(pal.bg);
+var key=(dark?'d':'l')+'|'+bg;
+if(key===lastKey)return;
+lastKey=key;
+var gen=++renderGen;
+var font=getComputedStyle(document.body).fontFamily||'sans-serif';
+var nat={useMaxWidth:false};
+mermaid.initialize({
+startOnLoad:false,securityLevel:'strict',theme:'base',
+flowchart:nat,sequence:nat,er:nat,state:nat,class:nat,pie:nat,
+gantt:nat,journey:nat,timeline:nat,gitGraph:nat,mindmap:nat,xyChart:nat,
+quadrantChart:nat,sankey:nat,c4:nat,requirement:nat,block:nat,
+packet:nat,kanban:nat,architecture:nat,radar:nat,
+themeVariables:{background:bg,mainBkg:pal.surface,primaryColor:pal.surface,
+primaryTextColor:pal.text,lineColor:pal.line,primaryBorderColor:pal.border,
+nodeBorder:pal.border,clusterBorder:pal.border,edgeLabelBackground:bg,
+clusterBkg:'rgba(127,127,127,0.07)',titleColor:pal.text,
+darkMode:dark,rowOdd:bg,rowEven:'rgba(127,127,127,0.07)',
+attributeBackgroundColorOdd:bg,attributeBackgroundColorEven:'rgba(127,127,127,0.07)',
+fontSize:'16px',fontFamily:font},
+themeCSS:'.node rect, .node circle, .node polygon, .node path, .cluster rect { stroke-width: 2px; }'
+});
+items.forEach(function(it){
+var id='claude-mermaid-'+seq++;
+mermaid.render(id,it.src).then(function(r){
+if(gen!==renderGen)return;
+var prev=it.pre.previousElementSibling;
+if(prev&&prev.className==='mermaid-diagram'&&prev!==it.mount)return;
+it.mount.innerHTML=r.svg;
+if(!it.mount.parentNode)it.pre.parentNode.insertBefore(it.mount,it.pre);
+it.pre.style.display='none';
+},function(){
+var scratch=document.getElementById(id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+scratch=document.getElementById('d'+id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+if(gen!==renderGen)return;
+if(it.mount.parentNode)it.mount.parentNode.removeChild(it.mount);
+it.pre.style.display='';
+});
+});
+}
+render();
+if(mq&&mq.addEventListener)mq.addEventListener('change',render);
+if(typeof MutationObserver!=='undefined')new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-theme']});
+})();</script>
+<!--claude-mermaid-runtime-end-->
+
+</body></html>
