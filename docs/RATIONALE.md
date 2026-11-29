@@ -1459,6 +1459,11 @@ The fresh EGO runs stopped at 29 to 33 of 100 questions and the Gemini run at 21
 - **E2** (62 questions, recall at <= 2 false alarms per minute): crossing 68.1% [60.9, 76.5], re-arm 83.2%, every 6 s **86.4% [77.2, 90.9]**, every 10 s 86.0%, timer 75.3% [68.2, 82.0]. Every 6 s minus crossing **+18.3 [+7.3, +24.7]**; every 6 s minus the timer **+11.1 [+0.4, +19.3]**; re-arm (fixed in advance) minus the timer +7.9 [+1.1, +15.9]; every 10 s minus the timer +10.8 [+3.7, +18.5]. Both parts of E2 now hold, with intervals above zero.
 - **E3** (51 questions): change gate minus decider, F1 gap: +2.5 [-4.1, +8.8] / +2.6 [-3.1, +8.5] / +3.2 [-3.8, +10.6] at 5 / 15 / 30%. "Not lower" holds (positive at every share); "better" is not shown.
 
+**Final, E1 and E2: all 100 fresh questions (2026-11-28; the decider run was resumed several times after the spending limit, the account credits, the session ending and the 2-hour background limit; every decision is the original prompt and settings).**
+- **E1 confirmed.** AUC 0.732 (first sample 0.743). Interval F1 gap over the per-question timer: +14.4 [+9.4, +19.5] / **+19.1 [+14.3, +24.1]** / +14.1 [+9.2, +19.2] at 5 / 15 / 30%.
+- **E2 confirmed.** Recall at <= 2 false alarms per minute: crossing 66.4% [60.5, 74.0]; re-arm 81.1%; every 6 s **82.0% [75.5, 87.0]**; every 10 s 82.4%; timer 72.6% [66.7, 78.3]. Every 6 s minus crossing **+15.6 [+8.5, +20.9]**; every 6 s minus the timer **+9.4 [+2.2, +15.4]**. The rule fixed in advance (re-arm) also beats both: minus crossing +14.7 [+8.7, +20.2], minus the timer +8.5 [+3.1, +14.2]. At <= 1 false alarm per minute the re-firing rules do not beat crossing (-4.2 to +0.9), and every 10 s and re-arm still beat the timer (+11.4 and +12.5).
+- **E3**: pending the change gate's last questions.
+
 **D27, partial: 21 of the first 60 EGO questions with Gemini's verdict at every tick** (3,780 ticks; cost of cloud everywhere on them $1.35; 3 ticks blocked by Gemini's safety filter). Edge: the 8B decider, Platt-calibrated leave-one-video-out, threshold at the 15% share. Gemini says Yes on 46.7% of ticks (the share of ticks inside a reply interval is about 36%).
 
 | System (21 questions) | Rule | Recall | Precision | False alarms / min | F1 gap over timer | Cloud calls | Cost |
