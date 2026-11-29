@@ -1482,6 +1482,23 @@ Routed minus random routing (F1 gap): crossing -2.1 to +2.3 (none significant); 
 
 **D27 paused by decision (2026-11-27, user): routing needs iteration, so the full Gemini run is not completed.** Status when paused: 27 of 60 questions (4,860 ticks, $1.72 for cloud everywhere on them; stored in `results/cache/cloud/gemini-2.5-flash/`, resumable). On these 27, with the 6 s rule: edge only F1 gap over the timer +20.0 (recall 66.1%, precision 60.3%); cloud everywhere +17.6 (recall 86.4%, precision 50.8%, Gemini says Yes on 39% of ticks); routed 30% **+22.9**, recall 81.4%, cost $0.54, against random routing +18.2: **+4.7 [+1.9, +7.7]**; routed 50% +18.8 (+1.2 [-1.2, +4.0] over random). With the crossing rule, routing to Gemini lowers recall (routed 50% minus random -18.7 [-29.5, -6.6]): Gemini's long Yes stretches merge responses. Points for the next iteration: Gemini over-says Yes (39 to 47% of ticks against about 36% inside reply intervals), so its verdict needs a stricter prompt or a calibrated score; routing should be paired with the re-firing response rule; answer quality is the cloud's untested contribution.
 
+**D27 final: all 60 questions (2026-11-28; resumed by the user's decision; 10,800 ticks, cost of cloud everywhere $3.87; 11 ticks blocked by Gemini's safety filter, counted as No).** Edge: the 8B decider, Platt-calibrated leave-one-video-out, threshold at the 15% share (tau 0.627). Gemini says Yes on 46.4% of ticks.
+
+| System | Rule | Recall | Precision | False alarms / min | F1 gap over timer | Cloud calls | Cost |
+|---|---|---|---|---|---|---|---|
+| Edge only | crossing | 49.7% | 64.4% | 0.58 | +19.3 | 0 | $0 |
+| Cloud everywhere | crossing | 46.0% | 38.6% | 1.18 | +0.8 | 10,800 | $3.87 |
+| Edge only | every 6 s | 53.4% | 66.9% | 0.77 | +19.3 | 0 | $0 |
+| Cloud everywhere | every 6 s | 88.9% | 57.1% | 2.38 | +17.1 | 10,800 | $3.87 |
+| Routed 10% | every 6 s | 59.1% | 66.3% | 0.94 | +19.4 | 1,080 | $0.41 |
+| Routed 20% | every 6 s | 64.1% | 66.0% | 1.07 | +19.1 | 2,160 | $0.81 |
+| **Routed 30%** | every 6 s | **73.8%** | 66.2% | 1.20 | **+21.7** | 3,240 | **$1.21** |
+| Routed 50% | every 6 s | 82.6% | 59.1% | 1.91 | +18.9 | 5,400 | $2.00 |
+
+Routed (nearest the edge threshold) minus random routing at the same budget, F1 gap: every 6 s +0.7 [-2.9, +3.9], +1.2 [-2.5, +4.7], **+4.2 [+1.3, +6.9]**, +2.1 [-0.3, +4.7] at 10 / 20 / 30 / 50%; crossing -0.8 to **-5.8 [-10.4, -1.1]**. Random routing reaches higher recall at every budget (it hands more moments to a model that says Yes often), at lower precision.
+
+**Reading.** (1) On timing alone the stronger cloud model is not better than the calibrated 8B edge model: Gemini 2.5 Flash says Yes on 46% of moments against about 36% inside reply intervals, so cloud everywhere has the highest recall (89%) and the lowest precision, and an F1 gap over the timer at or below edge only (+17.1 against +19.3 with the 6 s rule; +0.8 against +19.3 with crossing). (2) Routing the edge model's uncertain moments to the cloud beats random routing only at the 30% budget with the 6 s rule (+4.2 [+1.3, +6.9]), where the routed system has the best F1 gap of all (+21.7), recall 73.8% against the edge's 53.4%, at a third of the cloud-everywhere cost. (3) With the crossing rule routing does not help and at 50% hurts. **Conclusion for the architecture:** escalation by edge confidence works in a narrow setting and the gain is modest; a cloud model that over-says Yes is not a timing oracle. The case for the cloud rests on answer quality (stored, not graded) and on a better-calibrated cloud verdict (a stricter prompt, or a cloud model that returns log-probabilities so its verdict can be thresholded). Iteration points as listed above.
+
 ### Why exact timing is weak: confidence around event starts, and response lag (CPU, 2026-11-27)
 
 The 8B decider's p(Yes), as a within-question percentile (0.5 = an average moment), averaged over events at fixed offsets from each event's start (OVO: the label minus 2 s, since labels are start + 2 s, D3; EGO: each reply interval's start); and the signed lag of the nearest response (15% share, crossing rule) to each start within 20 s.

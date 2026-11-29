@@ -110,6 +110,8 @@ The 8B's and 235B's stored p(Yes) on the same moments (29 counting and tutorial 
 
 Routing half the moments matches routing all of them. Routing the moments the change gate flags while the decider does not is no better than random (-3.2 to 0.0). The 235B was used because it was stored (it was run as the model-size ceiling); a deployed cloud model would be stronger. Further routing work is deferred until the edge model finds more events (user's decision).
 
+**Update: full chain with Gemini 2.5 Flash (D27 final, 60 EGO questions, 2026-11-28).** Gemini on its own is not better than the calibrated 8B at timing (it says Yes on 46% of moments; F1 gap over the timer +17.1 with the 6 s rule against the edge's +19.3). Routing the edge's uncertain moments to it beats random routing only at a 30% budget with the 6 s rule (+4.2 [+1.3, +6.9]); there the routed system has the best F1 gap (+21.7) and recall 73.8% against 53.4% for edge only, at a third of the cloud-everywhere cost ($1.21 vs $3.87). With the crossing rule routing does not help. The cloud's main expected contribution, answer quality, is not yet graded.
+
 ## 4. What does not work
 
 ### 4.1 The embedding matcher

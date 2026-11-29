@@ -1,0 +1,180 @@
+{"t": 2.0, "yes": false, "text": "No", "in_tokens": 1114, "out_tokens": 1}
+{"t": 4.0, "yes": false, "text": "No.", "in_tokens": 1114, "out_tokens": 2}
+{"t": 6.0, "yes": false, "text": "No", "in_tokens": 1114, "out_tokens": 1}
+{"t": 8.0, "yes": false, "text": "No", "in_tokens": 1114, "out_tokens": 1}
+{"t": 10.0, "yes": false, "text": "No", "in_tokens": 1114, "out_tokens": 1}
+{"t": 12.0, "yes": false, "text": "No.", "in_tokens": 1114, "out_tokens": 2}
+{"t": 14.0, "yes": false, "text": "No", "in_tokens": 1114, "out_tokens": 1}
+{"t": 16.0, "yes": false, "text": "No", "in_tokens": 1114, "out_tokens": 1}
+{"t": 18.0, "yes": false, "text": "No", "in_tokens": 1114, "out_tokens": 1}
+{"t": 20.0, "yes": false, "text": "No", "in_tokens": 1114, "out_tokens": 1}
+{"t": 22.0, "yes": false, "text": "No.", "in_tokens": 1114, "out_tokens": 2}
+{"t": 24.0, "yes": false, "text": "No", "in_tokens": 1114, "out_tokens": 1}
+{"t": 26.0, "yes": true, "text": "Yes: A red bell pepper is being taken out of the refrigerator.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 28.0, "yes": false, "text": "No", "in_tokens": 1114, "out_tokens": 1}
+{"t": 30.0, "yes": false, "text": "No", "in_tokens": 1114, "out_tokens": 1}
+{"t": 32.0, "yes": true, "text": "Yes: The vegetables are being taken out of their packaging.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 34.0, "yes": false, "text": "No", "in_tokens": 1114, "out_tokens": 1}
+{"t": 36.0, "yes": true, "text": "Yes: The vegetables are being placed on a cutting board, ready to be cut.", "in_tokens": 1114, "out_tokens": 17}
+{"t": 38.0, "yes": true, "text": "Yes: The vegetables are being taken out of a drawer and placed on the counter.", "in_tokens": 1114, "out_tokens": 17}
+{"t": 40.0, "yes": false, "text": "No", "in_tokens": 1114, "out_tokens": 1}
+{"t": 42.0, "yes": false, "text": "No.", "in_tokens": 1114, "out_tokens": 2}
+{"t": 44.0, "yes": false, "text": "No", "in_tokens": 1114, "out_tokens": 1}
+{"t": 46.0, "yes": true, "text": "Yes: The vegetables are being washed in the sink.", "in_tokens": 1114, "out_tokens": 11}
+{"t": 48.0, "yes": false, "text": "No", "in_tokens": 1114, "out_tokens": 1}
+{"t": 50.0, "yes": false, "text": "No", "in_tokens": 1114, "out_tokens": 1}
+{"t": 52.0, "yes": true, "text": "Yes: The vegetables are being taken out of a container.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 54.0, "yes": true, "text": "Yes: The person is taking out a package of vegetables from under the dish dryer.", "in_tokens": 1114, "out_tokens": 17}
+{"t": 56.0, "yes": false, "text": "No", "in_tokens": 1114, "out_tokens": 1}
+{"t": 58.0, "yes": false, "text": "No", "in_tokens": 1114, "out_tokens": 1}
+{"t": 60.0, "yes": true, "text": "Yes: The person is peeling a carrot.", "in_tokens": 1114, "out_tokens": 9}
+{"t": 62.0, "yes": true, "text": "Yes: A person is holding a carrot on a cutting board, preparing to cut it.", "in_tokens": 1114, "out_tokens": 18}
+{"t": 64.0, "yes": true, "text": "Yes: A carrot is being peeled over the sink.", "in_tokens": 1114, "out_tokens": 11}
+{"t": 66.0, "yes": true, "text": "Yes: The person is peeling a carrot with a peeler.", "in_tokens": 1114, "out_tokens": 13}
+{"t": 68.0, "yes": true, "text": "Yes: The vegetables are being prepared by being cut on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 70.0, "yes": true, "text": "Yes: The person is peeling a carrot with a knife.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 72.0, "yes": true, "text": "Yes: A person is seen peeling a carrot with a knife on a cutting board.", "in_tokens": 1114, "out_tokens": 17}
+{"t": 74.0, "yes": true, "text": "Yes: The person is peeling a carrot over the sink.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 76.0, "yes": true, "text": "Yes: The vegetables are being peeled with a knife under running water in the sink.", "in_tokens": 1114, "out_tokens": 17}
+{"t": 78.0, "yes": true, "text": "Yes: The vegetables are being peeled with a peeler over the sink.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 80.0, "yes": false, "text": "No.", "in_tokens": 1114, "out_tokens": 2}
+{"t": 82.0, "yes": true, "text": "Yes: The person is peeling a carrot with a vegetable peeler.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 84.0, "yes": true, "text": "Yes: A person is cutting a carrot on a cutting board with a knife.", "in_tokens": 1114, "out_tokens": 16}
+{"t": 86.0, "yes": true, "text": "Yes: A person is cutting a carrot on a cutting board.", "in_tokens": 1114, "out_tokens": 13}
+{"t": 88.0, "yes": true, "text": "Yes: The person is currently slicing a carrot on a cutting board.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 90.0, "yes": true, "text": "Yes: The vegetables are being sliced on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 92.0, "yes": true, "text": "Yes: The vegetables are being cut into smaller pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 94.0, "yes": true, "text": "Yes: The vegetables are being peeled and cut on a cutting board.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 96.0, "yes": true, "text": "Yes: The vegetables are being cut into smaller pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 98.0, "yes": true, "text": "Yes: The vegetables are being cut on a cutting board with a knife.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 100.0, "yes": true, "text": "Yes: The vegetables are being cut into smaller pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 102.0, "yes": true, "text": "Yes: The person is currently slicing carrots on a cutting board.", "in_tokens": 1114, "out_tokens": 13}
+{"t": 104.0, "yes": true, "text": "Yes: The vegetables are being cut into smaller pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 106.0, "yes": true, "text": "Yes: The vegetables are being cut into smaller pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 108.0, "yes": true, "text": "Yes: The vegetables are being cut into smaller pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 110.0, "yes": true, "text": "Yes: The vegetables are being cut into pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 112.0, "yes": true, "text": "Yes: The vegetables are being cut into small pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 114.0, "yes": true, "text": "Yes: The vegetables are being chopped into small pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 116.0, "yes": true, "text": "Yes: The vegetables are being sliced on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 118.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 120.0, "yes": true, "text": "Yes: The vegetables are being chopped into small pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 122.0, "yes": true, "text": "Yes: The person is currently chopping carrots on a cutting board.", "in_tokens": 1114, "out_tokens": 13}
+{"t": 124.0, "yes": true, "text": "Yes: The vegetables are being chopped into small pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 126.0, "yes": true, "text": "Yes: The person is dicing carrots on a cutting board.", "in_tokens": 1114, "out_tokens": 13}
+{"t": 128.0, "yes": true, "text": "Yes: The vegetables are being chopped into small pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 130.0, "yes": true, "text": "Yes: The vegetables are being chopped into small pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 132.0, "yes": true, "text": "Yes: The vegetables are being chopped into small pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 134.0, "yes": true, "text": "Yes: The vegetables are being chopped into smaller pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 136.0, "yes": true, "text": "Yes: The vegetables are being chopped into small pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 138.0, "yes": true, "text": "Yes: The vegetables are being chopped into small pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 140.0, "yes": true, "text": "Yes: The vegetables are being chopped into small pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 142.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 144.0, "yes": true, "text": "Yes: The vegetables are being chopped into small pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 146.0, "yes": true, "text": "Yes: The vegetables are being chopped into small pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 148.0, "yes": true, "text": "Yes: The vegetables are being chopped into small pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 150.0, "yes": true, "text": "Yes: The vegetables are being diced on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 152.0, "yes": true, "text": "Yes: The vegetables are being diced on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 154.0, "yes": true, "text": "Yes: The vegetables are being chopped into small pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 156.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 158.0, "yes": true, "text": "Yes: The vegetables are being chopped into small pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 160.0, "yes": true, "text": "Yes: The vegetables are being chopped into small pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 162.0, "yes": true, "text": "Yes: The vegetables are being unwrapped from plastic packaging.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 164.0, "yes": true, "text": "Yes: The vegetables are being peeled and chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 166.0, "yes": true, "text": "Yes: The person is peeling an onion with a knife on a cutting board.", "in_tokens": 1114, "out_tokens": 16}
+{"t": 168.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 170.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 172.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 174.0, "yes": true, "text": "Yes: The person is peeling a small, round vegetable, likely an onion or garlic clove, over the sink.", "in_tokens": 1114, "out_tokens": 23}
+{"t": 176.0, "yes": true, "text": "Yes: The person is peeling a vegetable, likely an onion, over the sink.", "in_tokens": 1114, "out_tokens": 17}
+{"t": 178.0, "yes": true, "text": "Yes: The vegetables are being peeled and chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 180.0, "yes": true, "text": "Yes: The person is peeling an onion.", "in_tokens": 1114, "out_tokens": 9}
+{"t": 182.0, "yes": true, "text": "Yes: The person is dicing an onion on a cutting board.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 184.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 186.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 188.0, "yes": true, "text": "Yes: The person is currently chopping an onion on a cutting board, and there is a bowl of diced carrots next to it, indicating that the vegetables are being chopped or diced before cooking.", "in_tokens": 1114, "out_tokens": 39}
+{"t": 190.0, "yes": true, "text": "Yes: The person is currently slicing an onion on a cutting board.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 192.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 194.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 196.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 198.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 200.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 202.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 204.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 206.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 208.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 210.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 212.0, "yes": true, "text": "Yes: The person is currently chopping onions on a cutting board, and there is a bowl of diced carrots next to it.", "in_tokens": 1114, "out_tokens": 26}
+{"t": 214.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 216.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 218.0, "yes": true, "text": "Yes: The person is currently slicing an onion on a cutting board.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 220.0, "yes": true, "text": "Yes: The person is currently chopping an onion on a cutting board.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 222.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 224.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 226.0, "yes": true, "text": "Yes: The vegetables are being chopped into small pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 228.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 230.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 232.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 234.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 236.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 238.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 240.0, "yes": true, "text": "Yes: The person is currently chopping an onion on a cutting board, and there is a bowl of other chopped vegetables (carrots and possibly more onion) next to the cutting board.", "in_tokens": 1114, "out_tokens": 38}
+{"t": 242.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 244.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 246.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 248.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 250.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 252.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 254.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 256.0, "yes": true, "text": "Yes: The vegetables are being unwrapped from plastic packaging.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 258.0, "yes": true, "text": "Yes: The person is unwrapping a package of what appears to be meat, not vegetables.", "in_tokens": 1114, "out_tokens": 19}
+{"t": 260.0, "yes": true, "text": "Yes: The person is cutting a red bell pepper on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 262.0, "yes": true, "text": "Yes: The person is removing the core and seeds from a red bell pepper.", "in_tokens": 1114, "out_tokens": 16}
+{"t": 264.0, "yes": true, "text": "Yes: The person is washing a red bell pepper in the sink.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 266.0, "yes": true, "text": "Yes: The person is washing a red vegetable under running water in the sink.", "in_tokens": 1114, "out_tokens": 16}
+{"t": 268.0, "yes": true, "text": "Yes: The person is washing a red bell pepper in the sink.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 270.0, "yes": true, "text": "Yes: The person is washing vegetables under running water in the sink.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 272.0, "yes": true, "text": "Yes: The person is washing a red bell pepper under running water in the sink.", "in_tokens": 1114, "out_tokens": 17}
+{"t": 274.0, "yes": true, "text": "Yes: The person is washing vegetables under running water in the sink.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 276.0, "yes": true, "text": "Yes: The person is washing a red bell pepper under running water in the sink.", "in_tokens": 1114, "out_tokens": 17}
+{"t": 278.0, "yes": true, "text": "Yes: The person is washing a red vegetable under running water in the sink.", "in_tokens": 1114, "out_tokens": 16}
+{"t": 280.0, "yes": true, "text": "Yes: The person is washing vegetables in the sink.", "in_tokens": 1114, "out_tokens": 11}
+{"t": 282.0, "yes": true, "text": "Yes: The person is washing a red bell pepper under running water in the sink.", "in_tokens": 1114, "out_tokens": 17}
+{"t": 284.0, "yes": true, "text": "Yes: The person is washing a red vegetable, likely a tomato, under running water in the sink.", "in_tokens": 1114, "out_tokens": 21}
+{"t": 286.0, "yes": true, "text": "Yes: The person is washing a red bell pepper in the sink.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 288.0, "yes": true, "text": "Yes: The person is washing a red bell pepper in the sink.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 290.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 292.0, "yes": true, "text": "Yes: The vegetables are being rinsed under running water in the sink.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 294.0, "yes": false, "text": "No", "in_tokens": 1114, "out_tokens": 1}
+{"t": 296.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 298.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 300.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 302.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 304.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 306.0, "yes": true, "text": "Yes: A person is slicing a red bell pepper on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 308.0, "yes": true, "text": "Yes: The person is slicing a red bell pepper on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 310.0, "yes": true, "text": "Yes: The person is currently slicing a red bell pepper on a cutting board.", "in_tokens": 1114, "out_tokens": 16}
+{"t": 312.0, "yes": true, "text": "Yes: The vegetables are being sliced on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 314.0, "yes": true, "text": "Yes: The person is slicing a red bell pepper on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 316.0, "yes": true, "text": "Yes: The vegetables are being sliced on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 318.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 320.0, "yes": true, "text": "Yes: The person is slicing red bell peppers on a cutting board.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 322.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 324.0, "yes": true, "text": "Yes: The red bell peppers are being sliced on a cutting board.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 326.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 328.0, "yes": true, "text": "Yes: The person is dicing red bell peppers on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 330.0, "yes": true, "text": "Yes: The vegetables are being chopped into small pieces on a cutting board.", "in_tokens": 1114, "out_tokens": 15}
+{"t": 332.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 334.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 336.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 338.0, "yes": true, "text": "Yes: The person is currently slicing a red bell pepper on a cutting board.", "in_tokens": 1114, "out_tokens": 16}
+{"t": 340.0, "yes": true, "text": "Yes: The red bell pepper is being sliced on a cutting board.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 342.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 344.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 346.0, "yes": true, "text": "Yes: The vegetables are being sliced on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 348.0, "yes": true, "text": "Yes: The person is slicing red bell peppers on a cutting board.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 350.0, "yes": true, "text": "Yes: The person is slicing red bell peppers on a cutting board.", "in_tokens": 1114, "out_tokens": 14}
+{"t": 352.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 354.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 356.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 358.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}
+{"t": 360.0, "yes": true, "text": "Yes: The vegetables are being chopped on a cutting board.", "in_tokens": 1114, "out_tokens": 12}

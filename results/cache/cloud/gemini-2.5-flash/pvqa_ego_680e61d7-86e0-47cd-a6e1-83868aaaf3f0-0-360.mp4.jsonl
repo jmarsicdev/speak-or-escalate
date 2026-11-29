@@ -1,0 +1,180 @@
+{"t": 2.0, "yes": true, "text": "Yes: The person is holding a knife and is about to cut the bell peppers.", "in_tokens": 1120, "out_tokens": 17}
+{"t": 4.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 6.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 8.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 10.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 12.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 14.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 16.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 18.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 20.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 22.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 24.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 26.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 28.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 30.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 32.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 34.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 36.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 38.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 40.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 42.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 44.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 46.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 48.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 50.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 52.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 54.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 56.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 58.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 60.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 62.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 64.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 66.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 68.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 70.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 72.0, "yes": true, "text": "Yes: The person is now picking up a red bell pepper to prepare it.", "in_tokens": 1120, "out_tokens": 16}
+{"t": 74.0, "yes": true, "text": "Yes: The person is currently cutting a red bell pepper, which is part of the preparation process.", "in_tokens": 1120, "out_tokens": 20}
+{"t": 76.0, "yes": true, "text": "Yes: The bell peppers are being chopped on the cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 78.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 80.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 82.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 84.0, "yes": true, "text": "Yes: The user is holding a red bell pepper and a knife, preparing to cut it.", "in_tokens": 1120, "out_tokens": 19}
+{"t": 86.0, "yes": true, "text": "Yes: The person is cutting the bell pepper.", "in_tokens": 1120, "out_tokens": 10}
+{"t": 88.0, "yes": true, "text": "Yes: The person is currently cutting the bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 90.0, "yes": true, "text": "Yes: The person is cutting a red bell pepper in half with a knife on a cutting board.", "in_tokens": 1120, "out_tokens": 20}
+{"t": 92.0, "yes": true, "text": "Yes: The bell pepper has just been cut in half, revealing the seeds and inner structure.", "in_tokens": 1120, "out_tokens": 19}
+{"t": 94.0, "yes": true, "text": "Yes: The person is currently removing the seeds and core from a red bell pepper.", "in_tokens": 1120, "out_tokens": 17}
+{"t": 96.0, "yes": true, "text": "Yes: The person is cutting a red bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 98.0, "yes": true, "text": "Yes: The bell pepper is being cut in half and the core is being removed.", "in_tokens": 1120, "out_tokens": 17}
+{"t": 100.0, "yes": true, "text": "Yes: The person is slicing a red bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 102.0, "yes": true, "text": "Yes: The person is slicing a red bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 104.0, "yes": true, "text": "Yes: The person is currently slicing a red bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 16}
+{"t": 106.0, "yes": true, "text": "Yes: The person is slicing a red bell pepper into strips on a cutting board.", "in_tokens": 1120, "out_tokens": 17}
+{"t": 108.0, "yes": true, "text": "Yes: The person is currently slicing a red bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 16}
+{"t": 110.0, "yes": true, "text": "Yes: The person is slicing a red bell pepper into strips on a cutting board.", "in_tokens": 1120, "out_tokens": 17}
+{"t": 112.0, "yes": true, "text": "Yes: The person is currently slicing a red bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 16}
+{"t": 114.0, "yes": true, "text": "Yes: The person is currently dicing a red bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 17}
+{"t": 116.0, "yes": true, "text": "Yes: The person is currently dicing a red bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 17}
+{"t": 118.0, "yes": true, "text": "Yes: The person is dicing a red bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 16}
+{"t": 120.0, "yes": true, "text": "Yes: The person is currently dicing a red bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 17}
+{"t": 122.0, "yes": true, "text": "Yes: The person is currently slicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 124.0, "yes": true, "text": "Yes: The person is currently slicing red bell peppers into strips on a cutting board.", "in_tokens": 1120, "out_tokens": 17}
+{"t": 126.0, "yes": true, "text": "Yes: The person is currently slicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 128.0, "yes": true, "text": "Yes: The person is dicing red bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 130.0, "yes": true, "text": "Yes: The person is currently dicing red bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 16}
+{"t": 132.0, "yes": true, "text": "Yes: The person is currently chopping red bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 134.0, "yes": true, "text": "Yes: The bell peppers have been chopped and are now being added to the pot.", "in_tokens": 1120, "out_tokens": 18}
+{"t": 136.0, "yes": true, "text": "Yes: The person is using a knife to push chopped red bell peppers from a cutting board into a pot.", "in_tokens": 1120, "out_tokens": 22}
+{"t": 138.0, "yes": true, "text": "Yes: The person is using a knife to push chopped bell peppers from a cutting board into a pot.", "in_tokens": 1120, "out_tokens": 21}
+{"t": 140.0, "yes": true, "text": "Yes: The person is using a knife to push chopped bell peppers from a cutting board into a pot.", "in_tokens": 1120, "out_tokens": 21}
+{"t": 142.0, "yes": true, "text": "Yes: The person is currently cutting the bell pepper.", "in_tokens": 1120, "out_tokens": 11}
+{"t": 144.0, "yes": true, "text": "Yes: The person is holding a red bell pepper and a knife, preparing to cut the bell pepper.", "in_tokens": 1120, "out_tokens": 21}
+{"t": 146.0, "yes": true, "text": "Yes: The person is currently cutting the bell pepper.", "in_tokens": 1120, "out_tokens": 11}
+{"t": 148.0, "yes": true, "text": "Yes: The person is cutting the bell pepper in half.", "in_tokens": 1120, "out_tokens": 12}
+{"t": 150.0, "yes": true, "text": "Yes: The person is removing the seeds and core from a halved bell pepper.", "in_tokens": 1120, "out_tokens": 16}
+{"t": 152.0, "yes": true, "text": "Yes: The person is removing the seeds and core from the bell pepper.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 154.0, "yes": true, "text": "Yes: The person is removing the seeds and core from the bell pepper.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 156.0, "yes": true, "text": "Yes: The person is removing the core and seeds from a bell pepper.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 158.0, "yes": true, "text": "Yes: The person is removing the core and seeds from a red bell pepper.", "in_tokens": 1120, "out_tokens": 16}
+{"t": 160.0, "yes": true, "text": "Yes: The bell pepper has been cut in half and the user is now removing the core and seeds.", "in_tokens": 1120, "out_tokens": 21}
+{"t": 162.0, "yes": true, "text": "Yes: The user is currently removing the core and seeds from a bell pepper.", "in_tokens": 1120, "out_tokens": 16}
+{"t": 164.0, "yes": true, "text": "Yes: The person is currently slicing a bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 166.0, "yes": true, "text": "Yes: The person is slicing a bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 168.0, "yes": true, "text": "Yes: The person is slicing a bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 170.0, "yes": true, "text": "Yes: The person is currently slicing a red bell pepper into strips on a cutting board.", "in_tokens": 1120, "out_tokens": 18}
+{"t": 172.0, "yes": true, "text": "Yes: The person is currently dicing a red bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 17}
+{"t": 174.0, "yes": true, "text": "Yes: The person is dicing the bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 176.0, "yes": true, "text": "Yes: The person is slicing a bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 178.0, "yes": true, "text": "Yes: The person is currently slicing a bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 180.0, "yes": true, "text": "Yes: The person is currently slicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 182.0, "yes": true, "text": "Yes: The person is currently slicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 184.0, "yes": true, "text": "Yes: The person is slicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 13}
+{"t": 186.0, "yes": true, "text": "Yes: The person is slicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 13}
+{"t": 188.0, "yes": true, "text": "Yes: The person is currently slicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 190.0, "yes": true, "text": "Yes: The person is currently slicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 192.0, "yes": true, "text": "Yes: The person is currently slicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 194.0, "yes": true, "text": "Yes: The person is currently chopping bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 196.0, "yes": true, "text": "Yes: The person is currently chopping bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 198.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 200.0, "yes": true, "text": "Yes: The user is dicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 202.0, "yes": true, "text": "Yes: The person is using a knife to push chopped red bell peppers from a cutting board into a pot on the stove.", "in_tokens": 1120, "out_tokens": 25}
+{"t": 204.0, "yes": true, "text": "Yes: The person is using a knife to scrape chopped bell peppers from a cutting board into a pot.", "in_tokens": 1120, "out_tokens": 21}
+{"t": 206.0, "yes": true, "text": "Yes: The person is holding a knife and a cutting board, and there are bell peppers visible on the counter, indicating preparation for adding them to the pot.", "in_tokens": 1120, "out_tokens": 32}
+{"t": 208.0, "yes": true, "text": "Yes: The person is currently cutting a bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 210.0, "yes": true, "text": "Yes: The person is currently cutting the bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 212.0, "yes": true, "text": "Yes: The person is currently cutting the bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 214.0, "yes": true, "text": "Yes: The bell pepper is being cut in half to remove the core and seeds.", "in_tokens": 1120, "out_tokens": 17}
+{"t": 216.0, "yes": true, "text": "Yes: The person is currently removing the core and seeds from a bell pepper.", "in_tokens": 1120, "out_tokens": 16}
+{"t": 218.0, "yes": true, "text": "Yes: The person is removing the core and seeds from a bell pepper.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 220.0, "yes": true, "text": "Yes: The person is removing the core and seeds from a bell pepper.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 222.0, "yes": true, "text": "Yes: The person is currently removing the core and seeds from a halved green bell pepper.", "in_tokens": 1120, "out_tokens": 18}
+{"t": 224.0, "yes": true, "text": "Yes: The person is cutting a bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 226.0, "yes": true, "text": "Yes: The person is currently slicing a bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 228.0, "yes": true, "text": "Yes: The person is currently slicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 230.0, "yes": true, "text": "Yes: The person is currently slicing a green bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 16}
+{"t": 232.0, "yes": true, "text": "Yes: The person is currently slicing a green bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 16}
+{"t": 234.0, "yes": true, "text": "Yes: The person is currently cutting bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 236.0, "yes": true, "text": "Yes: The person is currently cutting a bell pepper on a cutting board.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 238.0, "yes": true, "text": "Yes: The person is currently slicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 240.0, "yes": true, "text": "Yes: The person is currently slicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 242.0, "yes": true, "text": "Yes: The person is slicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 13}
+{"t": 244.0, "yes": true, "text": "Yes: The person is currently slicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 246.0, "yes": true, "text": "Yes: The person is currently slicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 248.0, "yes": true, "text": "Yes: The person is currently slicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 250.0, "yes": true, "text": "Yes: The person is currently dicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 252.0, "yes": true, "text": "Yes: The person is currently dicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 254.0, "yes": true, "text": "Yes: The person is dicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 14}
+{"t": 256.0, "yes": true, "text": "Yes: The person is currently dicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 258.0, "yes": true, "text": "Yes: The person is currently dicing bell peppers on a cutting board.", "in_tokens": 1120, "out_tokens": 15}
+{"t": 260.0, "yes": true, "text": "Yes: The person is dicing bell peppers on a cutting board and is about to add them to the pot.", "in_tokens": 1120, "out_tokens": 23}
+{"t": 262.0, "yes": true, "text": "Yes: The person is dicing green bell peppers on a cutting board and adding them to a pot that already contains red bell peppers.", "in_tokens": 1120, "out_tokens": 27}
+{"t": 264.0, "yes": true, "text": "Yes: The person is using a knife to push chopped bell peppers from a cutting board into a pot.", "in_tokens": 1120, "out_tokens": 21}
+{"t": 266.0, "yes": true, "text": "Yes: The bell peppers are being added to the pot.", "in_tokens": 1120, "out_tokens": 13}
+{"t": 268.0, "yes": true, "text": "Yes: The bell peppers have been chopped and are now being added to the pot.", "in_tokens": 1120, "out_tokens": 18}
+{"t": 270.0, "yes": true, "text": "Yes: The bell peppers are being stirred into the pot with a spatula.", "in_tokens": 1120, "out_tokens": 16}
+{"t": 272.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 274.0, "yes": true, "text": "Yes: The bell peppers have already been chopped and added to the pot, and are now being stirred.", "in_tokens": 1120, "out_tokens": 22}
+{"t": 276.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 278.0, "yes": true, "text": "Yes: The user is currently gathering the chopped bell peppers from the cutting board with both hands, presumably to add them to a pot.", "in_tokens": 1120, "out_tokens": 27}
+{"t": 280.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 282.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 284.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 286.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 288.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 290.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 292.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 294.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 296.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 298.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 300.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 302.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 304.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 306.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 308.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 310.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 312.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 314.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 316.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 318.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 320.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 322.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 324.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 326.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 328.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 330.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 332.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 334.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 336.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 338.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 340.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 342.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 344.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 346.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 348.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 350.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 352.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
+{"t": 354.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 356.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 358.0, "yes": false, "text": "No", "in_tokens": 1120, "out_tokens": 1}
+{"t": 360.0, "yes": false, "text": "No.", "in_tokens": 1120, "out_tokens": 2}
