@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw,rounded corners=1.5pt,align=center,inner sep=2.5pt,text width=3.3cm},
+  rm/.style={draw,dashed,rounded corners=1.5pt,align=center,inner sep=2.5pt,text width=2.55cm,gray!60!black},
+  arr/.style={-{Stealth[length=3.5pt]},line width=0.5pt}]
+\node[box] (in) at (0,0) {Last 2\,s of video (4 frames) and the question, every 2\,s};
+\node[box,below=5mm of in] (dec) {Edge decider: Qwen3-VL 2B / 8B\\``is now the moment?'' $\rightarrow$ $p(\mathrm{Yes})$};
+\node[box,below=5mm of dec] (cal) {Platt calibration; threshold $\tau$ per model (share of its own ticks)};
+\node[box,below=5mm of cal] (rule) {Response rule: crossing, or every 6\,s while above $\tau$};
+\node[box,below=5mm of rule] (out) {Responses};
+\node[box,right=6mm of cal,text width=2.55cm] (rt) {Uncertain? (near $\tau$)};
+\node[box,below=5mm of rt,text width=2.55cm] (cl) {Cloud model: Qwen3-VL-235B, Gemini 2.5 Flash, Opus 5.5};
+\node[rm,above=4mm of rt] (x) {Tested, removed: cue writer + matcher; scene-graph memory; text in the prompt};
+\draw[arr] (in) -- (dec);
+\draw[arr] (dec) -- (cal);
+\draw[arr] (cal) -- (rule);
+\draw[arr] (rule) -- (out);
+\draw[arr] (cal.east) -- (rt.west);
+\draw[arr] (rt) -- (cl);
+\draw[arr] (cl.west) -- (rule.east);
+\draw[dashed,gray!60!black] (x.west) -- ++(-0.2,0) |- (dec.east);
+\end{tikzpicture}

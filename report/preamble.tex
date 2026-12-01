@@ -1,0 +1,30 @@
+%% Packages and macros for the EgoGate report. Loaded before hyperref.
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt}
+\usepackage{cuted}   % strip environment (kit default)
+\usepackage{currfile}
+\usepackage{caption}
+\captionsetup{font=small,skip=3pt}
+
+% Inline annotations (kit defaults).
+\newcommand{\red}[1]{{\color{red}#1}}
+\newcommand{\todo}[1]{{\color{red}#1}}
+\newcommand{\TODO}[1]{\textbf{\color{red}[TODO: #1]}}
+
+% Shorthands.
+\newcommand{\sys}{EgoGate\xspace}
+\usepackage{xspace}
+\newcommand{\pyes}{$p(\mathrm{Yes})$\xspace}
+\newcommand{\ci}[2]{[#1,\,#2]}                 % a 95\% interval
+\newcommand{\gap}{$\Delta$F1\xspace}           % F1 gap over the matched timer
+\DeclareMathOperator*{\argmax}{arg\,max}

@@ -1,0 +1,36 @@
+\section{System}
+\label{sec:system}
+\begin{figure}[t]
+  \centering
+  \input{fig/arch}
+  \caption{\sys as supported by the evidence. A prompted VLM sees the last 2\,s every 2\,s and returns a Yes/No probability, which is calibrated, thresholded per model, turned into responses by a
+  rule, and, for unsure moments, replaced by a cloud model's verdict. Dashed components were tested and removed.}
+  \label{fig:arch}
+\end{figure}
+
+\paragraph{Edge decider.}
+Every 2\,s the model receives the question and the last 4 frames (2\,s at 2\,fps, long side 448\,px) and is asked whether right now is the moment to respond (prompt in \cref{sec:prompts}).
+We read the log-probabilities of ``Yes'' and ``No'' and set $p_t = \sigma(\ell_t^{\text{Yes}}-\ell_t^{\text{No}})$. We use Qwen3-VL~\cite{qwen2025qwen3vl} at 2B (local), 8B and 235B-A22B (API).
+No training is involved.
+
+\paragraph{Change questions.}
+Two variants add earlier frames and ask a different question. The \emph{change gate} adds two frames from about 10 and 5\,s back and asks whether something changed that matters for the question.
+\emph{Before/after} shows 4 frames from about 5\,s back and the last 4 and asks whether something happened between them that answers the question.
+
+\paragraph{Calibration and thresholds.}
+Raw $p_t$ is far from a probability (the 8B's mean on EGO is 0.035 against a 36\% base rate, ECE 0.33). We fit a two-parameter Platt scaling~\cite{platt1999probabilistic} on the logit, leave-one-video-out, which brings ECE to 0.011--0.036.
+Models answer Yes on 6\% (8B) to 80\% (2B) of ticks, so one threshold would be unfair: each model's threshold $\tau$ is the value exceeded on a fixed \emph{share} (5, 15 or 30\%) of its own ticks.
+
+\paragraph{Response rules.}
+\emph{Crossing}: respond at the first tick where $p_t\ge\tau$ after a tick below it. \emph{Every 6\,s}: also respond again at later ticks still above $\tau$ and at least 6\,s after the previous response;
+the rule resets when $p$ falls below $\tau$. A pre-registered \emph{re-arm} rule responds again after the log-odds dip by 1.0 below a stretch's peak and recover by 1.0. One-moment questions (clue reveal) respond once.
+The 6\,s rule was chosen after seeing the first EGO sample and is confirmed on fresh data (\cref{sec:confirm}).
+
+\paragraph{Router.}
+Given a budget $B$ of ticks (5 to 50\%), each model's score is mapped to its percentile among its own ticks; the $B$ ticks whose edge percentile is nearest its threshold (the uncertain ones) take the cloud model's value
+and all other ticks keep the edge's. The control sends $B$ random ticks (20 draws). The cloud models are Qwen3-VL-235B (stored scores), Gemini 2.5 Flash~\cite{comanici2025gemini} (a Yes/No verdict at every tick)
+and Claude Opus 5.5~\cite{anthropic2026opus} (a stated 0--100 score). We replay stored decisions, so no cloud call is repeated.
+
+\paragraph{Components tested and removed.}
+We also implemented: a cue writer with an embedding matcher (Ops-MM, SigLIP2, X-CLIP) as in Em-Garde; scene-graph triplets as memory; cues, triplets or a ``what changed'' sentence written into the prompt;
+separate checks combined by a formula or learned weights; and change-point accumulation and goal tracking. \Cref{sec:negative} reports them.

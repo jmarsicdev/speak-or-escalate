@@ -1,0 +1,46 @@
+\section{Discussion}
+\label{sec:discussion}
+\paragraph{What the results support.}
+A prompted small VLM, asked every 2\,s whether now is the moment, calibrated and thresholded per model, finds relevant moments much better than a timer making the same number of responses, on questions it was not tuned on (T1, E1).
+On ongoing-activity questions its recall is limited by the response rule, not the model: responding again while it stays confident raises recall without lowering precision (E2).
+Beyond that the evidence is mostly negative. Written cues with an embedding matcher, scene-graph memory, text in the prompt and learned combinations did not help a small model, and a larger model alone helped little.
+Escalation by the edge model's confidence beats random escalation in a narrow setting, when the cloud model is the better timing judge and the response rule re-fires (\cref{sec:routing}).
+
+\paragraph{Why onsets are hard.}
+The pattern in \cref{fig:timing} fits a model that judges whether the scene matches the question, which stays true throughout an activity. Four properties of our setup likely contribute, though we did not isolate them:
+the frames arrive as separate images and nothing compares them explicitly (one frame instead of four costs 0.056 AUC, $\ci{-0.105}{-0.007}$, and two are as good as four);
+the Yes/No answer is prompted, not trained; the 2\,s grid adds about 1\,s of delay; and annotated starts are uncertain by seconds. Before/after prompts, which compare an earlier and a later clip, help on state changes, consistent with this account.
+
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.22\columnwidth}p{0.72\columnwidth}@{}}
+\toprule
+Support & Claims\\
+\midrule
+Confirmed on held-out data & the decider beats the matched timer (OVO test, EGO B); re-firing raises recall on ongoing activity; the change gate is not worse than the plain question; before/after helps on tutorials (lower bound $+0.006$)\\
+\midrule
+One sample, borderline & routing beats random at a 30\% budget with the 6\,s rule (60 questions, one cloud model)\\
+\midrule
+Exploratory (development sets, many comparisons) & every item in \cref{tab:negative}; group-level differences (7 to 14 questions); the timing analysis (descriptive)\\
+\midrule
+Not tested & answer quality; on-device speed and memory; response delay; other benchmarks and model families\\
+\bottomrule
+\end{tabular}
+\caption{How much weight each group of claims can bear.}
+\label{tab:tiers}
+\end{table}
+
+\paragraph{Limitations.}
+(i) We score timing only. Answer text from the edge and cloud models is stored but not graded, and the cloud model's main expected contribution, better answers, is untested.
+(ii) The ``edge'' 8B and 235B run through an API; only the 2B ran on local hardware, and replays assume zero latency (measured 0.3--1\,s per decision). Quantization and on-device memory are not studied here.
+(iii) Samples are modest (43 and 56 OVO questions, 60 and 100 EGO questions; groups of 7 to 14 questions) and the work is on two benchmarks and one model family.
+\Cref{tab:tiers} sorts the claims by support. Confirmatory results (\cref{tab:confirm}) have intervals well away from zero; the routing gain at a 30\% budget is borderline and rests on 60 questions; per-group and many pilot results are exploratory, with dozens of comparisons made on the development sets, so some significant cells will be chance.
+(iv) Negative results are conditional on our implementation: an untrained 2B cue writer, one embedder family, one prompt. They show that these did not help \emph{here}, not that they cannot.
+(v) Our response rule counts repeats inside a reply interval as free; a redundancy measure would count about four in ten re-fired responses against it.
+(vi) A companion study in our group measures the system-level side (quantization, memory, compute, cloud calls) on the egocentric part of the same benchmark with a different metric; the two answer different parts of one question and are not compared here. \TODO{cite the companion report if it is submitted with this one.}
+
+\paragraph{Conclusion.}
+A small model can tell that something relevant is happening, and a plain threshold on its calibrated confidence, with a sensible response rule, beats a matched timer on unseen data. It cannot yet tell the second an event starts, extra text and components did not fix that,
+and a cloud model helps only if it judges timing better. Training for onsets, motion-aware inputs and grading the answers are the next steps.

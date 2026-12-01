@@ -1,0 +1,147 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Confirmatory results on held-out data}
+\label{sec:confirm}
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.25\textwidth}p{0.16\textwidth}p{0.38\textwidth}p{0.12\textwidth}@{}}
+\toprule
+Claim & Data & Result (95\% interval) & Verdict\\
+\midrule
+T1 Decider beats the matched timer & OVO test, 38 questions & \gap $+6.8\,\ci{+1.0}{+12.6}$, $+16.5\,\ci{+9.3}{+23.9}$, $+13.8\,\ci{+6.3}{+21.4}$ at the 5/15/30\% shares & confirmed\\
+T2 Before/after beats the decider overall & OVO test & difference in \gap at 15\%: $-6.1\,\ci{-13.8}{+1.1}$ (validation: $+10.0$) & failed\\
+T3 Before/after beats it on tutorials & OVO test, 13 tutorials & AUC $+0.075\,\ci{+0.006}{+0.145}$ & confirmed\\
+T3 Change gate beats it on tutorials & same & AUC $+0.048\,\ci{-0.020}{+0.112}$ & not established\\
+\midrule
+E1 Decider beats the matched timer & EGO B, 100 questions & \gap $+14.4\,\ci{+9.4}{+19.5}$, $+19.1\,\ci{+14.3}{+24.1}$, $+14.1\,\ci{+9.2}{+19.2}$; AUC 0.732 & confirmed\\
+E2 Responding every 6\,s beats crossing & same, $\le$2 false alarms/min & recall 66.4\% $\to$ 82.0\%: $+15.6\,\ci{+8.5}{+20.9}$; vs.\ timer (72.6\%): $+9.4\,\ci{+2.2}{+15.4}$ & confirmed\\
+E2 Same, change gate & same & recall 66.8\% $\to$ 86.0\% $\ci{81.6}{90.1}$; vs.\ timer: $+13.4\,\ci{+7.2}{+19.3}$ & confirmed\\
+E3 Change gate not lower than decider & same & AUC $+0.011\,\ci{-0.008}{+0.031}$; difference in \gap at 15\%: $+1.0\,\ci{-3.0}{+5.1}$ & confirmed (equivalent)\\
+\bottomrule
+\end{tabular}
+\caption{Claims fixed before the held-out runs, and what happened. ``Equivalent'' means the interval excludes a loss larger than about 3 F1; ``better'' is not shown.}
+\label{tab:confirm}
+\end{table*}
+
+\Cref{tab:confirm} gives the held-out outcomes. The decider beats the matched timer on both benchmarks (T1, E1), with the lower end of each interval 6 to 14 F1 above zero at the 15\% share.
+Two of the validation findings did not hold: before/after was not better overall on the test split (T2 failed), and the change gate's tutorial advantage has an interval that includes zero.
+What holds is narrower: comparing earlier and later frames helps on tutorial steps, which are state changes, and hurts on counting, where the earlier clip shows the previous repetition.
+On EGO the three questions (plain, gate, before/after) rank moments about equally (AUC 0.73--0.75).
+
+\subsection{Response rules matter on ongoing activity}
+\label{sec:rules}
+\begin{figure}[t]
+  \centering
+  \input{fig/rules}
+  \caption{EGO B: share of reply intervals caught at no more than 2 false alarms per minute, by response rule. Intervals are in \cref{tab:confirm}. Re-firing helps both questions; the timer catches 72.6\%.}
+  \label{fig:rules}
+\end{figure}
+With crossing, the decider stays above its threshold through a whole stretch of activity, so one response covers a stretch that holds several reply intervals and recall stops near 60\% however many false alarms are allowed.
+Responding again every 6\,s while it stays confident lifts recall to 82\% (\cref{fig:rules}) and does not lower precision (EGO A, 8B: 46.7\% $\to$ 53.6\% at the 30\% share). Because the comparison is at a fixed false-alarm rate, the gain is not simply more responses.
+The rule is for ongoing activities: on OVO's single-moment events re-arming changed F1 by 0 to $-3.5$. Our scoring does not penalise repeats inside an interval; about four in ten responses under the 6\,s rule land in an interval that already had one, which a redundancy measure would count against it.
+
+\subsection{What did not help}
+\label{sec:negative}
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.44\columnwidth}p{0.50\columnwidth}@{}}
+\toprule
+Component (OVO validation unless noted) & Effect (95\% interval)\\
+\midrule
+Embedding matcher alone (Ops-MM) & AUC 0.61--0.62; rise at events 0.007 vs.\ 0.005 elsewhere\\
+Oracle cues (benchmark labels) & F1 $+3.6\ \ci{-2.6}{+10.1}$\\
+SigLIP2 instead of Ops-MM & AUC $-0.009\ \ci{-0.071}{+0.049}$\\
+X-CLIP (video-native) & AUC $-0.099\ \ci{-0.186}{-0.015}$\\
+Cues in the prompt (2B) & AUC $+0.003\ \ci{-0.038}{+0.041}$; tutorials $-0.080\ \ci{-0.162}{-0.016}$\\
+Scene-graph triplets in the prompt (14 questions) & AUC $-0.120\ \ci{-0.240}{-0.017}$\\
+``What changed'' sentence in the prompt (8B) & AUC $-0.067\ \ci{-0.115}{-0.018}$\\
+8B instead of 2B & AUC $+0.004\ \ci{-0.037}{+0.045}$\\
+235B instead of 2B (36 questions) & AUC $+0.069\ \ci{+0.021}{+0.119}$\\
+Learned weights over four signals & F1 $+4.2\ \ci{-0.4}{+8.8}$\\
+Rolling goal check & AUC $-0.117\ \ci{-0.196}{-0.038}$\\
+Change-point accumulation (CUSUM) & \gap $-9.4$ and $-12.2$ at the 15 and 30\% shares\\
+\bottomrule
+\end{tabular}
+\caption{Components that did not give a reliable gain. Differences are against the plain decider unless stated; AUC is within-question.}
+\label{tab:negative}
+\end{table}
+\Cref{tab:negative} lists what we tested and removed. Three patterns recur.
+First, the embedding matcher's signal is small compared with its ordinary variation: the largest one-step rise in cue similarity has a median of 0.0071 at event moments and 0.0053 elsewhere, below the 0.02--0.04 trigger thresholds, and oracle cues taken from the benchmark's own labels, three embedders and several window lengths did not change that.
+Second, text written into a small model's prompt was treated as a checklist to approve: cues, triplets and the change sentence each raised the Yes-rate without improving the ranking.
+Third, size alone helped little. The 8B ranks the same as the 2B; the 235B gains $+0.069$.
+Intervals that include zero here (oracle cues, learned weights) mean ``no detectable effect at this sample size'', not ``no effect''; the 8B--2B interval, by contrast, rules out a difference larger than 0.05 AUC.
+
+\subsection{Calibration}
+Raw \pyes is far from a probability: the 8B's mean is 0.035 on EGO against a base rate of 36\% (ECE 0.33), and the 2B's mean is 0.65 on OVO against 16\% (ECE 0.49). Temperature scaling fixes the 8B (ECE 0.09) but not the 2B or the change gate, whose base rate is wrong, not only their spread.
+Platt scaling fitted on other videos brings every run to ECE 0.011--0.036. Even calibrated, confidence is a weak ranker: on OVO validation the share of ticks near an event is 6\% below \pyes 0.3, 15\% at 0.7--0.8 and 43\% above 0.9, a clear order but far from certain.
+
+\subsection{Routing to a cloud model}
+\label{sec:routing}
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+System (6\,s rule) & Recall & Prec. & \gap & Cost & vs.\ random\\
+\midrule
+Edge only (8B) & 53.4 & 66.9 & $+19.3$ & \$0 & --\\
+Cloud everywhere & 88.9 & 57.1 & $+17.1$ & \$3.87 & --\\
+Routed 10\% & 59.1 & 66.3 & $+19.4$ & \$0.41 & $+0.7\,\ci{-2.9}{+3.9}$\\
+Routed 30\% & 73.8 & 66.2 & $+21.7$ & \$1.21 & $+4.2\,\ci{+1.3}{+6.9}$\\
+Routed 50\% & 82.6 & 59.1 & $+18.9$ & \$2.00 & $+2.1\,\ci{-0.3}{+4.7}$\\
+\bottomrule
+\end{tabular}
+\caption{EGO A (60 questions), the 8B as the edge model and Gemini 2.5 Flash as the cloud model; uncertain moments are routed. With the crossing rule routing does not help ($-0.8$ to $-5.8$ against random, significantly worse at 50\%).}
+\label{tab:routing}
+\end{table}
+\begin{figure}[t]
+  \centering
+  \input{fig/routing}
+  \caption{OVO validation: F1 gain of routing the edge model's uncertain moments over routing random moments, by the share of moments sent to the cloud. Filled markers have intervals that exclude zero.}
+  \label{fig:routing}
+\end{figure}
+Routing helps only when the cloud model judges timing better than the edge model. The 235B is such a model (\gap $+20.4$ alone, against $+8.9$ for the 8B), and routing the 8B's uncertain moments to it beats random routing by $+4$ to $+9$ F1 on OVO validation, significantly at the 30\% and 50\% budgets (\cref{fig:routing}); routing half the moments matched routing all of them.
+Gemini 2.5 Flash is not such a model: it answers Yes on 46\% of ticks against about 36\% inside reply intervals, so cloud-everywhere has the highest recall (89\%) and the lowest precision, and a \gap no better than the edge alone.
+Routing to it with the 6\,s rule beats random routing only at a 30\% budget ($+4.2$ F1), where the routed system has the best \gap, recall 73.8\% against 53.4\% for the edge alone, and costs a third of cloud-everywhere (\cref{tab:routing}).
+Claude Opus 5.5 alone is level with the 8B (\gap $+8.8$ against $+8.9$) and below the 2B ($+15.2$), and its routing gains are small and mostly not significant.
+The measured gain depends on the scheme. A replay in which the cloud may only veto moments inside a band found confidence routing no better than random ($-1$ to $-3$ F1, 2B to Opus); under the scheme used here (the cloud's value replaces the edge's and one threshold is applied to the mix), the same scores give $+1$ to $+8$.
+Most of the disagreement was method, not models, and 27 of 30 grid cells lean positive but only 5 exclude zero (full grid in \cref{sec:tables}).
+
+\subsection{Why exact onsets are missed}
+\label{sec:timing}
+\begin{figure}[t]
+  \centering
+  \input{fig/timing}
+  \caption{Confidence of the 8B decider (a within-question percentile; 0.5 is an average moment) around the start (250) and end (92) of EGO reply intervals of at least 6\,s, and around event starts on OVO (81 counting events, 32 tutorial steps).}
+  \label{fig:timing}
+\end{figure}
+Around the start of an event the confidence steps up within 0 to 2\,s, from about the 0.45--0.55 percentile to 0.63--0.66, and then stays raised for 10 to 20\,s; around the end of a reply interval it drops (\cref{fig:timing}).
+Responses lag the start by a median of 1 to 2\,s with an interquartile range of about 6\,s, so only 35 to 53\% fall within $\pm 2$\,s, and more come late than early. Scored with point targets (each interval's start $\pm 2$\,s) the EGO AUC falls from 0.73--0.75 to 0.62--0.65, the same as OVO.
+The model recognises that a relevant activity is under way; it does not detect the transition into it.
+
+\subsection{Why the protocol matters}
+\label{sec:protocol}
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.40\columnwidth}p{0.54\columnwidth}@{}}
+\toprule
+Evaluation choice & What it changed\\
+\midrule
+Compare with a matched timer & raw F1 means little: coin flip 21, timer 27; a cooldown alone adds about 10\\
+Timer matched per question, not in total & a total-matched timer was 3--10 F1 easier to beat\\
+AUC within questions, not pooled & 2B decider 0.61 vs.\ 0.71 pooled\\
+Threshold per model (share of own ticks) & Yes-rates run from 6\% (8B) to 80\% (2B)\\
+Recall at a fixed false-alarm rate & crossing recall stays near 60\%; re-firing reaches 82\%\\
+Calibrate before routing & ECE 0.33 $\to$ 0.011--0.036\\
+Same model, second GPU & AUC $+0.013\ \ci{+0.002}{+0.025}$: a noise floor of 0.01--0.02\\
+Routing scheme & the same scores gave $-1$ to $-3$ F1 (veto band) or $+1$ to $+8$ (value replaced)\\
+\bottomrule
+\end{tabular}
+\caption{Evaluation choices that changed a conclusion.}
+\label{tab:protocol}
+\end{table}
+Each choice in \cref{tab:protocol} reversed or inflated a result at some point in the project, which is why they are part of the method and not details. The last two rows are cautions about reading small differences: a gain under 0.02 AUC can come from the machine alone, and a routing result can flip with the scheme.

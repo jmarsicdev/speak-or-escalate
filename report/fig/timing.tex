@@ -1,0 +1,20 @@
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=4.8cm,
+  xlabel={seconds from the event start (or interval end)}, ylabel={confidence percentile},
+  label style={font=\scriptsize}, tick label style={font=\scriptsize},
+  xmin=-11, xmax=21, ymin=0.38, ymax=0.75, xtick={-10,-5,0,5,10,15,20}, ymajorgrids, grid style={gray!25},
+  legend style={font=\tiny,at={(0.5,1.03)},anchor=south,legend columns=2,/tikz/every even column/.append style={column sep=4pt}},
+  every axis plot/.append style={thick,mark size=1.8pt}]
+\addplot[color=blue!70!black,mark=o] coordinates {(-10,.54)(-6,.53)(-2,.56)(0,.61)(2,.64)(6,.63)(10,.60)(20,.60)};
+\addlegendentry{EGO start}
+\addplot[color=red!70!black,mark=square] coordinates {(-10,.69)(-6,.71)(-2,.67)(0,.65)(2,.51)(6,.48)(10,.42)(20,.44)};
+\addlegendentry{EGO end}
+\addplot[color=green!45!black,mark=triangle] coordinates {(-10,.50)(-4,.56)(-2,.54)(0,.63)(2,.66)(4,.60)(10,.57)(20,.61)};
+\addlegendentry{OVO tutorial steps}
+\addplot[color=orange!85!black,mark=diamond] coordinates {(-10,.49)(-4,.43)(-2,.48)(0,.48)(2,.63)(4,.60)(10,.55)(20,.51)};
+\addlegendentry{OVO counting}
+\draw[gray,dashed] (axis cs:0,0.38) -- (axis cs:0,0.75);
+\draw[gray,dashed] (axis cs:-11,0.5) -- (axis cs:21,0.5);
+\end{axis}
+\end{tikzpicture}

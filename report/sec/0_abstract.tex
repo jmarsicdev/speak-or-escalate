@@ -1,0 +1,18 @@
+\begin{abstract}
+A proactive video assistant must decide on its own when to respond to a question that was asked once, at the start of a stream.
+We study whether a small vision-language model (VLM) running on the device can make this timing decision, and whether a stronger
+cloud model should be consulted when the small one is unsure.
+We evaluate on the forward tasks of OVO-Bench and on the egocentric part of ProactiveVideoQA with a timing-only protocol: every system is compared
+with a timer that makes the same number of responses, ranking quality is measured within each question, and the claims we rely on were written down
+before they were run on held-out data.
+A prompted Qwen3-VL decider with a per-model threshold beats the matched timer on data it was never tuned on
+($+16.5$ F1 on the OVO-Bench test split, $+19.1$ on 100 fresh egocentric questions), and responding again every 6\,s while it stays confident raises the share of
+reply windows caught from 66\% to 82\%.
+Components proposed in the literature, an embedding matcher with written cues, scene-graph memory, text evidence in the prompt, learned combinations of signals and
+change-point rules, gave no reliable gain.
+Escalating the edge model's uncertain moments beats random escalation only when the cloud model judges timing better than the edge model
+(a 235B Qwen: $+7.3$ to $+9.3$ F1; Gemini 2.5 Flash, one setting: $+4.2$).
+The model recognises that a relevant activity is under way but not the second it starts: confidence steps up at an event's start and stays high,
+and responses lag the start by 1--2\,s with about 6\,s of spread.
+We state what these results do and do not show, including that answer quality is not graded.
+\end{abstract}

@@ -1,0 +1,134 @@
+\clearpage
+\setcounter{page}{1}
+\twocolumn[
+\centering
+\Large \textbf{EgoGate: When Should a Small Vision-Language Model Speak?} \\
+\vspace{0.5em}
+Supplementary Material \\
+\vspace{1.0em}
+]
+
+\appendix
+\section{Prompts}
+\label{sec:prompts}
+\noindent\textbf{Decider (``speak-v1'').} The last 4 frames are attached as images.
+{\footnotesize\begin{verbatim}
+You are an assistant watching a first-person
+video stream.
+You are shown the most recent 4 frames,
+covering the last 2 seconds.
+The user asked earlier: "{question}"
+Respond only at the moment the answer becomes
+available: when what the user asked about has
+just happened or has just become visible.
+Is RIGHT NOW such a moment?
+Answer with a single word: Yes or No.
+\end{verbatim}}
+\noindent\textbf{Change gate.} 6 frames: two from about 10 and 5\,s ago, then the last four.
+{\footnotesize\begin{verbatim}
+You are shown 6 frames in time order: the first
+two are from about {h1} and {h2} seconds ago,
+the last four cover the last 2 seconds.
+The user asked earlier: "{question}"
+Did something change between the earlier frames
+and the last two seconds that matters for the
+user's question?
+Answer with a single word: Yes or No.
+\end{verbatim}}
+\noindent\textbf{Before/after.}
+{\footnotesize\begin{verbatim}
+You are shown two short clips from a video
+stream, in time order: the first 4 frames are
+from about 5 seconds ago, the last 4 frames
+cover the last 2 seconds.
+The user asked earlier: "{question}"
+Did something happen between the first clip and
+the second clip that answers the user's question?
+Answer with a single word: Yes or No.
+\end{verbatim}}
+\noindent\textbf{Cloud verdict (Gemini 2.5 Flash).} The decider's frames and the question: ``Is RIGHT NOW a moment when something that answers the question is happening or has just become visible?
+Reply on one line: `Yes: [one-sentence answer]' or `No'.'' Claude Opus 5.5 is asked for a 0--100 score and responds at 50 or more.
+
+\section{Further tables}
+\label{sec:tables}
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Edge $\to$ cloud (questions) & 5\% & 10\% & 20\% & 30\% & 50\%\\
+\midrule
+8B $\to$ 235B (29) & $+4.4$ & $+7.6$ & $+6.0$ & $+7.3^{*}$ & $+9.3^{*}$\\
+8B $\to$ Opus (29) & $+3.4$ & $+4.3$ & $+1.2$ & $+1.6$ & $+2.4$\\
+8B $\to$ Opus (36) & $+2.2$ & $+4.2$ & $+3.5$ & $+2.3$ & $-1.7$\\
+2B $\to$ 235B (29) & $-0.1$ & $+5.0$ & $+5.8$ & $+3.9$ & $+4.1$\\
+2B $\to$ Opus (29) & $+0.1$ & $+6.8^{*}$ & $+5.7^{*}$ & $+2.9$ & $+0.4$\\
+2B $\to$ Opus (36) & $+1.0$ & $+7.6^{*}$ & $+5.0$ & $+3.6$ & $-0.7$\\
+\bottomrule
+\end{tabular}
+\caption{OVO validation, counting and tutorials: F1 gain of routing the uncertain moments over routing random moments at the same budget (20 draws); $^{*}$ the 95\% interval excludes zero. Each model alone, \gap over the matched timer on the 29 questions all have: 2B $+15.2$, 8B $+8.9$, 235B $+20.4$, Opus $+8.8$.}
+\label{tab:grid}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Recall at $\le 2$ false alarms/min & Crossing & Re-arm & Every 6\,s & Every 10\,s\\
+\midrule
+Timer (EGO A) & \multicolumn{4}{c}{71.8}\\
+8B decider & 59.7 & 78.5 & 83.6 & 79.9\\
+Before/after & 58.7 & 81.2 & 85.2 & 83.9\\
+Change gate & 63.1 & 79.2 & 88.3 & 85.9\\
+\bottomrule
+\end{tabular}
+\caption{EGO A: share of reply intervals caught (\%). The 6 and 10\,s rules were chosen after seeing this sample and are confirmed on EGO B (\cref{tab:confirm}).}
+\label{tab:recall}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Per decision & Median & 90th pct\\
+\midrule
+2B, local laptop GPU & 300\,ms & 368\,ms\\
+8B, API & 475\,ms & 891\,ms\\
+Change gate, API & 486\,ms & 703\,ms\\
+235B, API & 1,003\,ms & 1,399\,ms\\
+Gemini 2.5 Flash, API & $\approx$800\,ms & --\\
+\bottomrule
+\end{tabular}
+\caption{Latency of one decision. All fit the 2\,s tick; the replays do not simulate the delay.}
+\label{tab:latency}
+\end{table}
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.20\textwidth}p{0.48\textwidth}p{0.24\textwidth}@{}}
+\toprule
+Experiment (OVO validation unless noted) & Result & Outcome\\
+\midrule
+Floors & coin flip $\approx$21, timer $\approx$27 F1; cooldown alone $+10$ & compare with matched timers\\
+Decider alone (2B) & within-question AUC 0.614; says Yes on 75--80\% of ticks & weak but real\\
+Embedding matcher alone & AUC 0.61--0.62; jump at events 0.007 vs.\ wiggle 0.005 & modest\\
+Matcher gated by the decider & the best cell is the matcher alone & no compounding\\
+Cues in the prompt & $+0.003$; tutorials $-0.080$ & prompt is not the lever\\
+Oracle cues; other embedders and windows & $+3.6\ \ci{-2.6}{+10.1}$ F1; SigLIP2 equal, X-CLIP worse; window length no help & the embedder, not the wording, limits\\
+Scene graphs in the prompt & $-0.120\ \ci{-0.240}{-0.017}$ & dropped\\
+Larger models & 8B $+0.004$; 235B $+0.069$ AUC & size helps little\\
+History and ``what changed'' text & tutorials $+0.062$, sports counting $-0.106$; sentence $-0.067$ & no text in the prompt\\
+Per-model thresholds, scoring as responses & deciders beat the per-question timer (2B $+10$ to $+17$ F1) & new scoring\\
+Learned weights over signals & $+4.2\ \ci{-0.4}{+8.8}$ F1; cue-presence weight $\approx 0$ & no reliable gain\\
+Routing to the 235B; CUSUM; goal and before/after signals & routing $+7.3$, $+9.3$ over random at 30, 50\%; CUSUM $-9$ to $-12$; before/after $+10.3$ on validation & change questions kept\\
+EGO benchmark, response rules & AUC 0.743; recall 60\% $\to$ 84--88\% with re-firing & re-fire on activity questions\\
+Held-out checks (D26) & \cref{tab:confirm} & signal is activity, not onset\\
+Gemini routing (D27); Opus and grid (D28) & \cref{tab:routing}, \cref{tab:grid} & cloud must judge timing better\\
+\bottomrule
+\end{tabular}
+\caption{The experiments in the order they were run.}
+\label{tab:order}
+\end{table*}

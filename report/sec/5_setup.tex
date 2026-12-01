@@ -1,0 +1,32 @@
+\section{Experimental Setup}
+\label{sec:setup}
+\paragraph{Data.}
+\Cref{tab:data} lists the sets. All design decisions were made on OVO-Bench validation and on EGO sample~A. The OVO test split was used once, and EGO sample~B was drawn after the design was fixed,
+with no question in common with sample~A. A smaller check on ProactiveVideoQA WEB (150 short clips) gave the same direction and is not used for claims.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Set & Questions & Role\\
+\midrule
+OVO dev & 73 & development\\
+OVO val & 43 & development, thresholds\\
+OVO test & 56 & confirmation, used once\\
+EGO A & 60 & development, routing\\
+EGO B & 100 & confirmation\\
+\bottomrule
+\end{tabular}
+\caption{Data. OVO-Bench forward tasks (counting, tutorial steps, clue reveal; 172 questions, 134 videos) are split by video with a seed; validation has 24 / 12 / 7 questions per task. EGO A is a seeded random sample of ProactiveVideoQA EGO (326 questions); EGO B is a second, disjoint sample. EGO videos average 6\,min and a question has about five reply intervals covering a median 34\% of the clip.}
+\label{tab:data}
+\end{table}
+
+\paragraph{Models.}
+The 2B decider runs locally in BF16 on an RTX 4060 laptop GPU (4.3\,GB, median 300\,ms per decision). The 8B (475\,ms median, 891\,ms at the 90th percentile) and the 235B (1.0\,s) are called through an API and stand in for larger on-device models; the 235B is also the size ceiling.
+Gemini 2.5 Flash returns a verdict in about 0.8\,s ($\approx$1,100 input tokens; all 10,800 ticks of EGO~A cost \$3.87). Claude Opus 5.5 returns a stated score. Latencies fit the 2\,s tick; replays assume zero latency.
+All prompts are in \cref{sec:prompts}.
+
+\paragraph{Protocol.}
+Thresholds are shares of each model's own ticks (5, 15, 30\%). The calibration is fitted leave-one-video-out. Decisions D24 to D27 in our decision log were committed before their runs and name the claims, settings and the rule for a failed claim
+(\cref{sec:task}). Post hoc choices, such as the 6\,s response rule, are labelled as such. Code, stored decisions and the log are in the project repository.

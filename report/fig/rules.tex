@@ -1,0 +1,16 @@
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=\columnwidth, height=4.4cm, bar width=11pt,
+  ymin=0, ymax=100, ytick={0,25,50,75,100}, ylabel={intervals caught (\%)}, ylabel style={font=\scriptsize},
+  symbolic x coords={Timer,{8B crossing},{8B 6\,s},{Gate crossing},{Gate 6\,s}},
+  xtick={Timer,{8B crossing},{8B 6\,s},{Gate crossing},{Gate 6\,s}}, x tick label style={font=\scriptsize,rotate=20,anchor=east},
+  y tick label style={font=\scriptsize},
+  nodes near coords, nodes near coords style={font=\scriptsize,yshift=1pt,text=black},
+  enlarge x limits=0.14, ymajorgrids, grid style={gray!25}]
+\addplot+[bar shift=0pt,fill=gray!55,draw=black] coordinates {(Timer,72.6)};
+\addplot+[bar shift=0pt,fill=blue!25,draw=black] coordinates {({8B crossing},66.4) ({Gate crossing},66.8)};
+\addplot+[bar shift=0pt,fill=blue!65,draw=black] coordinates {({8B 6\,s},82.0)};
+\addplot+[bar shift=0pt,fill=blue!65,draw=black,error bars/.cd,y dir=both,y explicit]
+  coordinates {({Gate 6\,s},86.0) +- (0,4.25)};
+\end{axis}
+\end{tikzpicture}

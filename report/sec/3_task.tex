@@ -1,0 +1,27 @@
+\section{Task and Evaluation}
+\label{sec:task}
+\paragraph{Task.}
+A system receives a question $q$ at the start of a video stream $V$. At every decision tick $t_k = 2k$ seconds it sees only $V_{\le t_k}$ and the question and either responds or stays silent.
+A response is useful if it lands where the answer is available. We score \emph{when} the system responds, not what it says.
+
+\paragraph{Benchmarks and scoring.}
+\textbf{OVO-Bench forward tasks}~\cite{li2025ovobench} (counting repeated actions, tutorial steps, clue reveal; 172 questions) give a list of response times per question.
+A response is correct if it lies within $\pm 2$\,s of an event, each event matches at most one response (Em-Garde's rule~\cite{zheng2026emgarde}); recall and precision are averaged over the questions of a task, combined into F1, and averaged over tasks.
+\textbf{ProactiveVideoQA EGO}~\cite{wang2025proactivevideoqa} gives each question about five reply intervals. A response is correct if it falls inside any interval, \emph{interval recall} (coverage) is the share of
+intervals with at least one response, \emph{precision} the share of responses inside an interval, and repeats inside one interval are not penalised; F1 combines the per-question averages.
+(We do not use the benchmark's judge-based PAUC, since it grades answer text.)
+
+\paragraph{Matched timer.}
+Every result is compared with a rule that ignores the video: respond every $k$ seconds from a random phase, with $k$ chosen in each question so that the number of responses equals the system's.
+The \emph{F1 gap} \gap is the system's F1 minus the timer's. On OVO-Bench validation a coin flip scores about 21 F1 and a timer every 4 to 8\,s about 27,
+and a cooldown that drops near-duplicate responses alone adds about 10 F1, so raw scores say little. Matching the timer per question matters: a timer matched only in the total number of responses was 3 to 10 points easier to beat.
+
+\paragraph{Ranking and recall.}
+\emph{Within-question AUC}: for each question, the probability that a tick near an event (OVO) or inside a reply interval (EGO) is scored higher than another tick, then averaged over questions.
+Pooling ticks across questions inflates it (0.71 pooled against 0.61 within questions for the 2B decider on OVO validation). We also report recall at a fixed false-alarm budget (at most 1 or 2 per minute),
+with the threshold swept over 70 operating points, to avoid rewarding systems that merely respond more.
+
+\paragraph{Uncertainty and claims.}
+Several questions share a video, so we resample \emph{videos} (1,000 to 2,000 resamples, 95\% percentile intervals~\cite{efron1979bootstrap}) and compare systems with paired differences; a gain counts only if its interval excludes zero.
+The decision-log entries for the held-out runs were committed to the repository before their results (the claims and settings of D26 and D27 are time-stamped ahead of the runs), and each confirmatory claim (\cref{sec:confirm}) was fixed in writing first; claims that failed are reported as failed.
+Intervals describe sampling noise over the questions we have, not run-to-run noise: the same 2B model on a second GPU gave a within-question AUC 0.013 higher (interval $\ci{+0.002}{+0.025}$), so differences of 0.01 to 0.02 can come from the machine alone.

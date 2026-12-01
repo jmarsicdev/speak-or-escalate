@@ -38,3 +38,16 @@ results/cache/**/*.npy
 # viewer frame thumbnails are cut from the benchmark videos; regenerate with viewer/dump_frames.py
 viewer/frames/
 viewer/frames_ego/
+
+# LaTeX build files (the built report/main.pdf is kept)
+report/*.aux
+report/*.log
+report/*.bbl
+report/*.blg
+report/*.fdb_latexmk
+report/*.fls
+report/*.out
+report/*.toc
+report/*.synctex.gz
+report/*.pbc
+report/sec/*.aux

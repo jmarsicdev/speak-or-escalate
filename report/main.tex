@@ -1,0 +1,55 @@
+% CVPR 2026 template (author-kit CVPR2026-v1 latex), used for the ITCS 8169 course project report.
+% Page limit: 8 pages excluding references. The supplementary material starts on a new page after the references.
+% Build: cd report && latexmk -pdf main.tex   (or: pdflatex main && bibtex main && pdflatex main && pdflatex main)
+
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+%%%%%%%%% PAPER TYPE
+\usepackage[pagenumbers]{cvpr}  % camera-ready layout (no ruler, author names shown) with page numbers
+% \usepackage[review]{cvpr}     % review layout (anonymous, line numbers)
+
+% Additional packages are loaded in the preamble file, before hyperref.
+\input{preamble}
+
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+\def\paperID{*****}
+\def\confName{CVPR}
+\def\confYear{2026}
+
+\title{EgoGate: When Should a Small Vision-Language Model Speak?\\
+Timing Signals, Response Rules and Selective Cloud Escalation for Proactive Egocentric Video}
+
+% TODO: confirm names and emails, and add the other team members with \and
+% (the repository's second contributor works on branch jmarsic).
+\author{Abhinav Biju\\
+Department of Computer Science, University of North Carolina at Charlotte\\
+{\tt\small [email]@charlotte.edu}
+% \and
+% [Second author]\\
+% Department of Computer Science, University of North Carolina at Charlotte\\
+% {\tt\small [email]@charlotte.edu}
+}
+
+\begin{document}
+\maketitle
+\input{sec/0_abstract}
+\input{sec/1_intro}
+\input{sec/2_related}
+\input{sec/3_task}
+\input{sec/4_system}
+\input{sec/5_setup}
+\input{sec/6_results}
+\input{sec/7_discussion}
+
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{refs}
+}
+
+% Supplementary material (prompts and full tables). Comment out to drop it from the PDF.
+\input{sec/X_suppl}
+
+\end{document}

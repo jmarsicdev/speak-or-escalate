@@ -1,0 +1,30 @@
+\section{Introduction}
+\label{sec:intro}
+In proactive video question answering, the user asks a question once, at the start of a video stream, and the system must answer on its own at the moment the answer
+appears~\cite{chen2024videollmonline,wang2025proactivevideoqa}. This is natural for wearable devices, where video arrives continuously and the
+person wants to be told when something happens, not to ask repeatedly. It is also expensive: running a large model on every moment is slow and costly, and sending
+the whole stream to a cloud service costs bandwidth. A tempting design keeps a small model on the device that watches everything and consults a large cloud model only for moments
+it is unsure about.
+
+Recent systems add components to the small model: a cue writer and an embedding matcher that fires when the video starts to resemble a
+description~\cite{zheng2026emgarde}, a scene-graph memory~\cite{ma2026responseg1}, or a trained streaming trigger~\cite{zhu2026videojev}.
+It is hard to tell from published numbers which of these earn their place. Benchmark scores for timing are generous: on OVO-Bench~\cite{li2025ovobench} a coin flip scores about 21 F1
+and a timer that responds every few seconds about 27 (\cref{sec:task}), and a metric that scores answer coverage can be raised simply by responding more often.
+
+We ask four questions.
+\textbf{RQ1:} does a prompted small VLM carry a timing signal that beats a baseline matched in the number of responses?
+\textbf{RQ2:} which of the proposed components improve it?
+\textbf{RQ3:} how should its confidence be turned into responses (calibration, thresholds, response rules)?
+\textbf{RQ4:} when does escalating uncertain moments to a cloud model beat escalating random moments?
+
+Our contributions are:
+\begin{itemize}
+\item \textbf{A timing evaluation protocol} with matched per-question timers, within-question AUC, per-model thresholds, intervals from resampling whole videos, and confirmatory
+claims fixed before held-out runs, with evidence that each choice changes conclusions (\cref{sec:task}).
+\item \textbf{A simple edge decider} (a prompted VLM, a calibrated Yes/No probability and a response rule) that beats the matched timer on held-out data, and a response rule
+that raises recall on ongoing-activity questions (\cref{sec:confirm}).
+\item \textbf{A record of what did not help}: an embedding matcher with written or oracle cues, scene-graph memory, text evidence in the prompt, learned combinations and change-point rules, with intervals (\cref{sec:negative}).
+\item \textbf{A routing study} showing that escalation by edge confidence helps only when the cloud model is the better judge of timing, and that the measured gain depends on the scoring scheme (\cref{sec:routing}).
+\item \textbf{A characterisation of onset timing}: the model detects ongoing relevant activity but not exact onsets (\cref{sec:timing}).
+\end{itemize}
+We score timing only; the text of the answers is stored but not graded, and system-level costs such as quantization and memory are outside this study (\cref{sec:discussion}).

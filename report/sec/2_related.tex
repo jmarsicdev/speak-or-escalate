@@ -1,0 +1,16 @@
+\section{Related Work}
+\label{sec:related}
+\paragraph{Proactive and streaming video understanding.}
+VideoLLM-online~\cite{chen2024videollmonline} trains a model to emit a response token or stay silent at every frame, and MMDuet~\cite{wang2025mmduet} adds heads that decide when to speak.
+Em-Garde~\cite{zheng2026emgarde} separates the decision from the answer: an instruction-to-cue writer proposes short descriptions, an embedding model watches for a surge in similarity
+to them, and a larger model answers when triggered. Response-G1~\cite{ma2026responseg1} writes scene-graph triplets into a memory and retrieves them for a Yes/No decision, and
+VideoJev~\cite{zhu2026videojev} reads a score from a trained model instead of generating text. Our decider is closest to the Yes/No formulation, but is prompted, not trained, and we test the other components directly.
+\paragraph{Benchmarks and their scoring.}
+OVO-Bench~\cite{li2025ovobench} contains forward-active-responding tasks with response times; Em-Garde scores them with an online recall and precision within 2\,s, which we adopt.
+ProactiveVideoQA~\cite{wang2025proactivevideoqa} gives each question several reply intervals, built on Ego4D~\cite{grauman2022ego4d} and its Goal-Step annotations~\cite{song2023egogoalstep}, and scores both timing and answer text.
+We use its egocentric subset and score timing only. Static temporal-perception tests such as TempCompass~\cite{liu2024tempcompass} report that video LLMs are weak at temporal aspects, in line with our timing findings.
+\paragraph{Routing between models.}
+Cost-aware cascades and routers send easy queries to a cheap model and hard ones to a strong one~\cite{chen2024frugalgpt,ding2024hybridllm,ong2025routellm}. For streaming video, the question is also \emph{when} to ask;
+we test routing by the small model's confidence against random routing at the same budget.
+\paragraph{Calibration.}
+Modern networks are often over- or under-confident~\cite{guo2017calibration}. We use a two-parameter Platt scaling~\cite{platt1999probabilistic} fitted on other videos.
