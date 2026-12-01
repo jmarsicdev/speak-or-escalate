@@ -51,3 +51,4 @@ report/*.toc
 report/*.synctex.gz
 report/*.pbc
 report/sec/*.aux
+report/*.brf
