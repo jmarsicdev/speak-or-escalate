@@ -1544,6 +1544,32 @@ Other egocentric proactive benchmarks found (recent preprints, release not confi
 ### Tools: the viewer (2026-11-24)
 
 `viewer/rescore.html` shows, for each val question, the stored p(Yes) of any chosen deciders with each model's own threshold, the responses each model makes under the crossing rule (filled = within 2 s of an event, hollow = false alarm, repeats not punished), the matcher similarity on the same time axis, and for a clicked moment the frames each decider saw, every model's p(Yes) against its threshold and the "what changed" sentences. The summary table holds the rescoring gaps (`results/cache/rescore/rescore_thresholds_val.json`). Rebuild with `python viewer/build_viewer.py` after new runs; frame thumbnails come from `viewer/dump_frames.py` (gitignored, cut from the benchmark videos).
+### Our EGO decisions seen through the other report's metrics (2026-12-01, CPU only, `scripts/their_metrics.py`)
+
+A groupmate's report (Lam and Chi, "Edge VLM with Selective Cloud Querying for Proactive Video Streaming") describes response behaviour with **coverage** (share of reply turns with at least one response; our "interval recall") and the
+**out-of-span ratio** (share of responses outside every reply interval; one minus our "precision"). Their third measure, a near-duplicate ratio, needs the response text, which our timing-only runs do not have. As a timing-only stand-in we report the
+**repeat share**: responses that land in a reply interval that already has an earlier response, as a share of all responses. It is not their near-duplicate ratio. Fresh sample of 100 EGO questions (597 minutes), 8B decider, thresholds at the 5, 15 and 30% shares,
+bootstrap intervals over videos in brackets, the per-question timer with the same number of responses beside it:
+
+| Rule, share | Responses per minute | Coverage | Out-of-span | Repeat share | Timer: coverage / out-of-span |
+|---|---|---|---|---|---|
+| Crossing, 15% | 1.6 | 57% [49, 65] | 41% [34, 49] | 33% [27, 39] | 49% / 60% |
+| Crossing, 30% | 2.2 | 66% [60, 73] | 48% [42, 53] | 30% [25, 35] | 63% / 58% |
+| Every 6 s, 15% | 2.3 | 61% [52, 69] | 40% [33, 47] | 41% [35, 47] | 56% / 59% |
+| Every 6 s, 30% | 4.0 | 80% [73, 85] | 44% [37, 50] | 42% [37, 47] | 72% / 58% |
+| Change gate, every 6 s, 30% | 4.0 | 84% [79, 88] | 42% [36, 47] | 43% [38, 48] | 77% / 58% |
+
+**Readings.**
+1. *We operate sparsely.* 0.8 to 4 responses per minute (we decide every 2 s). The other report's table spans 3.8 to 60 per minute; our densest rule is about their sparsest point.
+2. *Out-of-span is well below what a timer gets* (31 to 48% against 58 to 62%), so the responses are not spread at random. A timer's out-of-span ratio is close to the share of time outside reply intervals, about 55 to 60% for both groups of videos.
+3. *Coverage beats the matched timer* at the 6 s rule (80% against 72% for the 8B decider, 84% against 77% for the change gate), consistent with the recall results in section 0 and the D26 confirmation.
+4. *The 6 s rule's gain comes with more repeats.* The repeat share rises from 30 to 34% (crossing) to 41 to 43% (every 6 s): about four in ten responses land in an interval that already had one. Our scoring does not punish this; a redundancy measure such as the other report's near-duplicate ratio would count it against the rule.
+   This is the one real tension between the two evaluations and should be stated, not hidden.
+5. *The other report's numbers are given only for scale* (their Table 1: 3.8 per minute gives 17% coverage and 12% out-of-span; 19 per minute gives 70% and 21%). Different videos (about 3.8 against 6.0 minutes), decision cadence (1 s against 2 s), trigger model, split and
+   metric details, so no comparison is drawn.
+
+The first 60 EGO questions show the same pattern (every 6 s at the 30% share: coverage 75 to 83%, out-of-span 36 to 40%, repeat share 45 to 48%) and also include the before/after run. Output files: `results/cache/rescore/their_metrics_*.json`.
+
 ## 10. Glossary
 
 - **Edge model / edge VLM**: the small vision-language model that runs on the device.
